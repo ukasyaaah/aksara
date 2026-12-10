@@ -1,20 +1,22 @@
 import { defineStore } from 'pinia'
-import { useColorMode } from '@vueuse/core'
-
-const colorMode = useColorMode()
 
 export const useReadStore = defineStore('read', {
-  state: () => ({
-    pages: undefined,
-    title: '',
-    time: {
-      hour: undefined,
-      minute: undefined,
-    },
-    textColor:
-      colorMode.value === 'dark' ? 'text-white' : ('text-black' as 'text-black' | 'text-white'),
-    orientation: 'horizontal' as 'horizontal' | 'vertical',
-  }),
+  state: () => {
+    const colorMode = useColorMode()
+
+    return {
+      pages: undefined as number | undefined,
+      title: '',
+      time: {
+        hour: undefined as number | undefined,
+        minute: undefined as number | undefined,
+      },
+      textColor: (colorMode.value === 'dark' ? 'text-white' : 'text-black') as
+        'text-black' | 'text-white',
+      textColorTouched: false,
+      orientation: 'horizontal' as 'horizontal' | 'vertical',
+    }
+  },
   getters: {
     totalMinutes: (state): number => {
       const hour = state.time.hour ?? 0
@@ -44,5 +46,10 @@ export const useReadStore = defineStore('read', {
       return `${minutes}:${seconds.toString().padStart(2, '0')}`
     },
   },
-  actions: {},
+  actions: {
+    setTextColor(value: 'text-black' | 'text-white') {
+      this.textColor = value
+      this.textColorTouched = true
+    },
+  },
 })

@@ -1,3 +1,14 @@
+# Nuxt dev/build outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+
+# Node dependencies
+node_modules
+
 # Logs
 logs
 *.log
@@ -7,12 +18,15 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
+# Misc
 .DS_Store
-dist
-dist-ssr
 coverage
 *.local
+
+# Environment
+.env
+.env.*
+!.env.example
 
 # Editor directories and files
 .vscode/*
@@ -37,6 +51,3 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
-
-auto-imports.d.ts
-components.d.ts

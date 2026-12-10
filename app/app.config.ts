@@ -1,0 +1,69 @@
+export default defineAppConfig({
+  ui: {
+    colors: {
+      primary: 'orange',
+      secondary: 'fuchsia',
+      neutral: 'neutral',
+    },
+    button: {
+      defaultVariants: {
+        variant: 'outline',
+      },
+    },
+    badge: {
+      defaultVariants: {
+        variant: 'outline',
+      },
+    },
+    input: {
+      defaultVariants: {
+        variant: 'subtle',
+      },
+    },
+    select: {
+      defaultVariants: {
+        variant: 'subtle',
+      },
+    },
+    textarea: {
+      defaultVariants: {
+        variant: 'subtle',
+      },
+    },
+    selectMenu: {
+      defaultVariants: {
+        variant: 'subtle',
+      },
+    },
+    inputMenu: {
+      defaultVariants: {
+        variant: 'subtle',
+      },
+    },
+    inputNumber: {
+      defaultVariants: {
+        variant: 'subtle',
+      },
+    },
+    inputTags: {
+      defaultVariants: {
+        variant: 'subtle',
+      },
+    },
+    inputDate: {
+      defaultVariants: {
+        variant: 'subtle',
+      },
+    },
+    inputTime: {
+      defaultVariants: {
+        variant: 'subtle',
+      },
+    },
+    pinInput: {
+      defaultVariants: {
+        variant: 'subtle',
+      },
+    },
+  },
+})

@@ -1,20 +1,21 @@
 <script setup lang="ts">
 import type { ButtonProps } from '@nuxt/ui'
-import { ref } from 'vue'
 
-const link = ref<ButtonProps>({
-  label: 'Star on Github',
+const link: ButtonProps = {
+  label: 'Star on GitHub',
   to: 'https://github.com/ukasyaaah/readtrail',
   icon: 'i-lucide-github',
   target: '_blank',
+  rel: 'noopener noreferrer',
   color: 'primary',
-})
+}
 </script>
 <template>
   <UContainer>
     <UPageSection
       icon="i-lucide-book-open-text"
       title="Read Trail"
+      :as="{ title: 'h1' }"
       :ui="{
         description: 'items-center mx-auto max-w-xl',
       }"
@@ -24,6 +25,7 @@ const link = ref<ButtonProps>({
           Tag
           <a
             target="_blank"
+            rel="noopener noreferrer"
             href="https://instagram.com/ukasyaaah"
             class="text-primary font-semibold"
             >@ukasyaaah</a

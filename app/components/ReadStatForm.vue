@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import { useReadStore } from '@/stores/read';
-import type { RadioGroupItem } from '@nuxt/ui';
-import { ref } from 'vue';
+import type { RadioGroupItem } from '@nuxt/ui'
 
 const store = useReadStore()
 
-const textColorItems = ref<RadioGroupItem[]>([
+const textColorItems: RadioGroupItem[] = [
   {
     label: 'White',
     icon: 'i-lucide-sun',
@@ -18,9 +16,9 @@ const textColorItems = ref<RadioGroupItem[]>([
     value: 'text-black',
     class: 'w-20',
   },
-])
+]
 
-const orientationItems = ref<RadioGroupItem[]>([
+const orientationItems: RadioGroupItem[] = [
   {
     label: 'Horizontal',
     icon: 'i-lucide-gap-horizontal',
@@ -33,54 +31,53 @@ const orientationItems = ref<RadioGroupItem[]>([
     value: 'vertical',
     class: 'w-20',
   },
-])
+]
 </script>
 <template>
   <UCard title="Input Your Reading Stats">
-    <UForm :state="store.$state" class="space-y-5 w-full">
-      <UFormField class="w-full" label="Pages Read" name="page">
-        <UInputNumber placeholder="Pages" class="w-full" required v-model="store.pages" />
+    <UForm :state="store.$state" class="w-full space-y-5">
+      <UFormField class="w-full" label="Pages Read" name="pages">
+        <UInputNumber v-model="store.pages" class="w-full" :min="0" placeholder="Pages" required />
       </UFormField>
 
       <div class="flex gap-x-5">
-        <UFormField class="w-full" label="Hour" name="tags" :error-pattern="/^tags\..+/">
-          <UInputNumber placeholder="Hour" v-model="store.time.hour" />
+        <UFormField class="w-full" label="Hour" name="time.hour">
+          <UInputNumber v-model="store.time.hour" :min="0" placeholder="Hour" />
         </UFormField>
 
-        <UFormField class="w-full" label="Minutes" name="tags" :error-pattern="/^tags\..+/">
-          <UInputNumber placeholder="Minutes" v-model="store.time.minute" />
+        <UFormField class="w-full" label="Minutes" name="time.minute">
+          <UInputNumber v-model="store.time.minute" :min="0" placeholder="Minutes" />
         </UFormField>
       </div>
-      <UFormField class="w-full" label="Book Title" hint="optional" name="page">
-        <UInput placeholder="Laut Bercerita" class="w-full" v-model="store.title" />
+      <UFormField class="w-full" hint="optional" label="Book Title" name="title">
+        <UInput v-model="store.title" class="w-full" placeholder="Laut Bercerita" />
       </UFormField>
     </UForm>
 
     <USeparator class="my-5" />
 
-    <div class="flex flex-wrap gap-y-5 gap-x-8">
+    <div class="flex flex-wrap gap-x-8 gap-y-5">
       <URadioGroup
+        :model-value="store.textColor"
         legend="Text Color"
         variant="table"
         size="sm"
         orientation="horizontal"
-        default-value="white"
         indicator="hidden"
-        v-model="store.textColor"
         :items="textColorItems"
         :ui="{
           legend: 'text-default',
         }"
+        @update:model-value="(value) => store.setTextColor(value as 'text-black' | 'text-white')"
       />
 
       <URadioGroup
+        v-model="store.orientation"
         legend="Orientation"
         variant="table"
         size="sm"
         indicator="hidden"
         orientation="horizontal"
-        default-value="white"
-        v-model="store.orientation"
         :items="orientationItems"
         :ui="{
           legend: 'text-default',

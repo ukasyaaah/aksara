@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+@import '@nuxt/ui';
+
+@theme {
+  --font-sans: 'Manrope', sans-serif;
+}
+
+@layer base {
+  body {
+    letter-spacing: -0.01em;
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled),
+  summary,
+  a[href],
+  label[for],
+  select {
+    cursor: pointer;
+  }
+
+  :disabled {
+    cursor: not-allowed;
+  }
+
+  button:not([role='radio']),
+  [role='button']:not([role='radio']),
+  a[data-slot='base'],
+  input[data-slot='base'] {
+    min-height: 2.75rem;
+  }
+
+  button:not([role='radio']),
+  [role='button']:not([role='radio']),
+  a[data-slot='base'] {
+    min-width: 2.75rem;
+  }
+}
+
+:root {
+  --ui-radius: 0.375rem;
+}
+
+:root:not(.dark) {
+  --ui-primary: var(--ui-color-primary-800);
+  --ui-bg: var(--ui-color-neutral-50);
+  --ui-bg-muted: var(--ui-color-neutral-100);
+  --ui-text-inverted: var(--ui-color-neutral-50);
+}
+
+button:focus-visible,
+[role='button']:focus-visible,
+a[href]:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--ui-primary);
+  outline-offset: 2px;
+}
+
+label:has([role='radio']:focus-visible) {
+  outline: 2px solid var(--ui-primary);
+  outline-offset: 2px;
+}
+
+.dark {
+  --ui-text-highlighted: var(--ui-color-neutral-50);
+  --ui-bg-inverted: var(--ui-color-neutral-50);
+  --ui-border-inverted: var(--ui-color-neutral-50);
+  --ui-bg: var(--ui-color-neutral-900);
+  --ui-bg-muted: var(--ui-color-neutral-800);
+  --ui-text-inverted: var(--ui-color-neutral-900);
+}

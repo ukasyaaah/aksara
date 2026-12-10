@@ -1,7 +1,7 @@
 <template>
   <UApp>
     <UMain>
-      <RouterView />
+      <NuxtPage />
     </UMain>
   </UApp>
 </template>
