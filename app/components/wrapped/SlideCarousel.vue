@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Book, SlideDescriptor, WrappedStats } from '~/utils/wrappedStats'
 import { slideLabel } from '~/utils/wrappedStats'
+import { wrappedTheme } from '~/utils/wrappedTheme'
 
 const props = defineProps<{
   slides: SlideDescriptor[]
@@ -103,8 +104,8 @@ onBeforeUnmount(() => {
     >
       <div
         ref="frame"
-        class="relative mx-auto w-full max-w-[360px] overflow-hidden rounded-lg border border-default bg-[#F4EDE0]"
-        :style="{ height: `${previewHeight}px` }"
+        class="relative mx-auto w-full max-w-[360px] overflow-hidden rounded-lg border border-default"
+        :style="{ height: `${previewHeight}px`, backgroundColor: wrappedTheme.bg }"
       >
         <div
           v-if="currentSlide"
