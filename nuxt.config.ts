@@ -1,16 +1,15 @@
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-10',
   devtools: { enabled: true },
-  modules: ['@nuxt/ui', '@pinia/nuxt'],
+  modules: ['@nuxt/icon', '@nuxt/fonts', '@pinia/nuxt'],
   css: ['~/assets/css/main.css'],
+  vite: {
+    plugins: [],
+  },
   nitro: {
     prerender: {
       routes: ['/wrapped'],
     },
-  },
-  colorMode: {
-    preference: 'light',
-    fallback: 'light',
   },
   icon: {
     clientBundle: {
@@ -24,6 +23,13 @@ export default defineNuxtConfig({
         name: 'Manrope',
         provider: 'google',
         weights: [300, 400, 500, 600, 700, 800],
+        subsets: ['latin'],
+      },
+      {
+        name: 'Fraunces',
+        provider: 'google',
+        weights: [400, 500, 600, 700, 800],
+        styles: ['normal', 'italic'],
         subsets: ['latin'],
       },
     ],

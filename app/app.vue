@@ -1,7 +1,5 @@
 <template>
-  <UApp>
-    <UMain>
-      <NuxtPage />
-    </UMain>
-  </UApp>
+  <AppToaster>
+    <NuxtPage />
+  </AppToaster>
 </template>
