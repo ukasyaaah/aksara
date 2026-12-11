@@ -159,7 +159,7 @@ function slideSlug(slide: SlideDescriptor): string {
 
 export function slideFileName(slide: SlideDescriptor, index: number, year: number): string {
   const number = String(index + 1).padStart(2, '0')
-  return `readtrail-wrapped-${year}-${number}-${slideSlug(slide)}.png`
+  return `aksara-wrapped-${year}-${number}-${slideSlug(slide)}.png`
 }
 
 export function slideLabel(slide: SlideDescriptor): string {

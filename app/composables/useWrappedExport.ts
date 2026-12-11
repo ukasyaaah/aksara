@@ -128,7 +128,7 @@ export function useWrappedExport() {
       }
 
       const zip = zipSync(files, { level: 0 })
-      downloadBlob(new Blob([zip], { type: 'application/zip' }), `readtrail-wrapped-${year}.zip`)
+      downloadBlob(new Blob([zip], { type: 'application/zip' }), `aksara-wrapped-${year}.zip`)
     } finally {
       isExporting.value = false
       progress.value = { current: 0, total: 0 }

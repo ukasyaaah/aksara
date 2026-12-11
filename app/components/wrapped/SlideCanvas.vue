@@ -117,7 +117,7 @@ const cardStyle = computed(() => ({
   >
     <div class="flex h-full flex-col px-[140px] pb-[250px] pt-[250px]">
       <header class="flex items-center justify-between text-[26px] font-semibold">
-        <span>ReadTrail</span>
+        <span>AKSARA</span>
         <span
           class="rounded-full border px-5 py-1.5 text-[22px] tabular-nums"
           :style="cardStyle"
@@ -340,7 +340,7 @@ const cardStyle = computed(() => ({
               class="inline-flex items-center rounded-full border px-7 py-3 text-[28px] font-semibold"
               :style="cardStyle"
             >
-              readtrail.ukasyaaah.my.id
+              aksara.ukasyaaah.my.id
             </div>
           </div>
         </template>

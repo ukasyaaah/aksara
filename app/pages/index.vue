@@ -3,7 +3,7 @@ import { content } from '~/content/id'
 import { sampleBooks } from '~/content/sample'
 
 useSeoMeta({
-  title: 'ReadTrail · Kartu bacaan dan rekap tahunan',
+  title: 'AKSARA · Kartu bacaan dan rekap tahunan',
   description: content.hero.subtitle,
 })
 
@@ -67,7 +67,7 @@ const chartBars = [18, 26, 14, 34, 22, 40, 30, 48, 24, 36, 44, 20]
             }"
           >
             <div class="flex items-center justify-between text-[8px] font-semibold uppercase tracking-[0.16em] text-white/45">
-              <span>ReadTrail</span>
+              <span>AKSARA</span>
               <span>2026</span>
             </div>
             <p class="mt-8 text-[54px] font-extrabold leading-none tracking-[-0.06em] text-white/90">
@@ -253,7 +253,7 @@ const chartBars = [18, 26, 14, 34, 22, 40, 30, 48, 24, 36, 44, 20]
             }"
           >
             <div class="flex items-center justify-between text-[8px] font-semibold uppercase tracking-[0.16em] text-white/45">
-              <span>ReadTrail</span>
+              <span>AKSARA</span>
               <span>2026</span>
             </div>
             <p class="mt-14 text-[46px] font-extrabold leading-none tracking-[-0.06em] text-white">2026</p>

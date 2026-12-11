@@ -1,4 +1,4 @@
-# readtrail
+# AKSARA
 
 Turn your reading into shareable images, built with Nuxt 4 and Nuxt UI.
 

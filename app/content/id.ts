@@ -18,7 +18,7 @@ export const content = {
   wrappedSection: {
     title: 'Setahun buku, jadi carousel yang rapi.',
     subtitle:
-      'Unggah sampul, lengkapi judul, rating, dan bulan selesai. ReadTrail menyusun slide pembuka, rak buku, rating tertinggi, buku terpanjang, bulan tersibuk, dan penutup.',
+      'Unggah sampul, lengkapi judul, rating, dan bulan selesai. AKSARA menyusun slide pembuka, rak buku, rating tertinggi, buku terpanjang, bulan tersibuk, dan penutup.',
     link: 'Buka Reading Wrapped',
   },
   privacy: {

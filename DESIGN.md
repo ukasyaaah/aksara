@@ -1,4 +1,4 @@
-# ReadTrail Design Direction
+# AKSARA Design Direction
 
 **Reading Wrapped**: aplikasi rekap bacaan tahunan menjadi kartu dan slide story 1080×1920 px. Privasi first, browser-only.
 
@@ -6,7 +6,7 @@
 
 ## Identity
 
-Ruang baca malam dengan kaca bening. ReadTrail terasa seperti meja baca di balik jendela besar: latar gelap yang tenang, cahaya biru dingin dari satu sisi, lampu baca hangat dari sisi lain, dan panel kaca yang memantulkan cahaya itu. Bukan dashboard gelap generik, bukan pelangi neon.
+Ruang baca malam dengan kaca bening. AKSARA terasa seperti meja baca di balik jendela besar: latar gelap yang tenang, cahaya biru dingin dari satu sisi, lampu baca hangat dari sisi lain, dan panel kaca yang memantulkan cahaya itu. Bukan dashboard gelap generik, bukan pelangi neon.
 
 Arah visual ini dipilih eksplisit oleh pemilik produk: **macOS 27 Liquid Glass**.
 

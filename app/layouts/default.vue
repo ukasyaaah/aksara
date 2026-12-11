@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BRAND_NAME } from '~/content/brand'
+import { BRAND_EXPANSION, BRAND_NAME } from '~/content/brand'
 
 const route = useRoute()
 const mobileMenuOpen = ref(false)
@@ -55,7 +55,7 @@ onMounted(() => {
         <NuxtLink
           to="/"
           class="rounded-lg px-1 py-1 text-[1.35rem] font-extrabold leading-none tracking-[-0.04em] text-[var(--color-mist-100)] transition-opacity hover:opacity-80"
-          aria-label="ReadTrail, kembali ke beranda"
+          aria-label="AKSARA, kembali ke beranda"
         >
           {{ BRAND_NAME }}<span class="text-[var(--color-lens-cyan)]">.</span>
         </NuxtLink>
@@ -136,6 +136,9 @@ onMounted(() => {
             <p class="text-lg font-extrabold tracking-[-0.03em]">
               {{ BRAND_NAME }}<span class="text-[var(--color-lens-cyan)]">.</span>
             </p>
+            <p class="mt-1 text-[10px] font-medium leading-snug tracking-[0.06em] text-[var(--color-mist-600)]">
+              {{ BRAND_EXPANSION }}
+            </p>
             <p class="mt-2 text-sm leading-relaxed text-[var(--color-mist-500)]">
               Kartu sesi baca dan Reading Wrapped dibuat di peramban Anda. Tidak ada data yang dikirim atau disimpan di server.
             </p>
@@ -145,7 +148,7 @@ onMounted(() => {
             <NuxtLink to="/track" class="transition-colors hover:text-white">Track Read</NuxtLink>
             <NuxtLink to="/wrapped" class="transition-colors hover:text-white">Wrapped</NuxtLink>
             <a
-              href="https://github.com/ukasyaaah/readtrail"
+              href="https://github.com/ukasyaaah/aksara"
               target="_blank"
               rel="noopener noreferrer"
               class="transition-colors hover:text-white"
@@ -156,7 +159,7 @@ onMounted(() => {
         </div>
 
         <p class="mt-8 text-xs text-[var(--color-mist-600)]">
-          ReadTrail {{ new Date().getFullYear() }}. Dibuat untuk pembaca yang suka menutup tahun dengan rapi.
+          AKSARA {{ new Date().getFullYear() }}. Dibuat untuk pembaca yang suka menutup tahun dengan rapi.
         </p>
       </div>
     </footer>

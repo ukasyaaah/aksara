@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({
-  title: 'Track Read · ReadTrail',
+  title: 'Track Read · AKSARA',
   description:
     'Catat sesi baca, hitung pace per halaman, dan unduh kartu statistik transparan langsung dari peramban.',
 })

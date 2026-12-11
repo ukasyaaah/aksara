@@ -37,7 +37,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'id' },
-      title: 'ReadTrail · Kartu bacaan dan rekap tahunan',
+      title: 'AKSARA · Kartu bacaan dan rekap tahunan',
       link: [
         { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
         { rel: 'icon', href: '/favicon-32x32.png', type: 'image/png' },
@@ -51,25 +51,25 @@ export default defineNuxtConfig({
           content:
             'Catat sesi baca, unduh kartu statistik transparan, dan susun Reading Wrapped 1080 x 1920. Semua diproses di peramban.',
         },
-        { property: 'og:url', content: 'https://readtrail.ukasyaaah.my.id' },
+        { property: 'og:url', content: 'https://aksara.ukasyaaah.my.id' },
         { property: 'og:type', content: 'website' },
-        { property: 'og:title', content: 'ReadTrail · Kartu bacaan dan rekap tahunan' },
+        { property: 'og:title', content: 'AKSARA · Kartu bacaan dan rekap tahunan' },
         {
           property: 'og:description',
           content: 'Reading Wrapped dan kartu sesi baca, tanpa akun dan tanpa server.',
         },
-        { property: 'og:image', content: 'https://readtrail.ukasyaaah.my.id/og-image.png' },
+        { property: 'og:image', content: 'https://aksara.ukasyaaah.my.id/og-image.png' },
         { property: 'og:image:width', content: '1200' },
         { property: 'og:image:height', content: '630' },
         { name: 'twitter:card', content: 'summary_large_image' },
-        { property: 'twitter:domain', content: 'readtrail.ukasyaaah.my.id' },
-        { property: 'twitter:url', content: 'https://readtrail.ukasyaaah.my.id' },
-        { name: 'twitter:title', content: 'ReadTrail · Kartu bacaan dan rekap tahunan' },
+        { property: 'twitter:domain', content: 'aksara.ukasyaaah.my.id' },
+        { property: 'twitter:url', content: 'https://aksara.ukasyaaah.my.id' },
+        { name: 'twitter:title', content: 'AKSARA · Kartu bacaan dan rekap tahunan' },
         {
           name: 'twitter:description',
           content: 'Reading Wrapped dan kartu sesi baca, tanpa akun dan tanpa server.',
         },
-        { name: 'twitter:image', content: 'https://readtrail.ukasyaaah.my.id/og-image.png' },
+        { name: 'twitter:image', content: 'https://aksara.ukasyaaah.my.id/og-image.png' },
         ...(process.env.NODE_ENV === 'production'
           ? [
               {

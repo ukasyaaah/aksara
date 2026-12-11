@@ -3,7 +3,7 @@ import type { BookPatch } from '~/utils/wrappedStats'
 import { useWrappedExport } from '~/composables/useWrappedExport'
 
 useSeoMeta({
-  title: 'Reading Wrapped · ReadTrail',
+  title: 'Reading Wrapped · AKSARA',
   description:
     'Ubah setahun membaca menjadi slide 1080 x 1920 siap bagikan. Semuanya diproses secara privat di peramban Anda.',
 })
