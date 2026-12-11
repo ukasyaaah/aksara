@@ -92,12 +92,20 @@ definePageMeta({
       <!-- Horizontal scroll -->
       <div class="overflow-x-auto snap-x snap-mandatory flex gap-6 py-4 px-2">
         <div
-          v-for="(book, i) in sampleBooks"
+          v-for="book in sampleBooks"
           :key="book.id"
           class="flex-shrink-0 w-64 snap-center"
         >
-          <div class="aspect-[2/3] bg-[var(--color-cocoa-200)] rounded-md border border-[var(--color-cocoa-300)]" />
+          <img
+            :src="book.cover"
+            :alt="`Sampul ${book.title}`"
+            width="256"
+            height="384"
+            loading="lazy"
+            class="aspect-[2/3] w-full rounded-md border border-[var(--color-cocoa-300)] object-cover"
+          />
           <p class="mt-3 font-medium text-[var(--color-cocoa-900)] truncate">{{ book.title }}</p>
+          <p class="text-sm text-[var(--ui-text-muted)]">{{ book.author }}</p>
         </div>
       </div>
     </section>
@@ -108,8 +116,8 @@ definePageMeta({
         {{ content.steps.title }}
       </h2>
       <div class="grid md:grid-cols-3 gap-8">
-        <div v-for="step in [content.steps.step1, content.steps.step2, content.steps.step3]" :key="step">
-          <div class="text-4xl font-bold font-display text-[var(--color-aqua-800)] mb-2">0{{ step }}</div>
+        <div v-for="(step, index) in [content.steps.step1, content.steps.step2, content.steps.step3]" :key="step">
+          <div class="text-4xl font-bold font-display text-[var(--color-aqua-800)] mb-2">0{{ index + 1 }}</div>
           <p class="text-[var(--ui-text-muted)]">{{ step }}</p>
         </div>
       </div>

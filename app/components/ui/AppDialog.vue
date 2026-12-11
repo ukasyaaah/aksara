@@ -30,7 +30,7 @@ function onClose() {
 <template>
   <dialog
     ref="dialogRef"
-    class="backdrop:bg-black/50 rounded-lg border border-[var(--ui-border)] bg-[var(--ui-bg)] p-6 text-[var(--ui-text-highlighted)] shadow-xl max-w-lg w-full"
+    class="backdrop:bg-black/50 fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 m-0 rounded-lg border border-[var(--ui-border)] bg-[var(--ui-bg)] p-6 text-[var(--ui-text-highlighted)] shadow-xl max-w-lg w-[calc(100%-2rem)]"
     @close="onClose"
     @keydown.esc="onClose"
   >

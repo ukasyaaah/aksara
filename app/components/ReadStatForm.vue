@@ -59,7 +59,7 @@ const store = useReadStore()
           { label: 'Black', value: 'text-black' },
         ]"
         legend="Text Color"
-        @update:model-value="store.setTextColor"
+        @update:model-value="(val: string | number) => store.setTextColor(val as 'text-black' | 'text-white')"
       />
       <AppRadioGroup
         v-model="store.orientation"
