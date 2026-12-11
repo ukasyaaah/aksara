@@ -31,7 +31,7 @@ definePageMeta({
           rel="noopener noreferrer"
           class="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[var(--color-aqua-800)] px-4 py-2 text-sm font-semibold text-[var(--color-cocoa-50)] hover:opacity-90 transition-opacity"
         >
-          <UIcon name="i-lucide-github" class="size-4" />
+          <AppIcon name="i-lucide-github" class="size-4" />
           Star on GitHub
         </a>
       </div>

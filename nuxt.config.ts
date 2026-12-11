@@ -8,6 +8,11 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  components: [
+    { path: '~/components/ui', prefix: 'App' },
+    { path: '~/components/wrapped', prefix: 'Wrapped' },
+    { path: '~/components', prefix: '' },
+  ],
   nitro: {
     prerender: {
       routes: ['/', '/track', '/wrapped'],

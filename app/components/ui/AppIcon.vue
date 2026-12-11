@@ -6,5 +6,5 @@ defineProps<{
 </script>
 
 <template>
-  <UIcon :name="name" :class="class" aria-hidden="true" />
+  <Icon :name="name" :class="class" aria-hidden="true" />
 </template>
