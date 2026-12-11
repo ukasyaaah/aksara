@@ -33,8 +33,14 @@ function onDrop(e: DragEvent) {
 
 <template>
   <label
-    class="relative flex min-h-[160px] cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-[var(--ui-border)] bg-[var(--ui-bg-muted)] px-5 py-8 text-center transition-colors hover:border-[var(--ui-primary)] hover:bg-[var(--ui-bg)] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--ui-primary)]"
-    :class="{ 'opacity-60 cursor-not-allowed': disabled, 'border-[var(--ui-primary)] bg-[var(--ui-bg)]': isDragging }"
+    class="relative flex min-h-44 cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border border-dashed px-5 py-8 text-center transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--color-lens-cyan)]"
+    :class="
+      disabled
+        ? 'cursor-not-allowed opacity-60'
+        : isDragging
+          ? 'border-[var(--color-lens-cyan)] bg-[rgba(10,132,255,0.12)]'
+          : 'border-white/15 bg-white/[0.025] hover:border-white/30 hover:bg-white/[0.045]'
+    "
     :aria-describedby="descriptionId"
     @dragenter.prevent="!disabled && (dragDepth++, isDragging = true)"
     @dragleave.prevent="!disabled && (dragDepth--, dragDepth === 0 && (isDragging = false))"

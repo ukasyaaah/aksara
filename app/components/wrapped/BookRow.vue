@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { Book, BookPatch } from '~/utils/wrappedStats'
-import { MONTH_NAMES } from '~/utils/wrappedStats'
 
 const props = defineProps<{
   book: Book
@@ -17,10 +16,30 @@ const titleTouched = ref(false)
 const pagesTouched = ref(false)
 const ratingValues = [1, 2, 3, 4, 5] as const
 
+const MONTH_NAMES_ID = [
+  'Januari',
+  'Februari',
+  'Maret',
+  'April',
+  'Mei',
+  'Juni',
+  'Juli',
+  'Agustus',
+  'September',
+  'Oktober',
+  'November',
+  'Desember',
+] as const
+
 const monthItems = [
-  { label: 'Not set', value: 0 },
-  ...MONTH_NAMES.map((label, index) => ({ label, value: index + 1 })),
+  { label: 'Belum diisi', value: 0 },
+  ...MONTH_NAMES_ID.map((label, index) => ({ label, value: index + 1 })),
 ]
+
+const titleId = useId()
+const authorId = useId()
+const monthId = useId()
+const pagesId = useId()
 
 const titleError = computed(() => {
   if (!titleTouched.value) {
@@ -28,7 +47,7 @@ const titleError = computed(() => {
   }
 
   if (props.book.title.trim().length === 0) {
-    return 'Title is required'
+    return 'Judul wajib diisi'
   }
 
   return undefined
@@ -40,7 +59,7 @@ const pagesError = computed(() => {
   }
 
   if (!Number.isInteger(props.book.pages) || props.book.pages < 1 || props.book.pages > 9999) {
-    return 'Use a whole number from 1 to 9999'
+    return 'Gunakan angka bulat dari 1 sampai 9999'
   }
 
   return undefined
@@ -48,7 +67,7 @@ const pagesError = computed(() => {
 
 const coverAlt = computed(() => {
   const title = props.book.title.trim()
-  return title ? `Cover of ${title}` : `Cover ${props.index + 1}`
+  return title ? `Sampul ${title}` : `Sampul buku ${props.index + 1}`
 })
 
 function updateTitle(value: string | number) {
@@ -98,9 +117,12 @@ function onPagesBlur() {
 </script>
 
 <template>
-  <li :id="`wrapped-book-${book.id}`" class="py-5">
+  <li
+    :id="`wrapped-book-${book.id}`"
+    class="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5"
+  >
     <div class="grid grid-cols-[68px_minmax(0,1fr)] gap-4 sm:grid-cols-[88px_minmax(0,1fr)]">
-      <div class="space-y-2">
+      <div>
         <img
           :src="book.cover"
           :alt="coverAlt"
@@ -108,30 +130,29 @@ function onPagesBlur() {
           height="132"
           loading="lazy"
           decoding="async"
-          class="aspect-[2/3] w-full rounded border border-[var(--ui-border)] object-cover"
+          class="aspect-[2/3] w-full rounded-lg border border-white/12 object-cover"
         />
       </div>
 
       <div class="min-w-0 space-y-3">
         <div class="flex min-h-8 items-center justify-between gap-3">
-          <p class="text-xs font-semibold text-[var(--ui-text-muted)]">Book {{ index + 1 }}</p>
-          <AppButton
-            variant="outline"
-            size="sm"
-            class="text-red-600 border-red-200 hover:bg-red-50"
-            :aria-label="`Remove ${book.title.trim() || `book ${index + 1}`}`"
+          <p class="text-xs font-semibold text-[var(--color-mist-500)]">Buku {{ index + 1 }}</p>
+          <button
+            type="button"
+            class="inline-flex size-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#ff9f9f] transition-colors hover:border-[#ff6b6b]/40 hover:bg-[#c92a2a]/20"
+            :aria-label="`Hapus ${book.title.trim() || `buku ${index + 1}`}`"
             @click="emit('remove')"
           >
             <AppIcon name="i-lucide-trash-2" class="size-4" />
-          </AppButton>
+          </button>
         </div>
 
-        <AppFormField label="Title" :error="titleError" required>
+        <AppFormField :id="titleId" label="Judul" :error="titleError" required>
           <AppInput
+            :id="titleId"
             :model-value="book.title"
             maxlength="120"
-            placeholder="Book title"
-            class="w-full"
+            placeholder="Judul buku"
             data-wrapped-title
             @update:model-value="updateTitle"
             @blur="onTitleBlur"
@@ -139,12 +160,12 @@ function onPagesBlur() {
           />
         </AppFormField>
 
-        <AppFormField label="Author" hint="Optional">
+        <AppFormField :id="authorId" label="Penulis" hint="Opsional">
           <AppInput
+            :id="authorId"
             :model-value="book.author ?? ''"
             maxlength="80"
-            placeholder="Author name"
-            class="w-full"
+            placeholder="Nama penulis"
             @update:model-value="onAuthorInput"
             @blur="onAuthorBlur"
           />
@@ -153,21 +174,25 @@ function onPagesBlur() {
     </div>
 
     <div
-      class="mt-4 grid gap-3 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,0.85fr)] sm:pl-[104px]"
+      class="mt-4 grid gap-4 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,0.8fr)] sm:pl-[104px]"
     >
       <div role="group" aria-label="Rating">
-        <p class="mb-1.5 text-sm font-medium text-[var(--ui-text-highlighted)]">
+        <p class="mb-1.5 text-sm font-medium text-[var(--color-mist-100)]">
           Rating
-          <span class="font-normal text-[var(--ui-text-muted)]">Optional</span>
+          <span class="font-normal text-[var(--color-mist-600)]">Opsional</span>
         </p>
         <div class="flex">
           <button
             v-for="value in ratingValues"
             :key="value"
             type="button"
-            class="flex size-11 items-center justify-center rounded-md transition-colors hover:bg-[var(--ui-bg-muted)] hover:text-[var(--ui-text-highlighted)]"
-            :class="book.rating && value <= book.rating ? 'text-[var(--ui-primary)]' : 'text-[var(--ui-text-muted)]'"
-            :aria-label="`Rate ${value} ${value === 1 ? 'star' : 'stars'}`"
+            class="flex size-11 items-center justify-center rounded-xl transition-colors hover:bg-white/[0.06] hover:text-[var(--color-mist-100)]"
+            :class="
+              book.rating && value <= book.rating
+                ? 'text-[var(--color-lens-cyan)]'
+                : 'text-[var(--color-mist-600)]'
+            "
+            :aria-label="`Beri ${value} bintang`"
             :aria-pressed="book.rating === value"
             @click="setRating(value)"
           >
@@ -177,28 +202,27 @@ function onPagesBlur() {
             />
           </button>
         </div>
-        <p class="mt-1 text-xs text-[var(--ui-text-muted)]">
-          {{ book.rating ? `${book.rating} of 5` : 'Not rated' }}
+        <p class="mt-1 text-xs text-[var(--color-mist-600)]">
+          {{ book.rating ? `${book.rating} dari 5` : 'Belum dinilai' }}
         </p>
       </div>
 
-      <AppFormField label="Finished" hint="Optional">
+      <AppFormField :id="monthId" label="Selesai" hint="Opsional">
         <AppSelect
+          :id="monthId"
           :model-value="book.month ?? 0"
           :options="monthItems"
-          class="w-full"
-          placeholder="Month"
           @update:model-value="onMonthChange"
         />
       </AppFormField>
 
-      <AppFormField label="Pages" hint="Optional" :error="pagesError">
+      <AppFormField :id="pagesId" label="Halaman" hint="Opsional" :error="pagesError">
         <AppNumberInput
+          :id="pagesId"
           :model-value="book.pages"
           :min="1"
           :max="9999"
-          placeholder="Pages"
-          class="w-full"
+          placeholder="Halaman"
           @update:model-value="onPagesChange"
           @blur="onPagesBlur"
         />

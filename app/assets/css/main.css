@@ -1,40 +1,48 @@
 @import 'tailwindcss';
 
 @theme static {
-  --font-sans: 'Manrope', sans-serif;
-  --font-display: 'Fraunces', serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+  --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
 
-  --color-purple-50: #f6f5fa;
-  --color-purple-100: #ebe9f5;
-  --color-purple-200: #d8d4ec;
-  --color-purple-300: #b5ace1;
-  --color-purple-400: #9b8dc0;
-  --color-purple-500: #8272ad;
-  --color-purple-600: #6b5a97;
-  --color-purple-700: #56477c;
-  --color-purple-800: #473a67;
-  --color-purple-900: #3c3255;
-  --color-purple-950: #241d34;
+  --color-ink-950: #050507;
+  --color-ink-900: #09090d;
+  --color-ink-800: #101016;
+  --color-ink-700: #17171f;
+  --color-ink-600: #23232d;
 
-  --color-paper-50: #fffcff;
-  --color-paper-100: #f6f5f6;
-  --color-paper-200: #eae8ea;
-  --color-paper-300: #d5d3d5;
-  --color-paper-400: #9e9c9e;
-  --color-paper-500: #737173;
-  --color-paper-600: #575557;
-  --color-paper-700: #403e40;
-  --color-paper-800: #262426;
-  --color-paper-900: #141314;
-  --color-paper-950: #0a0a0a;
+  --color-mist-100: #f5f5f7;
+  --color-mist-300: #c9c9d2;
+  --color-mist-500: #a1a1aa;
+  --color-mist-600: #8b8b94;
+
+  --color-lens-blue: #0a84ff;
+  --color-lens-cyan: #64d2ff;
+  --color-lens-violet: #bf5af2;
+  --color-lens-green: #30d158;
+  --color-lens-amber: #ffb340;
 }
 
 @layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-ink-950);
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  }
+
   body {
-    letter-spacing: -0.01em;
-    background-color: var(--color-paper-50);
-    color: var(--color-paper-900);
+    min-height: 100vh;
+    background-color: var(--color-ink-950);
+    color: var(--color-mist-100);
     font-family: var(--font-sans);
+    letter-spacing: -0.011em;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(100, 210, 255, 0.32);
+    color: var(--color-mist-100);
   }
 
   button:not(:disabled),
@@ -50,11 +58,6 @@
     cursor: not-allowed;
   }
 
-  ::selection {
-    background-color: var(--color-purple-200);
-    color: var(--color-paper-900);
-  }
-
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
@@ -62,39 +65,173 @@
   }
 }
 
-:root {
-  --ui-radius: 0.75rem;
-  --ui-primary: var(--color-purple-600);
-  --ui-bg: var(--color-paper-50);
-  --ui-bg-muted: var(--color-paper-100);
-  --ui-bg-accented: var(--color-paper-200);
-  --ui-text: var(--color-paper-700);
-  --ui-text-highlighted: var(--color-paper-900);
-  --ui-text-muted: var(--color-paper-500);
-  --ui-border: var(--color-paper-200);
+/* The environment gives the glass something to refract: a dark reading room
+   with a cool window glow, a warm lamp pool, and a faint violet edge. */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--color-ink-950);
 }
 
-.dark {
-  --color-paper-50: #141314;
-  --color-paper-100: #1f1d1f;
-  --color-paper-200: #2e2c2e;
-  --color-paper-300: #424042;
-  --color-paper-400: #737173;
-  --color-paper-500: #9e9c9e;
-  --color-paper-600: #b8b6b8;
-  --color-paper-700: #d5d3d5;
-  --color-paper-800: #eae8ea;
-  --color-paper-900: #fffcff;
-  --color-paper-950: #ffffff;
+.ambient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(58% 46% at 78% 4%, rgba(10, 132, 255, 0.26) 0%, transparent 68%),
+    radial-gradient(48% 38% at 12% 24%, rgba(191, 90, 242, 0.14) 0%, transparent 70%),
+    radial-gradient(52% 44% at 68% 92%, rgba(255, 179, 64, 0.1) 0%, transparent 72%),
+    radial-gradient(40% 34% at 22% 86%, rgba(100, 210, 255, 0.08) 0%, transparent 70%);
+}
 
-  --ui-primary: var(--color-purple-300);
-  --ui-bg: var(--color-paper-50);
-  --ui-bg-muted: var(--color-paper-100);
-  --ui-bg-accented: var(--color-paper-200);
-  --ui-text: var(--color-paper-300);
-  --ui-text-highlighted: var(--color-paper-900);
-  --ui-text-muted: var(--color-paper-500);
-  --ui-border: var(--color-paper-200);
+.ambient::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Floating chrome. Backdrop blur is reserved for surfaces that actually float
+   above the page: the nav dock, dialogs, and toasts. */
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 24px 80px -24px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+}
+
+.glass-strong {
+  background: linear-gradient(180deg, rgba(24, 24, 32, 0.82), rgba(10, 10, 15, 0.72));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 40px 120px -30px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+}
+
+/* Content surfaces. They read as glass through specular edges and translucent
+   fills, without stacking blur on every card in the page. */
+.panel {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 32px 80px -48px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.panel-hover {
+  transition:
+    border-color 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.panel-hover:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
+}
+
+.control {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.control:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.control:focus-visible {
+  border-color: rgba(100, 210, 255, 0.55);
+  box-shadow:
+    0 0 0 3px rgba(10, 132, 255, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Prominent action. Silver, not blue: white-on-blue fails AA at small sizes,
+   and the bright metal is closer to the macOS liquid glass language. */
+.btn-primary {
+  background: linear-gradient(180deg, #ffffff 0%, #dedee5 52%, #c9c9d2 100%);
+  color: #08080c;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.18) inset,
+    0 14px 34px -14px rgba(255, 255, 255, 0.35);
+  transition:
+    filter 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.04);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.18) inset,
+    0 18px 44px -14px rgba(255, 255, 255, 0.42);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px) scale(0.995);
+}
+
+.btn-glass {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-mist-100);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.btn-glass:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.btn-glass:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.hairline {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* The export is a transparent PNG, so the preview sits on a checkerboard to
+   make the transparency readable before the file is downloaded. */
+.checkerboard {
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.045) 75%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.045) 75%);
+  background-position:
+    0 0,
+    8px 8px;
+  background-size: 16px 16px;
+}
+
+.text-balance {
+  text-wrap: balance;
 }
 
 button:focus-visible,
@@ -102,7 +239,19 @@ button:focus-visible,
 a[href]:focus-visible,
 input:focus-visible,
 select:focus-visible,
+textarea:focus-visible,
 summary:focus-visible {
-  outline: 2px solid var(--ui-primary);
-  outline-offset: 2px;
+  outline: 2px solid var(--color-lens-cyan);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

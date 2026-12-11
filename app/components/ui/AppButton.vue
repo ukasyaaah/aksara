@@ -12,14 +12,14 @@ defineProps<{
   <button
     :type="type ?? 'button'"
     :disabled="disabled"
-    class="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+    class="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition disabled:opacity-45"
     :class="[
-      size === 'sm' ? 'min-h-9 px-3 py-1.5 text-xs' : size === 'lg' ? 'min-h-12 px-6 py-3 text-base' : '',
+      size === 'sm' ? 'px-3.5 text-xs' : size === 'lg' ? 'min-h-12 px-6 text-base' : '',
       variant === 'solid'
-        ? 'bg-[var(--ui-primary)] text-[var(--ui-bg)] hover:opacity-90 focus-visible:outline-[var(--ui-primary)]'
+        ? 'btn-primary'
         : variant === 'soft'
-          ? 'bg-[var(--ui-bg-muted)] text-[var(--ui-text-highlighted)] hover:bg-[var(--ui-bg-accented)] focus-visible:outline-[var(--ui-primary)]'
-          : 'border border-[var(--ui-border)] bg-[var(--ui-bg)] text-[var(--ui-text-highlighted)] hover:bg-[var(--ui-bg-muted)] focus-visible:outline-[var(--ui-primary)]',
+          ? 'btn-glass'
+          : 'border border-white/12 bg-transparent text-[var(--color-mist-100)] hover:border-white/25 hover:bg-white/[0.06]',
     ]"
   >
     <slot />

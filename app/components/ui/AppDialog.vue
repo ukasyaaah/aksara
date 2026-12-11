@@ -9,6 +9,7 @@ const emit = defineEmits<{
 }>()
 
 const dialogRef = ref<HTMLDialogElement | null>(null)
+const titleId = useId()
 
 watch(
   () => props.open,
@@ -30,12 +31,14 @@ function onClose() {
 <template>
   <dialog
     ref="dialogRef"
-    class="backdrop:bg-black/50 fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 m-0 rounded-lg border border-[var(--ui-border)] bg-[var(--ui-bg)] p-6 text-[var(--ui-text-highlighted)] shadow-xl max-w-lg w-[calc(100%-2rem)]"
+    :aria-labelledby="title ? titleId : undefined"
+    class="glass-strong m-0 w-[calc(100%-2rem)] max-w-lg rounded-[28px] p-6 text-[var(--color-mist-100)] backdrop:bg-black/70 sm:p-8"
     @close="onClose"
     @keydown.esc="onClose"
+    @click.self="onClose"
   >
     <div class="space-y-4">
-      <div v-if="title" class="text-lg font-semibold">{{ title }}</div>
+      <h2 v-if="title" :id="titleId" class="text-lg font-bold tracking-[-0.02em]">{{ title }}</h2>
       <slot />
     </div>
   </dialog>

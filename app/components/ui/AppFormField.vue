@@ -1,5 +1,5 @@
 <script setup lang="ts">
-defineProps<{
+const props = defineProps<{
   label?: string
   name?: string
   hint?: string
@@ -11,14 +11,17 @@ defineProps<{
 
 <template>
   <div class="space-y-1.5">
-    <div v-if="label" class="flex items-center justify-between">
-      <label :for="id" class="text-sm font-medium text-[var(--ui-text-highlighted)]">
+    <div v-if="label" class="flex items-center justify-between gap-3">
+      <label :for="id" class="text-sm font-medium text-[var(--color-mist-100)]">
         {{ label }}
-        <span v-if="required" class="text-red-600">*</span>
+        <span v-if="required" class="text-[#ff9f9f]">*</span>
       </label>
-      <span v-if="hint" class="text-xs text-[var(--ui-text-muted)]">{{ hint }}</span>
+      <span v-if="hint" class="text-xs text-[var(--color-mist-600)]">{{ hint }}</span>
     </div>
     <slot />
-    <p v-if="error" class="text-xs text-red-600 font-medium">{{ error }}</p>
+    <p v-if="error" class="flex items-center gap-1.5 text-xs font-medium text-[#ff9f9f]">
+      <AppIcon name="i-lucide-circle-alert" class="size-3.5 shrink-0" />
+      {{ error }}
+    </p>
   </div>
 </template>

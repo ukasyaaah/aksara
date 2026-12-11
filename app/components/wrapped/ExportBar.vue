@@ -32,7 +32,7 @@ const exportHint = computed(() => {
   }
 
   if (props.missingTitles > 0) {
-    return 'Download terbuka jika semua buku punya judul.'
+    return 'Tombol unduh terbuka setelah semua buku punya judul.'
   }
 
   return 'PNG 1080 × 1920 px.'
@@ -47,7 +47,7 @@ async function renderStage(slide: SlideDescriptor, index: number) {
   const element = stage.value?.querySelector<HTMLElement>('[data-wrapped-slide]')
 
   if (!element) {
-    throw new Error('The slide stage did not render')
+    throw new Error('Stage slide gagal dirender')
   }
 
   const images = Array.from(element.querySelectorAll('img'))
@@ -79,7 +79,7 @@ async function handleDownloadSlide() {
     })
   } catch {
     toast.add({
-      title: 'Download gagal',
+      title: 'Unduhan gagal',
       description: 'Slide ini tidak bisa dirender. Coba lagi.',
       icon: 'i-lucide-circle-x',
       color: 'error',
@@ -105,7 +105,7 @@ async function handleDownloadAll() {
   } catch (error) {
     const failedSlide = error instanceof WrappedExportError ? error.slideNumber : undefined
     toast.add({
-      title: 'Export ZIP gagal',
+      title: 'Ekspor ZIP gagal',
       description: failedSlide
         ? `Slide ${failedSlide} tidak bisa dirender. ZIP tidak diunduh.`
         : 'ZIP tidak bisa dibuat. File tidak diunduh.',
@@ -119,32 +119,43 @@ async function handleDownloadAll() {
 </script>
 
 <template>
-  <div class="space-y-3">
-    <div class="grid gap-2">
-      <AppButton
-        variant="solid"
+  <div class="space-y-4">
+    <h2 class="text-base font-bold tracking-[-0.02em]">Unduh & ekspor</h2>
+
+    <div class="grid gap-2.5">
+      <button
+        type="button"
+        class="btn-primary inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl px-4 text-sm font-bold disabled:opacity-45"
         :disabled="isBlocked || isExporting"
         @click="handleDownloadSlide"
       >
-        <AppIcon v-if="!isSingleExporting" name="i-lucide-download" class="size-4" />
-        <AppIcon v-else name="i-lucide-loader-2" class="size-4 animate-spin" />
-        {{ isSingleExporting ? 'Downloading...' : 'Download slide' }}
-      </AppButton>
-      <AppButton
-        variant="outline"
+        <AppIcon
+          :name="isSingleExporting ? 'i-lucide-loader-circle' : 'i-lucide-download'"
+          :class="['size-4', isSingleExporting ? 'animate-spin' : '']"
+        />
+        {{ isSingleExporting ? 'Mengunduh...' : 'Unduh slide ini' }}
+      </button>
+
+      <button
+        type="button"
+        class="btn-glass inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl px-4 text-sm font-semibold disabled:opacity-45"
         :disabled="isBlocked || isExporting"
         @click="handleDownloadAll"
       >
-        <AppIcon v-if="!isZipExporting" name="i-lucide-archive" class="size-4" />
-        <AppIcon v-else name="i-lucide-loader-2" class="size-4 animate-spin" />
-        {{ isZipExporting ? 'Generating ZIP...' : 'Download all (ZIP)' }}
-      </AppButton>
+        <AppIcon
+          :name="isZipExporting ? 'i-lucide-loader-circle' : 'i-lucide-archive'"
+          :class="['size-4', isZipExporting ? 'animate-spin' : '']"
+        />
+        {{ isZipExporting ? 'Membuat ZIP...' : 'Unduh semua (ZIP)' }}
+      </button>
     </div>
 
     <div v-if="isZipExporting" class="space-y-2" role="status" aria-live="polite">
       <div class="flex justify-between gap-3 text-sm">
-        <span class="font-black text-[var(--ui-text-highlighted)]">Rendering slide</span>
-        <span class="font-black tabular-nums text-[var(--ui-text-muted)]"> {{ progress.current }} / {{ progress.total }} </span>
+        <span class="font-semibold">Merender slide</span>
+        <span class="font-semibold tabular-nums text-[var(--color-mist-500)]">
+          {{ progress.current }} / {{ progress.total }}
+        </span>
       </div>
       <AppProgress :model-value="progress.current" :max="progress.total" />
     </div>
@@ -152,12 +163,12 @@ async function handleDownloadAll() {
     <button
       v-if="missingTitles > 0"
       type="button"
-      class="w-full rounded-lg px-2 py-1 text-left text-sm font-semibold leading-relaxed text-[var(--ui-primary)] underline decoration-2 underline-offset-4 hover:decoration-[var(--color-purple-400)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ui-primary)]"
+      class="w-full rounded-xl px-1 py-1.5 text-left text-sm font-semibold text-[var(--color-lens-cyan)] underline decoration-2 underline-offset-4 hover:opacity-85"
       @click="emit('focus-empty')"
     >
-      {{ missingTitles }} buku belum berjudul
+      {{ missingTitles }} buku belum diberi judul
     </button>
-    <p v-else class="px-2 text-xs font-bold leading-relaxed text-[var(--ui-text-muted)]">{{ exportHint }}</p>
+    <p v-else class="text-xs leading-relaxed text-[var(--color-mist-600)]">{{ exportHint }}</p>
 
     <div
       ref="stage"

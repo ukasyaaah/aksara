@@ -3,9 +3,9 @@ import type { BookPatch } from '~/utils/wrappedStats'
 import { useWrappedExport } from '~/composables/useWrappedExport'
 
 useSeoMeta({
-  title: 'Reading Wrapped · Read Trail',
+  title: 'Reading Wrapped · ReadTrail',
   description:
-    'Turn your year of reading into story-ready slides. Upload book covers, add titles, and download 1080 x 1920 PNGs. Everything stays in your browser.',
+    'Ubah setahun membaca menjadi slide 1080 x 1920 siap bagikan. Semuanya diproses secara privat di peramban Anda.',
 })
 
 definePageMeta({
@@ -43,8 +43,8 @@ async function onFiles(files: File[]) {
 
     if (result.added > 0) {
       toast.add({
-        title: `${result.added} ${result.added === 1 ? 'cover' : 'covers'} added`,
-        description: 'Add a title to each book to unlock downloads.',
+        title: `${result.added} ${result.added === 1 ? 'sampul' : 'sampul'} ditambahkan`,
+        description: 'Lengkapi judul setiap buku untuk membuka unduhan.',
         icon: 'i-lucide-circle-check',
         color: 'success',
       })
@@ -52,8 +52,8 @@ async function onFiles(files: File[]) {
 
     if (result.skippedForLimit > 0) {
       toast.add({
-        title: `${result.skippedForLimit} ${result.skippedForLimit === 1 ? 'file' : 'files'} not added`,
-        description: 'A wrapped can hold up to 50 books.',
+        title: `${result.skippedForLimit} file dilewati`,
+        description: 'Satu wrapped menampung maksimal 50 buku.',
         icon: 'i-lucide-circle-alert',
         color: 'warning',
       })
@@ -61,7 +61,7 @@ async function onFiles(files: File[]) {
 
     for (const rejected of result.rejected) {
       toast.add({
-        title: `${rejected.name} was not added`,
+        title: `${rejected.name} tidak ditambahkan`,
         description: rejected.reason,
         icon: 'i-lucide-circle-x',
         color: 'error',
@@ -69,8 +69,8 @@ async function onFiles(files: File[]) {
     }
   } catch {
     toast.add({
-      title: 'Covers could not be processed',
-      description: 'Please try again with fewer files.',
+      title: 'Sampul tidak bisa diproses',
+      description: 'Coba lagi dengan jumlah file yang lebih sedikit.',
       icon: 'i-lucide-circle-x',
       color: 'error',
     })
@@ -121,8 +121,8 @@ function confirmClear() {
   slideIndex.value = 0
   clearOpen.value = false
   toast.add({
-    title: 'All books cleared',
-    description: 'Covers and details have been released from this tab.',
+    title: 'Semua buku dihapus',
+    description: 'Sampul dan detail buku dilepas dari sesi ini.',
     icon: 'i-lucide-trash-2',
     color: 'success',
   })
@@ -147,54 +147,50 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-    <header class="max-w-3xl mb-12">
-      <p class="flex items-center gap-2 text-sm font-semibold text-[var(--color-purple-600)]">
-        <AppIcon name="i-lucide-sparkles" class="size-4" aria-hidden="true" />
-        Rekap tahunan
-      </p>
-      <h1 class="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">
-        Reading <em class="italic text-[var(--color-purple-400)]">Wrapped</em>
+  <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+    <header class="max-w-2xl pb-10 pt-12 sm:pt-16">
+      <h1 class="text-[clamp(2.6rem,5vw,4rem)] font-extrabold leading-[0.98] tracking-[-0.05em]">
+        Reading Wrapped<span class="text-[var(--color-lens-cyan)]">.</span>
       </h1>
-      <p class="mt-4 text-lg text-[var(--ui-text-muted)] leading-relaxed">
-        Unggah sampul buku yang telah selesai dibaca, lengkapi detailnya, lalu unduh slide siap story. Semua proses berjalan langsung di peramban.
+      <p class="mt-5 text-base leading-relaxed text-[var(--color-mist-500)] sm:text-lg">
+        Unggah sampul buku, lengkapi detailnya, dan unduh slide 1080 × 1920. Semuanya diproses secara privat di peramban Anda.
       </p>
     </header>
 
-    <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_400px] items-start">
-      <fieldset :disabled="isExporting" class="m-0 min-w-0 border-0 p-0 disabled:opacity-70 space-y-8">
-        <div class="rounded-2xl border border-[var(--ui-border)] bg-[var(--ui-bg)] p-6 sm:p-8 shadow-sm space-y-6">
-          <div class="grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+    <div class="grid items-start gap-6 pb-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-8">
+      <fieldset :disabled="isExporting" class="m-0 min-w-0 space-y-6 border-0 p-0 disabled:opacity-70">
+        <div class="panel rounded-[28px] p-6 sm:p-8">
+          <div class="grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
             <div>
-              <label for="wrapped-year" class="text-sm font-medium text-[var(--ui-text-highlighted)]">Tahun Wrapped</label>
-              <p class="mt-1 text-sm text-[var(--ui-text-muted)]">Tahun yang tampil di slide pembuka dan penutup.</p>
-              <AppSelect id="wrapped-year" :model-value="store.year" :options="yearItems" class="mt-3 w-32" @update:model-value="onYearChange" />
+              <label for="wrapped-year" class="block text-sm font-medium text-[var(--color-mist-300)]">
+                Tahun wrapped
+              </label>
+              <AppSelect
+                id="wrapped-year"
+                :model-value="store.year"
+                :options="yearItems"
+                class="mt-2 w-32"
+                @update:model-value="onYearChange"
+              />
             </div>
-            <AppButton variant="outline" class="border-red-200 text-red-600 hover:bg-red-50" :disabled="store.books.length === 0 || store.isProcessing || isExporting" @click="clearOpen = true">
+            <button
+              type="button"
+              class="btn-glass inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold text-[#ff9f9f]"
+              :disabled="store.books.length === 0 || store.isProcessing || isExporting"
+              @click="clearOpen = true"
+            >
               <AppIcon name="i-lucide-trash-2" class="size-4" />
-              Hapus Semua
-            </AppButton>
+              Hapus semua
+            </button>
           </div>
 
-          <div class="flex gap-3 rounded-xl bg-[var(--color-purple-50)] border border-[var(--color-purple-200)] p-4">
-            <AppIcon name="i-lucide-shield-check" class="mt-0.5 size-5 shrink-0 text-[var(--color-purple-600)]" aria-hidden="true" />
-            <p class="text-sm leading-relaxed text-[var(--color-purple-800)]">
-              Foto sampul dan data bacaan Anda tidak pernah dikirim ke server. Segarkan halaman untuk menghapus semuanya.
-            </p>
-          </div>
+          <p class="mt-6 flex items-start gap-2.5 rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-xs leading-relaxed text-[var(--color-mist-500)] sm:text-sm">
+            <AppIcon name="i-lucide-shield-check" class="mt-0.5 size-4 shrink-0 text-[var(--color-lens-cyan)]" />
+            Sampul dan detail buku disimpan di memori tab ini. Tidak ada yang diunggah, dan semuanya bersih saat tab ditutup.
+          </p>
         </div>
 
-        <div class="rounded-2xl border border-[var(--ui-border)] bg-[var(--ui-bg)] p-6 sm:p-8 shadow-sm">
-          <div class="flex items-start justify-between gap-4 mb-6">
-            <div>
-              <h2 class="text-lg font-semibold">Daftar Buku</h2>
-              <p class="mt-1 text-sm text-[var(--ui-text-muted)]">Satu sampul untuk satu buku.</p>
-            </div>
-            <span class="text-sm tabular-nums text-[var(--ui-text-muted)] bg-[var(--ui-bg-muted)] px-2.5 py-1 rounded-full font-medium">
-              {{ store.books.length }} / 50
-            </span>
-          </div>
-
+        <div class="panel rounded-[28px] p-6 sm:p-8">
           <WrappedBookUploader
             :book-count="store.books.length"
             :processing="store.isProcessing"
@@ -203,13 +199,23 @@ onBeforeUnmount(() => {
             @files="onFiles"
           />
 
-          <div v-if="store.books.length === 0" class="mt-8 flex flex-col items-center rounded-xl border border-dashed border-[var(--ui-border)] bg-[var(--ui-bg-muted)] py-12 px-6 text-center">
-            <AppIcon name="i-lucide-book-open" class="size-8 text-[var(--ui-text-muted)]" aria-hidden="true" />
-            <p class="mt-4 font-medium text-[var(--ui-text-highlighted)]">Belum ada buku</p>
-            <p class="mt-1 text-sm text-[var(--ui-text-muted)] max-w-sm">Unggah sampul buku yang Anda ingat, lalu isi judul dan detailnya.</p>
+          <div
+            v-if="store.books.length === 0"
+            class="mt-8 flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 bg-white/[0.02] px-6 py-14 text-center"
+          >
+            <span
+              class="flex size-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-[var(--color-mist-500)]"
+              aria-hidden="true"
+            >
+              <AppIcon name="i-lucide-book-open" class="size-5" />
+            </span>
+            <p class="mt-5 text-base font-bold">Belum ada buku</p>
+            <p class="mt-2 max-w-xs text-sm leading-relaxed text-[var(--color-mist-500)]">
+              Unggah sampul untuk memulai. Setiap sampul menjadi satu baris buku dan satu bagian slide.
+            </p>
           </div>
 
-          <ul v-else class="mt-6 divide-y divide-[var(--ui-border)]">
+          <ul v-else class="mt-8 space-y-4">
             <WrappedBookRow
               v-for="(book, index) in store.books"
               :key="book.id"
@@ -223,10 +229,9 @@ onBeforeUnmount(() => {
         </div>
       </fieldset>
 
-      <aside class="space-y-6 lg:sticky lg:top-24" aria-label="Preview and download">
+      <aside class="space-y-4 lg:sticky lg:top-28" aria-label="Pratinjau dan unduhan">
         <WrappedSlideCarousel v-model:index="slideIndex" :slides="store.slides" :books="store.books" :stats="store.stats" :year="store.year" />
-        <div class="rounded-2xl border border-[var(--ui-border)] bg-[var(--ui-bg)] p-6 shadow-sm">
-          <h2 class="text-lg font-semibold mb-4">Ekspor</h2>
+        <div class="panel rounded-[28px] p-6">
           <WrappedExportBar
             :slide="store.slides[slideIndex]"
             :slides="store.slides"
@@ -243,10 +248,20 @@ onBeforeUnmount(() => {
   </div>
 
   <AppDialog :open="clearOpen" title="Hapus semua buku?" @close="clearOpen = false">
-    <p class="text-sm text-[var(--ui-text-muted)]">Semua cover dan detail buku di tab ini akan dihapus dan tidak dapat dikembalikan.</p>
-    <div class="flex w-full justify-end gap-2 mt-6">
-      <AppButton variant="outline" @click="clearOpen = false">Batal</AppButton>
-      <AppButton variant="solid" style="background-color: #dc2626" @click="confirmClear">Hapus Semua</AppButton>
+    <p class="text-sm leading-relaxed text-[var(--color-mist-500)]">
+      Sampul dan detail buku akan hilang dari sesi ini. Tindakan ini tidak bisa dibatalkan.
+    </p>
+    <div class="mt-7 flex w-full justify-end gap-3">
+      <button type="button" class="btn-glass min-h-11 rounded-xl px-4 text-sm font-semibold" @click="clearOpen = false">
+        Batal
+      </button>
+      <button
+        type="button"
+        class="inline-flex min-h-11 items-center rounded-xl border border-[#ff6b6b]/40 bg-[#c92a2a]/80 px-4 text-sm font-semibold text-white transition-colors hover:bg-[#e03131]"
+        @click="confirmClear"
+      >
+        Hapus semua
+      </button>
     </div>
   </AppDialog>
 </template>

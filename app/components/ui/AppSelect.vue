@@ -19,14 +19,17 @@ defineEmits<{
     :name="name"
     :disabled="disabled"
     :value="modelValue"
-    class="min-h-[44px] w-full rounded-md border border-[var(--ui-border)] bg-[var(--ui-bg)] px-3 py-2 text-sm text-[var(--ui-text-highlighted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ui-primary)] disabled:cursor-not-allowed disabled:opacity-60"
+    class="control min-h-11 w-full cursor-pointer rounded-xl px-3.5 py-2 text-sm font-medium text-[var(--color-mist-100)] disabled:opacity-50"
     @change="$emit('update:modelValue', ($event.target as HTMLSelectElement).value)"
   >
-    <option v-if="placeholder" value="" disabled selected>{{ placeholder }}</option>
+    <option v-if="placeholder" value="" disabled selected class="bg-[var(--color-ink-800)]">
+      {{ placeholder }}
+    </option>
     <option
       v-for="opt in options"
       :key="String(opt.value)"
       :value="opt.value"
+      class="bg-[var(--color-ink-800)] text-[var(--color-mist-100)]"
     >
       {{ opt.label }}
     </option>

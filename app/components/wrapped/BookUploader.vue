@@ -70,26 +70,28 @@ function onDrop(event: DragEvent) {
 </script>
 
 <template>
-  <div class="space-y-3">
+  <div class="space-y-4">
     <div class="flex items-end justify-between gap-3">
       <div>
-        <h2 class="text-base font-black uppercase tracking-wider text-[var(--ui-text-muted)]">Tambah sampul buku</h2>
-        <p class="mt-1 text-sm font-semibold text-[var(--ui-text)]">JPEG, PNG, atau WebP. Hingga {{ maxMegabytes }} MB per file.</p>
+        <h2 class="text-lg font-bold tracking-[-0.02em]">Tambah sampul buku</h2>
+        <p class="mt-1 text-sm text-[var(--color-mist-500)]">
+          JPEG, PNG, atau WebP. Maksimal {{ maxMegabytes }} MB per file.
+        </p>
       </div>
-      <p class="shrink-0 text-sm font-black tabular-nums text-[var(--ui-text-muted)]">
+      <span class="shrink-0 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-bold tabular-nums text-[var(--color-mist-300)]">
         {{ bookCount }} / {{ MAX_WRAPPED_BOOKS }}
-      </p>
+      </span>
     </div>
 
     <label
       :for="inputId"
       :class="[
-        'relative flex min-h-44 cursor-pointer flex-col items-center justify-center gap-4 rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-all',
-        'focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--ui-primary)]',
+        'relative flex min-h-44 cursor-pointer flex-col items-center justify-center gap-4 rounded-2xl border border-dashed px-6 py-10 text-center transition-colors',
+        'focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--color-lens-cyan)]',
         isDragging
-          ? 'border-[var(--color-purple-500)] bg-[var(--color-purple-50)]'
-          : 'border-[var(--ui-border)] bg-[var(--ui-bg-muted)] hover:border-[var(--color-purple-400)] hover:bg-[var(--ui-bg)]',
-        isDisabled ? 'cursor-not-allowed opacity-60 hover:border-[var(--ui-border)] hover:bg-[var(--ui-bg-muted)]' : '',
+          ? 'border-[var(--color-lens-cyan)] bg-[rgba(10,132,255,0.12)]'
+          : 'border-white/15 bg-white/[0.025] hover:border-white/30 hover:bg-white/[0.045]',
+        isDisabled ? 'cursor-not-allowed opacity-50 hover:border-white/15 hover:bg-white/[0.025]' : '',
       ]"
       :aria-describedby="descriptionId"
       :aria-disabled="isDisabled"
@@ -109,39 +111,41 @@ function onDrop(event: DragEvent) {
       />
 
       <span
-        class="flex size-12 items-center justify-center rounded-full bg-[var(--color-purple-100)] text-[var(--color-purple-600)]"
+        class="flex size-12 items-center justify-center rounded-2xl border border-white/12 bg-white/[0.06] text-[var(--color-lens-cyan)]"
         aria-hidden="true"
       >
-        <AppIcon name="i-lucide-image-plus" class="size-6" />
+        <AppIcon name="i-lucide-image-plus" class="size-5" />
       </span>
 
-      <span class="space-y-2">
-        <span class="block font-display text-base font-black text-[var(--ui-text-highlighted)]">
-          {{ isFull ? 'Batas 50 buku tercapai' : 'Drop sampul di sini atau pilih file' }}
+      <span class="space-y-1.5">
+        <span class="block text-base font-bold text-[var(--color-mist-100)]">
+          {{ isFull ? 'Batas 50 buku tercapai' : 'Tarik sampul ke sini atau pilih file' }}
         </span>
-        <span :id="descriptionId" class="block text-sm font-semibold text-[var(--ui-text)]">
+        <span :id="descriptionId" class="block text-sm text-[var(--color-mist-500)]">
           {{
             isFull
-              ? 'Hapus buku sebelum menambah sampul lain.'
-              : 'Pilih beberapa sampul sekaligus. Masing-masing jadi satu baris buku.'
+              ? 'Hapus buku yang ada sebelum menambah sampul lain.'
+              : 'Anda bisa memilih beberapa sampul sekaligus.'
           }}
         </span>
       </span>
 
       <span
         v-if="!isFull"
-        class="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[var(--ui-border)] bg-[var(--ui-bg)] px-4 text-sm font-semibold text-[var(--ui-text-highlighted)]"
+        class="btn-glass inline-flex min-h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold"
         aria-hidden="true"
       >
-        <AppIcon name="i-lucide-upload" class="size-4 text-[var(--color-purple-500)]" />
+        <AppIcon name="i-lucide-upload" class="size-4 text-[var(--color-lens-cyan)]" />
         Pilih sampul
       </span>
     </label>
 
     <div v-if="processing" class="space-y-2" role="status" aria-live="polite">
       <div class="flex justify-between gap-3 text-sm">
-        <span class="font-black text-[var(--ui-text-highlighted)]">Memproses sampul</span>
-        <span class="font-black tabular-nums text-[var(--ui-text-muted)]">{{ processedCount }} / {{ processingTotal }}</span>
+        <span class="font-semibold">Memproses sampul</span>
+        <span class="font-semibold tabular-nums text-[var(--color-mist-500)]">
+          {{ processedCount }} / {{ processingTotal }}
+        </span>
       </div>
       <AppProgress :model-value="processedCount" :max="processingTotal" />
     </div>

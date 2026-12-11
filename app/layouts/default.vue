@@ -3,154 +3,161 @@ import { BRAND_NAME } from '~/content/brand'
 
 const route = useRoute()
 const mobileMenuOpen = ref(false)
-const { isDark, toggleTheme } = useTheme()
+const menuButton = ref<HTMLButtonElement | null>(null)
 
 const navItems = [
   { label: 'Track Read', to: '/track' },
   { label: 'Wrapped', to: '/wrapped' },
 ]
 
-function closeMobileMenu() {
-  mobileMenuOpen.value = false
-}
-
 function isActive(to: string) {
   return route.path === to
 }
 
+function closeMobileMenu(returnFocus = false) {
+  mobileMenuOpen.value = false
+
+  if (returnFocus) {
+    nextTick(() => menuButton.value?.focus())
+  }
+}
+
+watch(
+  () => route.path,
+  () => closeMobileMenu(),
+)
+
 onMounted(() => {
-  const closeOnEscape = (e: KeyboardEvent) => {
-    if (e.key === 'Escape' && mobileMenuOpen.value) {
-      mobileMenuOpen.value = false
+  const closeOnEscape = (event: KeyboardEvent) => {
+    if (event.key === 'Escape' && mobileMenuOpen.value) {
+      closeMobileMenu(true)
     }
   }
+
   window.addEventListener('keydown', closeOnEscape)
   onBeforeUnmount(() => window.removeEventListener('keydown', closeOnEscape))
 })
 </script>
 
 <template>
-  <div class="flex min-h-screen flex-col bg-[var(--ui-bg)] text-[var(--ui-text-highlighted)]">
-    <header class="sticky top-0 z-40 border-b border-[var(--ui-border)] bg-[var(--ui-bg)]/90 backdrop-blur-md">
-      <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+  <div class="relative isolate flex min-h-screen flex-col overflow-x-clip">
+    <div class="ambient" aria-hidden="true" />
+
+    <a
+      href="#konten"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-white focus:px-4 focus:py-1.5 focus:text-sm focus:font-semibold focus:text-black"
+    >
+      Lewati ke konten
+    </a>
+
+    <header class="sticky top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+      <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-3">
         <NuxtLink
           to="/"
-          class="font-display text-2xl font-bold tracking-tight text-[var(--ui-text-highlighted)]"
-          aria-label="ReadTrail home"
+          class="rounded-lg px-1 py-1 text-[1.35rem] font-extrabold leading-none tracking-[-0.04em] text-[var(--color-mist-100)] transition-opacity hover:opacity-80"
+          aria-label="ReadTrail, kembali ke beranda"
         >
-          {{ BRAND_NAME }}
+          {{ BRAND_NAME }}<span class="text-[var(--color-lens-cyan)]">.</span>
         </NuxtLink>
 
-        <nav class="hidden items-center gap-8 md:flex" aria-label="Primary">
+        <nav class="glass hidden items-center gap-1 rounded-full p-1.5 md:flex" aria-label="Navigasi utama">
           <NuxtLink
             v-for="item in navItems"
             :key="item.to"
             :to="item.to"
-            class="text-sm font-semibold transition-colors"
+            class="inline-flex min-h-10 items-center rounded-full px-4 text-sm font-semibold transition-colors"
             :class="
               isActive(item.to)
-                ? 'text-[var(--color-purple-600)]'
-                : 'text-[var(--ui-text)] hover:text-[var(--ui-text-highlighted)]'
+                ? 'bg-white/12 text-[var(--color-mist-100)] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]'
+                : 'text-[var(--color-mist-500)] hover:bg-white/[0.06] hover:text-[var(--color-mist-100)]'
             "
             :aria-current="isActive(item.to) ? 'page' : undefined"
           >
             {{ item.label }}
           </NuxtLink>
-
-          <NuxtLink
-            to="/wrapped"
-            class="inline-flex min-h-10 items-center justify-center rounded-lg bg-[var(--ui-primary)] px-4 text-sm font-semibold text-[var(--ui-bg)] transition-opacity hover:opacity-90"
-          >
-            Buat Wrapped
-          </NuxtLink>
-
-          <button
-            type="button"
-            class="flex size-10 items-center justify-center rounded-lg bg-[var(--ui-bg-muted)] text-[var(--ui-text)] transition-colors hover:bg-[var(--ui-bg-accented)]"
-            aria-label="Toggle theme"
-            @click="toggleTheme"
-          >
-            <AppIcon :name="isDark ? 'i-lucide-sun' : 'i-lucide-moon'" class="size-4" />
-          </button>
         </nav>
 
-        <div class="flex items-center gap-2 md:hidden">
-          <button
-            type="button"
-            class="flex size-10 items-center justify-center rounded-lg bg-[var(--ui-bg-muted)] text-[var(--ui-text)]"
-            aria-label="Toggle theme"
-            @click="toggleTheme"
-          >
-            <AppIcon :name="isDark ? 'i-lucide-sun' : 'i-lucide-moon'" class="size-4" />
-          </button>
-          <button
-            type="button"
-            class="flex size-10 items-center justify-center rounded-lg bg-[var(--ui-bg-muted)] text-[var(--ui-text-highlighted)]"
-            aria-label="Toggle menu"
-            :aria-expanded="mobileMenuOpen"
-            @click="mobileMenuOpen = !mobileMenuOpen"
-          >
-            <svg v-if="!mobileMenuOpen" class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-            <svg v-else class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
+        <p class="hidden items-center gap-2 text-xs font-medium text-[var(--color-mist-500)] lg:flex">
+          <AppIcon name="i-lucide-shield-check" class="size-4 text-[var(--color-mist-300)]" />
+          Data tetap di peramban
+        </p>
+
+        <button
+          ref="menuButton"
+          type="button"
+          class="glass flex size-11 items-center justify-center rounded-full text-[var(--color-mist-100)] md:hidden"
+          aria-label="Buka menu navigasi"
+          :aria-expanded="mobileMenuOpen"
+          aria-controls="menu-mobile"
+          @click="mobileMenuOpen = !mobileMenuOpen"
+        >
+          <AppIcon :name="mobileMenuOpen ? 'i-lucide-x' : 'i-lucide-menu'" class="size-5" />
+        </button>
       </div>
 
-      <div v-if="mobileMenuOpen" class="border-t border-[var(--ui-border)] bg-[var(--ui-bg)] md:hidden">
-        <nav class="flex flex-col gap-2 px-4 py-4" aria-label="Mobile">
+      <div
+        v-if="mobileMenuOpen"
+        id="menu-mobile"
+        class="glass-strong mx-auto mt-2 w-full max-w-6xl rounded-3xl p-3 md:hidden"
+      >
+        <nav class="flex flex-col gap-1" aria-label="Navigasi seluler">
           <NuxtLink
             v-for="item in navItems"
             :key="item.to"
             :to="item.to"
-            class="rounded-lg px-3 py-2 text-base font-semibold"
-            :class="isActive(item.to) ? 'bg-[var(--color-purple-100)] text-[var(--color-purple-700)]' : 'text-[var(--ui-text)]'"
+            class="flex min-h-12 items-center justify-between rounded-2xl px-4 text-base font-semibold"
+            :class="
+              isActive(item.to)
+                ? 'bg-white/10 text-[var(--color-mist-100)]'
+                : 'text-[var(--color-mist-500)] hover:bg-white/[0.05] hover:text-[var(--color-mist-100)]'
+            "
             :aria-current="isActive(item.to) ? 'page' : undefined"
-            @click="closeMobileMenu"
+            @click="closeMobileMenu()"
           >
             {{ item.label }}
-          </NuxtLink>
-          <NuxtLink
-            to="/wrapped"
-            class="mt-2 inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ui-primary)] px-4 text-sm font-semibold text-[var(--ui-bg)]"
-            @click="closeMobileMenu"
-          >
-            Buat Wrapped
+            <AppIcon name="i-lucide-chevron-right" class="size-4" />
           </NuxtLink>
         </nav>
+        <p class="mt-3 flex items-center gap-2 border-t border-white/10 px-4 pt-3 text-xs text-[var(--color-mist-500)]">
+          <AppIcon name="i-lucide-shield-check" class="size-4 shrink-0" />
+          Tanpa akun, tanpa server. Data bersih saat tab ditutup.
+        </p>
       </div>
     </header>
 
-    <main class="flex-1">
+    <main id="konten" class="flex-1">
       <slot />
     </main>
 
-    <footer class="border-t border-[var(--ui-border)] bg-[var(--ui-bg)]">
-      <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div>
-            <p class="font-display text-xl font-bold">{{ BRAND_NAME }}</p>
-            <p class="mt-1 text-sm text-[var(--ui-text-muted)]">
-              Data bacaan dan sampul tersimpan aman di peramban. Tanpa pelacakan, tanpa server.
+    <footer class="mt-24 px-4 pb-8 sm:px-6">
+      <div class="mx-auto w-full max-w-6xl border-t border-white/10 pt-8">
+        <div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+          <div class="max-w-sm">
+            <p class="text-lg font-extrabold tracking-[-0.03em]">
+              {{ BRAND_NAME }}<span class="text-[var(--color-lens-cyan)]">.</span>
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--color-mist-500)]">
+              Kartu sesi baca dan Reading Wrapped dibuat di peramban Anda. Tidak ada data yang dikirim atau disimpan di server.
             </p>
           </div>
 
-          <div class="flex items-center gap-6 text-sm font-medium text-[var(--ui-text)]">
-            <NuxtLink to="/track" class="hover:text-[var(--color-purple-600)]">Track Read</NuxtLink>
-            <NuxtLink to="/wrapped" class="hover:text-[var(--color-purple-600)]">Wrapped</NuxtLink>
+          <nav class="flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-semibold text-[var(--color-mist-300)]" aria-label="Navigasi footer">
+            <NuxtLink to="/track" class="transition-colors hover:text-white">Track Read</NuxtLink>
+            <NuxtLink to="/wrapped" class="transition-colors hover:text-white">Wrapped</NuxtLink>
             <a
               href="https://github.com/ukasyaaah/readtrail"
               target="_blank"
               rel="noopener noreferrer"
-              class="hover:text-[var(--color-purple-600)]"
+              class="transition-colors hover:text-white"
             >
               GitHub
             </a>
-          </div>
+          </nav>
         </div>
+
+        <p class="mt-8 text-xs text-[var(--color-mist-600)]">
+          ReadTrail {{ new Date().getFullYear() }}. Dibuat untuk pembaca yang suka menutup tahun dengan rapi.
+        </p>
       </div>
     </footer>
   </div>

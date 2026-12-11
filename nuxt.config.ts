@@ -29,41 +29,34 @@ export default defineNuxtConfig({
       {
         name: 'Manrope',
         provider: 'google',
-        weights: [300, 400, 500, 600, 700, 800],
-        subsets: ['latin'],
-      },
-      {
-        name: 'Fraunces',
-        provider: 'google',
         weights: [400, 500, 600, 700, 800],
-        styles: ['normal', 'italic'],
         subsets: ['latin'],
       },
     ],
   },
   app: {
     head: {
-      htmlAttrs: { lang: 'en' },
-      title: 'Read Trail',
+      htmlAttrs: { lang: 'id' },
+      title: 'ReadTrail · Kartu bacaan dan rekap tahunan',
       link: [
         { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
         { rel: 'icon', href: '/favicon-32x32.png', type: 'image/png' },
       ],
       meta: [
-        { name: 'theme-color', content: '#FAF9F6' },
+        { name: 'theme-color', content: '#050507' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1.0' },
         { name: 'referrer', content: 'strict-origin-when-cross-origin' },
         {
           name: 'description',
           content:
-            'Log your reading sessions like a workout. Get a clean, shareable stat card with your pages, time, and pace.',
+            'Catat sesi baca, unduh kartu statistik transparan, dan susun Reading Wrapped 1080 x 1920. Semua diproses di peramban.',
         },
         { property: 'og:url', content: 'https://readtrail.ukasyaaah.my.id' },
         { property: 'og:type', content: 'website' },
-        { property: 'og:title', content: 'Read Trail' },
+        { property: 'og:title', content: 'ReadTrail · Kartu bacaan dan rekap tahunan' },
         {
           property: 'og:description',
-          content: 'Turn your reading session into shareable stat cards.',
+          content: 'Reading Wrapped dan kartu sesi baca, tanpa akun dan tanpa server.',
         },
         { property: 'og:image', content: 'https://readtrail.ukasyaaah.my.id/og-image.png' },
         { property: 'og:image:width', content: '1200' },
@@ -71,10 +64,10 @@ export default defineNuxtConfig({
         { name: 'twitter:card', content: 'summary_large_image' },
         { property: 'twitter:domain', content: 'readtrail.ukasyaaah.my.id' },
         { property: 'twitter:url', content: 'https://readtrail.ukasyaaah.my.id' },
-        { name: 'twitter:title', content: 'Read Trail' },
+        { name: 'twitter:title', content: 'ReadTrail · Kartu bacaan dan rekap tahunan' },
         {
           name: 'twitter:description',
-          content: 'Turn your reading session into shareable stat cards.',
+          content: 'Reading Wrapped dan kartu sesi baca, tanpa akun dan tanpa server.',
         },
         { name: 'twitter:image', content: 'https://readtrail.ukasyaaah.my.id/og-image.png' },
         ...(process.env.NODE_ENV === 'production'

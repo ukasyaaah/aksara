@@ -16,8 +16,8 @@ export function useDownloadPng() {
 
     if (!store.pages) {
       toast.add({
-        title: 'Pages read is required',
-        description: "Please enter the number of pages you've read",
+        title: 'Halaman wajib diisi',
+        description: 'Masukkan jumlah halaman yang dibaca sebelum mengunduh.',
         icon: 'i-lucide-circle-alert',
         color: 'error',
       })
@@ -26,8 +26,8 @@ export function useDownloadPng() {
 
     if (!store.time.hour && !store.time.minute) {
       toast.add({
-        title: 'Reading time is required',
-        description: 'Please enter the hours or minutes you spent reading',
+        title: 'Durasi wajib diisi',
+        description: 'Masukkan jam atau menit yang dibaca sebelum mengunduh.',
         icon: 'i-lucide-circle-alert',
         color: 'error',
       })
@@ -53,15 +53,15 @@ export function useDownloadPng() {
       link.click()
 
       toast.add({
-        title: 'Success',
-        description: 'Your reading stat has been downloaded',
+        title: 'Kartu diunduh',
+        description: 'PNG transparan tersimpan di folder unduhan Anda.',
         icon: 'i-lucide-circle-check',
         color: 'success',
       })
     } catch {
       toast.add({
-        title: 'Download failed',
-        description: 'Something went wrong while generating your image. Please try again.',
+        title: 'Unduhan gagal',
+        description: 'Kartu tidak bisa dirender. Coba lagi.',
         icon: 'i-lucide-circle-x',
         color: 'error',
       })
