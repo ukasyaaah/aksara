@@ -73,10 +73,10 @@ function onDrop(event: DragEvent) {
   <div class="space-y-3">
     <div class="flex items-end justify-between gap-3">
       <div>
-        <h2 class="text-base font-semibold text-highlighted">Add book covers</h2>
-        <p class="mt-1 text-sm text-muted">JPEG, PNG, or WebP. Up to {{ maxMegabytes }} MB each.</p>
+        <h2 class="text-base font-semibold text-[var(--ui-text-highlighted)]">Add book covers</h2>
+        <p class="mt-1 text-sm text-[var(--ui-text-muted)]">JPEG, PNG, or WebP. Up to {{ maxMegabytes }} MB each.</p>
       </div>
-      <p class="shrink-0 text-sm tabular-nums text-muted">
+      <p class="shrink-0 text-sm tabular-nums text-[var(--ui-text-muted)]">
         {{ bookCount }} / {{ MAX_WRAPPED_BOOKS }}
       </p>
     </div>
@@ -85,11 +85,11 @@ function onDrop(event: DragEvent) {
       :for="inputId"
       :class="[
         'relative flex min-h-40 cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border border-dashed px-5 py-8 text-center transition-colors',
-        'focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary',
+        'focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--ui-primary)]',
         isDragging
-          ? 'border-primary bg-primary/5'
-          : 'border-default bg-elevated/40 hover:border-primary hover:bg-elevated',
-        isDisabled ? 'cursor-not-allowed opacity-60 hover:border-default hover:bg-elevated/40' : '',
+          ? 'border-[var(--ui-primary)] bg-[var(--color-aqua-50)]'
+          : 'border-[var(--ui-border)] bg-[var(--ui-bg-muted)] hover:border-[var(--ui-primary)] hover:bg-[var(--ui-bg)]',
+        isDisabled ? 'cursor-not-allowed opacity-60 hover:border-[var(--ui-border)] hover:bg-[var(--ui-bg-muted)]' : '',
       ]"
       :aria-describedby="descriptionId"
       :aria-disabled="isDisabled"
@@ -109,17 +109,17 @@ function onDrop(event: DragEvent) {
       />
 
       <span
-        class="flex size-11 items-center justify-center rounded-full border border-default bg-default text-primary"
+        class="flex size-11 items-center justify-center rounded-full border border-[var(--ui-border)] bg-[var(--ui-bg)] text-[var(--ui-primary)]"
         aria-hidden="true"
       >
-        <UIcon name="i-lucide-image-plus" class="size-5" />
+        <AppIcon name="i-lucide-image-plus" class="size-5" />
       </span>
 
       <span class="space-y-1">
-        <span class="block text-sm font-semibold text-highlighted">
+        <span class="block text-sm font-semibold text-[var(--ui-text-highlighted)]">
           {{ isFull ? '50 book limit reached' : 'Drop cover photos here or choose files' }}
         </span>
-        <span :id="descriptionId" class="block text-sm text-default">
+        <span :id="descriptionId" class="block text-sm text-[var(--ui-text)]">
           {{
             isFull
               ? 'Remove a book before adding another cover.'
@@ -130,20 +130,20 @@ function onDrop(event: DragEvent) {
 
       <span
         v-if="!isFull"
-        class="inline-flex min-h-9 items-center gap-2 rounded-md border border-default bg-default px-3 text-sm font-medium text-highlighted"
+        class="inline-flex min-h-9 items-center gap-2 rounded-md border border-[var(--ui-border)] bg-[var(--ui-bg)] px-3 text-sm font-medium text-[var(--ui-text-highlighted)]"
         aria-hidden="true"
       >
-        <UIcon name="i-lucide-upload" class="size-4 text-primary" />
+        <AppIcon name="i-lucide-upload" class="size-4 text-[var(--ui-primary)]" />
         Choose covers
       </span>
     </label>
 
     <div v-if="processing" class="space-y-2" role="status" aria-live="polite">
       <div class="flex justify-between gap-3 text-sm">
-        <span class="font-medium text-highlighted">Processing covers</span>
-        <span class="tabular-nums text-muted">{{ processedCount }} / {{ processingTotal }}</span>
+        <span class="font-medium text-[var(--ui-text-highlighted)]">Processing covers</span>
+        <span class="tabular-nums text-[var(--ui-text-muted)]">{{ processedCount }} / {{ processingTotal }}</span>
       </div>
-      <UProgress :model-value="processedCount" :max="processingTotal" size="sm" />
+      <AppProgress :model-value="processedCount" :max="processingTotal" />
     </div>
   </div>
 </template>

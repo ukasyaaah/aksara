@@ -14,8 +14,10 @@
     "format": "prettier --write --experimental-cli app/"
   },
   "dependencies": {
-    "@nuxt/ui": "^4.13.1",
+    "@nuxt/fonts": "^1.2.2",
+    "@nuxt/icon": "^2.6.5",
     "@pinia/nuxt": "^1.0.3",
+    "@tailwindcss/vite": "^4.3.5",
     "fflate": "^0.8.4",
     "html-to-image": "^1.11.13",
     "nuxt": "^4.7.1",

@@ -1,16 +1,22 @@
+import tailwindcss from '@tailwindcss/vite'
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-10',
   devtools: { enabled: true },
-  modules: ['@nuxt/ui', '@pinia/nuxt'],
+  modules: ['@nuxt/icon', '@nuxt/fonts', '@pinia/nuxt'],
   css: ['~/assets/css/main.css'],
+  vite: {
+    plugins: [tailwindcss()],
+  },
+  components: [
+    { path: '~/components/ui', prefix: 'App' },
+    { path: '~/components/wrapped', prefix: 'Wrapped' },
+    { path: '~/components', prefix: '' },
+  ],
   nitro: {
     prerender: {
-      routes: ['/wrapped'],
+      routes: ['/', '/track', '/wrapped'],
     },
-  },
-  colorMode: {
-    preference: 'light',
-    fallback: 'light',
   },
   icon: {
     clientBundle: {
@@ -26,6 +32,13 @@ export default defineNuxtConfig({
         weights: [300, 400, 500, 600, 700, 800],
         subsets: ['latin'],
       },
+      {
+        name: 'Fraunces',
+        provider: 'google',
+        weights: [400, 500, 600, 700, 800],
+        styles: ['normal', 'italic'],
+        subsets: ['latin'],
+      },
     ],
   },
   app: {
@@ -37,7 +50,7 @@ export default defineNuxtConfig({
         { rel: 'icon', href: '/favicon-32x32.png', type: 'image/png' },
       ],
       meta: [
-        { name: 'theme-color', content: '#FFEBE0' },
+        { name: 'theme-color', content: '#FAF9F6' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1.0' },
         { name: 'referrer', content: 'strict-origin-when-cross-origin' },
         {

@@ -2,8 +2,6 @@ import { defineStore } from 'pinia'
 
 export const useReadStore = defineStore('read', {
   state: () => {
-    const colorMode = useColorMode()
-
     return {
       pages: undefined as number | undefined,
       title: '',
@@ -11,8 +9,7 @@ export const useReadStore = defineStore('read', {
         hour: undefined as number | undefined,
         minute: undefined as number | undefined,
       },
-      textColor: (colorMode.value === 'dark' ? 'text-white' : 'text-black') as
-        'text-black' | 'text-white',
+      textColor: 'text-black' as 'text-black' | 'text-white',
       textColorTouched: false,
       orientation: 'horizontal' as 'horizontal' | 'vertical',
     }

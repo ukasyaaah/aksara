@@ -121,46 +121,43 @@ async function handleDownloadAll() {
 <template>
   <div class="space-y-3">
     <div class="grid gap-2">
-      <UButton
-        icon="i-lucide-download"
-        color="primary"
-        size="lg"
+      <AppButton
+        variant="solid"
         :disabled="isBlocked || isExporting"
-        :loading="isSingleExporting"
         @click="handleDownloadSlide"
       >
-        Download slide
-      </UButton>
-      <UButton
-        icon="i-lucide-archive"
-        color="neutral"
+        <AppIcon v-if="!isSingleExporting" name="i-lucide-download" class="size-4" />
+        <AppIcon v-else name="i-lucide-loader-2" class="size-4 animate-spin" />
+        {{ isSingleExporting ? 'Downloading...' : 'Download slide' }}
+      </AppButton>
+      <AppButton
         variant="outline"
-        size="lg"
         :disabled="isBlocked || isExporting"
-        :loading="isZipExporting"
         @click="handleDownloadAll"
       >
-        Download all (ZIP)
-      </UButton>
+        <AppIcon v-if="!isZipExporting" name="i-lucide-archive" class="size-4" />
+        <AppIcon v-else name="i-lucide-loader-2" class="size-4 animate-spin" />
+        {{ isZipExporting ? 'Generating ZIP...' : 'Download all (ZIP)' }}
+      </AppButton>
     </div>
 
     <div v-if="isZipExporting" class="space-y-2" role="status" aria-live="polite">
       <div class="flex justify-between gap-3 text-sm">
-        <span class="font-medium text-highlighted">Rendering slides</span>
-        <span class="tabular-nums text-muted"> {{ progress.current }} / {{ progress.total }} </span>
+        <span class="font-medium text-[var(--ui-text-highlighted)]">Rendering slides</span>
+        <span class="tabular-nums text-[var(--ui-text-muted)]"> {{ progress.current }} / {{ progress.total }} </span>
       </div>
-      <UProgress :model-value="progress.current" :max="progress.total" size="sm" />
+      <AppProgress :model-value="progress.current" :max="progress.total" />
     </div>
 
     <button
       v-if="missingTitles > 0"
       type="button"
-      class="w-full rounded-md text-left text-sm leading-relaxed font-medium text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      class="w-full rounded-md text-left text-sm leading-relaxed font-medium text-[var(--ui-primary)] underline decoration-[var(--ui-primary)]/40 underline-offset-4 hover:decoration-[var(--ui-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ui-primary)]"
       @click="emit('focus-empty')"
     >
       {{ missingTitles }} buku belum berjudul
     </button>
-    <p v-else class="text-xs leading-relaxed text-muted">{{ exportHint }}</p>
+    <p v-else class="text-xs leading-relaxed text-[var(--ui-text-muted)]">{{ exportHint }}</p>
 
     <div
       ref="stage"
