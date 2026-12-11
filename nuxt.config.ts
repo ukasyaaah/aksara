@@ -3,6 +3,11 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: ['@nuxt/ui', '@pinia/nuxt'],
   css: ['~/assets/css/main.css'],
+  nitro: {
+    prerender: {
+      routes: ['/wrapped'],
+    },
+  },
   colorMode: {
     preference: 'light',
     fallback: 'light',

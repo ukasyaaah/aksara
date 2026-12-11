@@ -35,6 +35,7 @@ const link: ButtonProps = {
       </template>
 
       <template #links>
+        <UButton to="/wrapped" variant="soft" icon="i-lucide-sparkles" label="Reading Wrapped" />
         <UButton variant="soft" v-bind="link" />
         <UColorModeSelect />
       </template>
