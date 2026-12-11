@@ -3,71 +3,90 @@ const store = useReadStore()
 </script>
 
 <template>
-  <div class="w-full max-w-md bg-[var(--color-cocoa-50)] border border-[var(--color-cocoa-200)] rounded-xl p-6 space-y-5">
-    <h2 class="text-xl font-bold font-display text-[var(--color-cocoa-900)]">Input Your Reading Stats</h2>
+  <div class="rounded-2xl border border-[var(--ui-border)] bg-[var(--ui-bg)] p-6 sm:p-8 shadow-sm">
+    <div class="mb-6">
+      <h2 class="font-display text-xl font-bold text-[var(--ui-text-highlighted)]">
+        Statistik Baca
+      </h2>
+      <p class="mt-1 text-sm text-[var(--ui-text-muted)]">
+        Isi data sesi baca Anda.
+      </p>
+    </div>
 
-    <form class="space-y-5">
+    <div class="space-y-5">
       <div class="space-y-2">
-        <label for="pages" class="block text-sm font-medium text-[var(--color-cocoa-900)]">Pages Read</label>
+        <label for="pages" class="block text-sm font-medium text-[var(--ui-text-highlighted)]">
+          Halaman Dibaca
+        </label>
         <AppNumberInput
           id="pages"
           v-model="store.pages"
-          placeholder="Pages"
+          placeholder="Contoh: 120"
           :min="0"
           required
+          class="w-full"
         />
       </div>
 
-      <div class="flex gap-x-5">
-        <div class="w-full space-y-2">
-          <label for="hour" class="block text-sm font-medium text-[var(--color-cocoa-900)]">Hour</label>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="space-y-2">
+          <label for="hour" class="block text-sm font-medium text-[var(--ui-text-highlighted)]">
+            Jam
+          </label>
           <AppNumberInput
             id="hour"
             v-model="store.time.hour"
-            placeholder="Hour"
+            placeholder="0"
             :min="0"
+            class="w-full"
           />
         </div>
-        <div class="w-full space-y-2">
-          <label for="minute" class="block text-sm font-medium text-[var(--color-cocoa-900)]">Minutes</label>
+        <div class="space-y-2">
+          <label for="minute" class="block text-sm font-medium text-[var(--ui-text-highlighted)]">
+            Menit
+          </label>
           <AppNumberInput
             id="minute"
             v-model="store.time.minute"
-            placeholder="Minutes"
+            placeholder="45"
             :min="0"
+            class="w-full"
           />
         </div>
       </div>
 
       <div class="space-y-2">
-        <label for="title" class="block text-sm font-medium text-[var(--color-cocoa-900)]">Book Title (optional)</label>
+        <label for="title" class="block text-sm font-medium text-[var(--ui-text-highlighted)]">
+          Judul Buku (opsional)
+        </label>
         <AppInput
           id="title"
           v-model="store.title"
-          placeholder="Laut Bercerita"
+          placeholder="Contoh: Laut Bercerita"
+          class="w-full"
         />
       </div>
-    </form>
+    </div>
 
-    <hr class="border-[var(--color-cocoa-200)] my-5">
+    <hr class="my-6 border-[var(--ui-border)]">
 
-    <div class="flex flex-wrap gap-x-8 gap-y-5">
+    <div class="space-y-5">
       <AppRadioGroup
         :model-value="store.textColor"
         :options="[
-          { label: 'White', value: 'text-white' },
-          { label: 'Black', value: 'text-black' },
+          { label: 'Teks putih', value: 'text-white' },
+          { label: 'Teks hitam', value: 'text-black' },
         ]"
-        legend="Text Color"
+        legend="Warna teks"
         @update:model-value="(val: string | number) => store.setTextColor(val as 'text-black' | 'text-white')"
       />
       <AppRadioGroup
         v-model="store.orientation"
         :options="[
           { label: 'Horizontal', value: 'horizontal' },
-          { label: 'Vertical', value: 'vertical' },
+          { label: 'Vertikal', value: 'vertical' },
         ]"
-        legend="Orientation"
+        legend="Orientasi kartu"
       />
     </div>
   </div>

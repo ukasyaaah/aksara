@@ -147,86 +147,52 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="space-y-8">
-    <div class="flex items-center justify-between">
-      <NuxtLink
-        to="/track"
-        class="inline-flex items-center gap-2 text-sm font-semibold text-[var(--ui-primary)] hover:opacity-80 transition-opacity"
-      >
-        <AppIcon name="i-lucide-arrow-left" class="size-4" />
-        Stat card
-      </NuxtLink>
-    </div>
-
-    <header class="max-w-3xl">
-      <p class="flex items-center gap-2 text-sm font-semibold text-[var(--ui-primary)]">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <header class="max-w-3xl mb-12">
+      <p class="flex items-center gap-2 text-sm font-semibold text-[var(--color-purple-600)]">
         <AppIcon name="i-lucide-sparkles" class="size-4" aria-hidden="true" />
-        Annual reading recap
+        Rekap tahunan
       </p>
-      <h1 class="mt-3 text-4xl font-bold font-display tracking-tight text-[var(--ui-text-highlighted)] sm:text-6xl">
-        Reading Wrapped
+      <h1 class="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+        Reading <em class="italic text-[var(--color-purple-400)]">Wrapped</em>
       </h1>
-      <p class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--ui-text-muted)] sm:text-lg">
-        Upload the covers you finished this year, type each title, and download story-ready slides.
-        No account and no upload queue.
+      <p class="mt-4 text-lg text-[var(--ui-text-muted)] leading-relaxed">
+        Unggah sampul buku yang telah selesai dibaca, lengkapi detailnya, lalu unduh slide siap story. Semua proses berjalan langsung di peramban.
       </p>
     </header>
 
-    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_370px] lg:items-start">
-      <fieldset
-        :disabled="isExporting"
-        class="m-0 min-w-0 space-y-6 border-0 p-0 disabled:opacity-70"
-      >
-        <div class="bg-[var(--ui-bg)] rounded-xl border border-[var(--ui-border)] p-6 space-y-6">
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_400px] items-start">
+      <fieldset :disabled="isExporting" class="m-0 min-w-0 border-0 p-0 disabled:opacity-70 space-y-8">
+        <div class="rounded-2xl border border-[var(--ui-border)] bg-[var(--ui-bg)] p-6 sm:p-8 shadow-sm space-y-6">
           <div class="grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
             <div>
-              <label for="wrapped-year" class="text-sm font-semibold text-[var(--ui-text-highlighted)]">
-                Wrapped year
-              </label>
-              <p class="mt-1 text-sm text-[var(--ui-text-muted)]">Shown on the intro, outro, and file names.</p>
-              <AppSelect
-                id="wrapped-year"
-                :model-value="store.year"
-                :options="yearItems"
-                class="mt-3 w-32"
-                @update:model-value="onYearChange"
-              />
+              <label for="wrapped-year" class="text-sm font-medium text-[var(--ui-text-highlighted)]">Tahun Wrapped</label>
+              <p class="mt-1 text-sm text-[var(--ui-text-muted)]">Tahun yang tampil di slide pembuka dan penutup.</p>
+              <AppSelect id="wrapped-year" :model-value="store.year" :options="yearItems" class="mt-3 w-32" @update:model-value="onYearChange" />
             </div>
-
-            <AppButton
-              variant="outline"
-              class="text-red-600 border-red-200 hover:bg-red-50"
-              :disabled="store.books.length === 0 || store.isProcessing || isExporting"
-              @click="clearOpen = true"
-            >
+            <AppButton variant="outline" class="border-red-200 text-red-600 hover:bg-red-50" :disabled="store.books.length === 0 || store.isProcessing || isExporting" @click="clearOpen = true">
               <AppIcon name="i-lucide-trash-2" class="size-4" />
-              Clear all
+              Hapus Semua
             </AppButton>
           </div>
 
-          <div class="flex gap-3 rounded-md border border-[var(--ui-border)] bg-[var(--ui-bg-muted)] p-4">
-            <AppIcon
-              name="i-lucide-shield-check"
-              class="mt-0.5 size-5 shrink-0 text-[var(--ui-primary)]"
-              aria-hidden="true"
-            />
-            <p class="text-sm leading-relaxed text-[var(--ui-text)]">
-              Photos and data are never uploaded or saved. Refreshing the page clears everything.
+          <div class="flex gap-3 rounded-xl bg-[var(--color-purple-50)] border border-[var(--color-purple-200)] p-4">
+            <AppIcon name="i-lucide-shield-check" class="mt-0.5 size-5 shrink-0 text-[var(--color-purple-600)]" aria-hidden="true" />
+            <p class="text-sm leading-relaxed text-[var(--color-purple-800)]">
+              Foto sampul dan data bacaan Anda tidak pernah dikirim ke server. Segarkan halaman untuk menghapus semuanya.
             </p>
           </div>
         </div>
 
-        <div class="bg-[var(--ui-bg)] rounded-xl border border-[var(--ui-border)] p-6 space-y-6">
-          <div class="flex items-start justify-between gap-4">
+        <div class="rounded-2xl border border-[var(--ui-border)] bg-[var(--ui-bg)] p-6 sm:p-8 shadow-sm">
+          <div class="flex items-start justify-between gap-4 mb-6">
             <div>
-              <h2 class="text-base font-semibold text-[var(--ui-text-highlighted)]">Your books</h2>
-              <p class="mt-1 text-sm text-[var(--ui-text-muted)]">
-                One cover becomes one book. Order follows the upload.
-              </p>
+              <h2 class="text-lg font-semibold">Daftar Buku</h2>
+              <p class="mt-1 text-sm text-[var(--ui-text-muted)]">Satu sampul untuk satu buku.</p>
             </div>
-            <p class="shrink-0 text-sm tabular-nums text-[var(--ui-text-muted)]" aria-live="polite">
+            <span class="text-sm tabular-nums text-[var(--ui-text-muted)] bg-[var(--ui-bg-muted)] px-2.5 py-1 rounded-full font-medium">
               {{ store.books.length }} / 50
-            </p>
+            </span>
           </div>
 
           <WrappedBookUploader
@@ -237,19 +203,13 @@ onBeforeUnmount(() => {
             @files="onFiles"
           />
 
-          <div
-            v-if="store.books.length === 0"
-            class="mt-6 flex flex-col items-center justify-center rounded-md border border-dashed border-[var(--ui-border)] px-6 py-12 text-center"
-          >
-            <AppIcon name="i-lucide-book-open" class="size-7 text-[var(--ui-text-muted)]" aria-hidden="true" />
-            <p class="mt-3 text-sm font-semibold text-[var(--ui-text-highlighted)]">No books yet</p>
-            <p class="mt-1 max-w-sm text-sm text-[var(--ui-text-muted)]">
-              Start with the covers you remember. You can fill in titles and details after they
-              load.
-            </p>
+          <div v-if="store.books.length === 0" class="mt-8 flex flex-col items-center rounded-xl border border-dashed border-[var(--ui-border)] bg-[var(--ui-bg-muted)] py-12 px-6 text-center">
+            <AppIcon name="i-lucide-book-open" class="size-8 text-[var(--ui-text-muted)]" aria-hidden="true" />
+            <p class="mt-4 font-medium text-[var(--ui-text-highlighted)]">Belum ada buku</p>
+            <p class="mt-1 text-sm text-[var(--ui-text-muted)] max-w-sm">Unggah sampul buku yang Anda ingat, lalu isi judul dan detailnya.</p>
           </div>
 
-          <ul v-else class="mt-4 divide-y divide-[var(--ui-border)]">
+          <ul v-else class="mt-6 divide-y divide-[var(--ui-border)]">
             <WrappedBookRow
               v-for="(book, index) in store.books"
               :key="book.id"
@@ -263,18 +223,10 @@ onBeforeUnmount(() => {
         </div>
       </fieldset>
 
-      <aside class="space-y-6 lg:sticky lg:top-6" aria-label="Preview and download">
-        <WrappedSlideCarousel
-          v-model:index="slideIndex"
-          :slides="store.slides"
-          :books="store.books"
-          :stats="store.stats"
-          :year="store.year"
-        />
-
-        <div class="bg-[var(--ui-bg)] rounded-xl border border-[var(--ui-border)] p-6 space-y-4">
-          <h2 class="text-base font-semibold text-[var(--ui-text-highlighted)]">Export</h2>
-
+      <aside class="space-y-6 lg:sticky lg:top-24" aria-label="Preview and download">
+        <WrappedSlideCarousel v-model:index="slideIndex" :slides="store.slides" :books="store.books" :stats="store.stats" :year="store.year" />
+        <div class="rounded-2xl border border-[var(--ui-border)] bg-[var(--ui-bg)] p-6 shadow-sm">
+          <h2 class="text-lg font-semibold mb-4">Ekspor</h2>
           <WrappedExportBar
             :slide="store.slides[slideIndex]"
             :slides="store.slides"
@@ -290,19 +242,11 @@ onBeforeUnmount(() => {
     </div>
   </div>
 
-  <AppDialog :open="clearOpen" title="Clear all books?" @close="clearOpen = false">
-    <p class="text-sm text-[var(--ui-text-muted)]">
-      Every cover and book detail in this tab will be removed. This cannot be undone.
-    </p>
+  <AppDialog :open="clearOpen" title="Hapus semua buku?" @close="clearOpen = false">
+    <p class="text-sm text-[var(--ui-text-muted)]">Semua cover dan detail buku di tab ini akan dihapus dan tidak dapat dikembalikan.</p>
     <div class="flex w-full justify-end gap-2 mt-6">
-      <AppButton variant="outline" @click="clearOpen = false">Cancel</AppButton>
-      <AppButton
-        variant="solid"
-        class="bg-red-600 text-white hover:bg-red-700"
-        @click="confirmClear"
-      >
-        Clear all
-      </AppButton>
+      <AppButton variant="outline" @click="clearOpen = false">Batal</AppButton>
+      <AppButton variant="solid" style="background-color: #dc2626" @click="confirmClear">Hapus Semua</AppButton>
     </div>
   </AppDialog>
 </template>

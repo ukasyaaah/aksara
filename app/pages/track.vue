@@ -10,36 +10,30 @@ definePageMeta({
 </script>
 
 <template>
-  <div class="space-y-6">
-    <div class="text-center space-y-4">
-      <h1 class="text-4xl font-bold font-display text-[var(--color-cocoa-900)]">Track Read</h1>
-      <p class="text-base text-[var(--ui-text-muted)] max-w-xl mx-auto">
-        Tag
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href="https://instagram.com/ukasyaaah"
-          class="text-[var(--color-aqua-800)] font-semibold hover:opacity-70 transition-opacity"
-          >@ukasyaaah</a
-        >
-        on social when you share, and bookmark this page so you can come back after every session.
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
+    <header class="text-center max-w-2xl mx-auto">
+      <h1 class="font-display text-4xl font-bold tracking-tight sm:text-5xl">
+        Track <em class="italic text-[var(--color-purple-400)]">Read</em>
+      </h1>
+      <p class="mt-4 text-lg text-[var(--ui-text-muted)]">
+        Catat sesi baca secara instan. Tanpa perlu daftar, langsung jadi kartu siap bagikan.
       </p>
-      <div class="flex flex-wrap gap-3 justify-center">
-        <a
-          href="https://github.com/ukasyaaah/readtrail"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[var(--color-aqua-800)] px-4 py-2 text-sm font-semibold text-[var(--color-cocoa-50)] hover:opacity-90 transition-opacity"
-        >
-          <AppIcon name="i-lucide-github" class="size-4" />
-          Star on GitHub
-        </a>
-      </div>
-    </div>
+    </header>
 
-    <div class="flex flex-wrap justify-center gap-3">
+    <div class="grid lg:grid-cols-2 gap-8 items-start">
       <ReadStatForm />
       <Preview />
+    </div>
+
+    <div class="text-center pt-10 border-t border-[var(--ui-border)] text-sm text-[var(--ui-text-muted)]">
+      Sudah membaca sesuatu yang seru?
+      <a href="https://instagram.com/ukasyaaah" target="_blank" rel="noopener noreferrer" class="font-medium text-[var(--color-purple-600)] hover:underline">
+        Tag @ukasyaaah
+      </a>
+      atau berikan
+      <a href="https://github.com/ukasyaaah/readtrail" target="_blank" rel="noopener noreferrer" class="font-medium text-[var(--color-purple-600)] hover:underline">
+        bintang di GitHub
+      </a>.
     </div>
   </div>
 </template>

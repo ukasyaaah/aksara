@@ -2,10 +2,12 @@ export type WrappedTheme = {
   bg: string
   text: string
   accent: string
+  accentDeep: string
 }
 
 export const wrappedTheme: WrappedTheme = {
-  bg: '#FAF9F6',
-  text: '#28231F',
-  accent: '#87CBD0',
+  bg: '#fffcff',
+  text: '#141314',
+  accent: '#9b8dc0',
+  accentDeep: '#56477c',
 }

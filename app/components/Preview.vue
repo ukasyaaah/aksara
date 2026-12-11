@@ -4,6 +4,15 @@ const store = useReadStore()
 const toast = useToast()
 const previewRef = ref<HTMLElement | null>(null)
 
+const timeDisplay = computed(() => {
+  const hour = store.time.hour ?? 0
+  const minute = store.time.minute ?? 0
+  if (hour > 0 && minute > 0) return `${hour}j ${minute}m`
+  if (hour > 0) return `${hour}j`
+  if (minute > 0) return `${minute}m`
+  return '0m'
+})
+
 function downloadPNGSafe() {
   if (!previewRef.value) {
     toast.add({
@@ -17,76 +26,86 @@ function downloadPNGSafe() {
 </script>
 
 <template>
-  <div class="w-full max-w-md bg-[var(--color-cocoa-50)] border border-[var(--color-cocoa-200)] rounded-xl p-6">
-    <h2 class="text-xl font-bold font-display text-[var(--color-cocoa-900)] mb-6">Preview</h2>
-
-    <div
-      v-if="store.orientation === 'horizontal'"
-      ref="previewRef"
-      :class="['mx-auto flex flex-col items-center space-y-6 px-8', store.textColor]"
-    >
-      <section class="text-center">
-        <p>Distance</p>
-        <p class="text-2xl font-semibold">{{ store.pages ? store.pages : 0 }} Pages</p>
-      </section>
-      <section class="text-center">
-        <p>Time</p>
-        <p class="text-2xl font-semibold">
-          {{ store.time.hour ? store.time.hour : 0 }}h
-          {{ store.time.minute ? store.time.minute : 0 }}m
-        </p>
-      </section>
-      <section class="text-center">
-        <p>Pace</p>
-        <p class="text-2xl font-semibold">{{ store.pace }} / page</p>
-      </section>
-      <div class="mx-auto flex max-w-xs flex-col items-center gap-y-2">
-        <AppIcon name="i-lucide-book-open" class="size-15 text-center text-[var(--color-aqua-800)]" />
-        <p v-if="store.title" class="text-center font-semibold wrap-anywhere">{{ store.title }}</p>
-      </div>
-    </div>
-    <div
-      v-else
-      ref="previewRef"
-      :class="[
-        'flex flex-row-reverse items-center justify-center sm:gap-x-3 md:gap-x-7',
-        store.textColor,
-      ]"
-    >
-      <div class="space-y-6 p-7">
-        <section class="text-center">
-          <p>Distance</p>
-          <p class="text-xl font-semibold">{{ store.pages ? store.pages : 0 }} Pages</p>
-        </section>
-        <section class="text-center">
-          <p>Time</p>
-          <p class="text-xl font-semibold">
-            {{ store.time.hour ? store.time.hour : 0 }}h
-            {{ store.time.minute ? store.time.minute : 0 }}m
-          </p>
-        </section>
-        <section class="text-center">
-          <p>Pace</p>
-          <p class="text-xl font-semibold">{{ store.pace }} /page</p>
-        </section>
-      </div>
-      <div class="flex max-w-xs flex-col items-center justify-center gap-y-2">
-        <AppIcon name="i-lucide-book-open" class="size-27 text-center text-[var(--color-aqua-800)]" />
-        <p v-if="store.title" class="w-full px-4 text-center font-semibold wrap-anywhere">
-          {{ store.title }}
+  <div class="space-y-6">
+    <div class="rounded-2xl border border-[var(--ui-border)] bg-[var(--ui-bg)] p-6 sm:p-8 shadow-sm">
+      <div class="mb-6">
+        <h2 class="font-display text-xl font-bold text-[var(--ui-text-highlighted)]">
+          Preview
+        </h2>
+        <p class="mt-1 text-sm text-[var(--ui-text-muted)]">
+          Tampilan kartu siap unduh.
         </p>
       </div>
-    </div>
 
-    <div class="mt-6 flex justify-center">
-      <AppButton
-        variant="soft"
-        :disabled="isGenerating"
-        @click="downloadPNGSafe"
+      <div class="rounded-xl border border-[var(--ui-border)] bg-[var(--ui-bg-muted)] p-2">
+      <!-- Horizontal Layout (Sejajar / Menyamping 3 Kolom) -->
+      <div
+        v-if="store.orientation === 'horizontal'"
+        ref="previewRef"
+        :class="['p-8 sm:p-10 text-center', store.textColor]"
       >
-        <AppIcon v-if="!isGenerating" name="i-lucide-download" class="size-4" />
-        {{ isGenerating ? 'Generating...' : 'Download Your Stat' }}
-      </AppButton>
+        <div class="grid grid-cols-3 gap-6 mb-8">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[var(--ui-text-muted)] mb-1">Halaman</p>
+            <p class="font-display text-3xl font-bold tracking-tight">{{ store.pages ?? 0 }} <span class="text-sm font-normal">hal</span></p>
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[var(--ui-text-muted)] mb-1">Waktu</p>
+            <p class="font-display text-3xl font-bold tracking-tight">{{ timeDisplay }}</p>
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[var(--ui-text-muted)] mb-1">Pace</p>
+            <p class="font-display text-3xl font-bold tracking-tight text-[var(--color-purple-500)]">{{ store.pace }}<span class="text-sm font-normal">/hal</span></p>
+          </div>
+        </div>
+        <div v-if="store.title" class="pt-6 border-t border-[var(--ui-border)] flex items-center justify-center gap-3">
+          <span class="text-xl">📖</span>
+          <p class="font-display text-lg font-semibold">{{ store.title }}</p>
+        </div>
+      </div>
+
+      <!-- Vertical Layout (Bertumpuk ke bawah) -->
+      <div
+        v-else
+        ref="previewRef"
+        :class="['p-8 sm:p-10', store.textColor]"
+      >
+        <div class="space-y-6 text-center max-w-xs mx-auto">
+          <div class="inline-flex size-14 items-center justify-center rounded-2xl bg-[var(--color-purple-100)] text-[var(--color-purple-600)]">
+            <span class="text-2xl">📖</span>
+          </div>
+          <div v-if="store.title">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[var(--ui-text-muted)] mb-1">Judul</p>
+            <p class="font-display text-xl font-bold">{{ store.title }}</p>
+          </div>
+          <div class="space-y-6 pt-2">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-[var(--ui-text-muted)] mb-1">Halaman</p>
+              <p class="font-display text-3xl font-bold">{{ store.pages ?? 0 }} halaman</p>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-[var(--ui-text-muted)] mb-1">Waktu</p>
+              <p class="font-display text-3xl font-bold">{{ timeDisplay }}</p>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-[var(--ui-text-muted)] mb-1">Pace</p>
+              <p class="font-display text-3xl font-bold text-[var(--color-purple-500)]">{{ store.pace }}/hal</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
     </div>
+
+    <AppButton
+      variant="solid"
+      size="lg"
+      class="w-full"
+      :disabled="isGenerating"
+      @click="downloadPNGSafe"
+    >
+      <span v-if="isGenerating">Memproses...</span>
+      <span v-else>Download Kartu</span>
+    </AppButton>
   </div>
 </template>

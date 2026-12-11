@@ -13,121 +13,129 @@ definePageMeta({
 </script>
 
 <template>
-  <div class="space-y-12 md:space-y-16 lg:space-y-20">
+  <div class="space-y-24 py-12 md:py-20">
     <!-- Hero -->
-    <section class="relative overflow-hidden">
-      <div class="absolute inset-0 z-0 flex">
-        <div
-          v-for="i in 8"
-          :key="i"
-          class="flex-1"
-          :style="{
-            backgroundColor: i % 2 === 1 ? 'var(--color-aqua-400)' : 'transparent',
-          }"
-        />
-      </div>
-      <div class="relative z-10 max-w-6xl mx-auto px-4 py-12 md:py-16 lg:py-24">
-        <div class="grid md:grid-cols-2 gap-8 lg:gap-16 items-center">
-          <div>
-            <h1 class="text-6xl md:text-8xl lg:text-[10rem] font-bold font-display leading-[0.9] tracking-tight">
-              {{ content.hero.title1 }}
-              <em class="italic">{{ content.hero.titleItalic }}</em>
-              {{ content.hero.title2 }}
-            </h1>
-            <p class="mt-6 text-lg text-[var(--ui-text-muted)] max-w-xl">
-              {{ content.hero.subtitle }}
-            </p>
-            <div class="mt-8 flex flex-wrap gap-3">
-              <NuxtLink
-                to="/track"
-                class="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-md bg-[var(--color-aqua-800)] px-6 py-3 text-base font-semibold text-[var(--color-cocoa-50)] hover:opacity-90 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-aqua-800)]"
-              >
-                {{ content.hero.ctaPrimary }}
-              </NuxtLink>
-              <NuxtLink
-                to="/wrapped"
-                class="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-md border border-[var(--color-aqua-800)] bg-transparent px-6 py-3 text-base font-semibold text-[var(--color-aqua-800)] hover:bg-[var(--color-aqua-800)] hover:text-[var(--color-cocoa-50)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-aqua-800)]"
-              >
-                {{ content.hero.ctaSecondary }}
-              </NuxtLink>
-            </div>
-          </div>
-          <div class="hidden md:block relative">
-            <!-- Slide stack placeholder -->
-            <div class="relative">
-              <div class="absolute -top-8 -left-8 w-full h-full bg-[var(--color-aqua-400)] rounded-lg -rotate-6" />
-              <div class="absolute top-4 left-4 w-full h-full bg-[var(--color-cocoa-200)] rounded-lg rotate-3" />
-              <div class="relative bg-[var(--color-cocoa-50)] rounded-lg border border-[var(--color-cocoa-200)] p-4">
-                <div class="aspect-[9/16] flex items-center justify-center text-[var(--color-cocoa-400)] font-display text-xl">
-                  Slide stack preview
-                </div>
-              </div>
-            </div>
-          </div>
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 rounded-full bg-[var(--color-purple-100)] px-3.5 py-1 text-xs font-medium text-[var(--color-purple-700)]">
+          Privasi pertama · Peramban saja
+        </span>
+        <h1 class="mt-6 font-display text-5xl font-bold tracking-tight text-[var(--ui-text-highlighted)] sm:text-7xl">
+          {{ content.hero.title1 }}
+          <em class="italic text-[var(--color-purple-400)]">{{ content.hero.titleItalic }}</em>
+          {{ content.hero.title2 }}
+        </h1>
+        <p class="mt-6 text-xl leading-relaxed text-[var(--ui-text-muted)]">
+          {{ content.hero.subtitle }}
+        </p>
+        <div class="mt-10 flex flex-wrap gap-4">
+          <NuxtLink
+            to="/track"
+            class="inline-flex min-h-12 items-center justify-center rounded-xl bg-[var(--ui-primary)] px-6 text-base font-semibold text-[var(--ui-bg)] transition-all hover:opacity-90"
+          >
+            {{ content.hero.ctaPrimary }}
+          </NuxtLink>
+          <NuxtLink
+            to="/wrapped"
+            class="inline-flex min-h-12 items-center justify-center rounded-xl border border-[var(--ui-border)] bg-[var(--ui-bg)] px-6 text-base font-semibold text-[var(--ui-text-highlighted)] transition-all hover:bg-[var(--ui-bg-muted)]"
+          >
+            {{ content.hero.ctaSecondary }}
+          </NuxtLink>
         </div>
       </div>
     </section>
 
-    <!-- Track Read -->
-    <section class="max-w-6xl mx-auto px-4">
-      <h2 class="text-4xl md:text-5xl font-bold font-display text-[var(--color-cocoa-900)] text-center mb-4">
-        {{ content.trackSection.title }}
-      </h2>
-      <p class="text-center text-[var(--ui-text-muted)] max-w-2xl mx-auto mb-8">
-        {{ content.trackSection.subtitle }}
-      </p>
-      <div class="bg-[var(--color-cocoa-50)] rounded-xl border border-[var(--color-cocoa-200)] p-6 md:p-8">
-        <ReadStatForm />
+    <!-- Track Read Section -->
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl border border-[var(--ui-border)] bg-[var(--ui-bg-muted)] p-8 md:p-12">
+        <div class="max-w-xl">
+          <h2 class="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+            {{ content.trackSection.title }}
+          </h2>
+          <p class="mt-4 text-lg text-[var(--ui-text-muted)]">
+            {{ content.trackSection.subtitle }}
+          </p>
+          <NuxtLink
+            to="/track"
+            class="mt-8 inline-flex items-center gap-2 font-semibold text-[var(--color-purple-600)] hover:underline"
+          >
+            Mulai buat kartu
+            <AppIcon name="i-lucide-arrow-right" class="size-4" />
+          </NuxtLink>
+        </div>
       </div>
     </section>
 
-    <!-- Wrapped -->
-    <section class="max-w-6xl mx-auto px-4">
-      <h2 class="text-4xl md:text-5xl font-bold font-display text-[var(--color-cocoa-900)] text-center mb-4">
-        {{ content.wrappedSection.title }}
-      </h2>
-      <p class="text-center text-[var(--ui-text-muted)] max-w-2xl mx-auto mb-8">
-        {{ content.wrappedSection.subtitle }}
-      </p>
-      <!-- Horizontal scroll -->
-      <div class="overflow-x-auto snap-x snap-mandatory flex gap-6 py-4 px-2">
+    <!-- Wrapped Section -->
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-12">
+        <div>
+          <h2 class="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+            {{ content.wrappedSection.title }}
+          </h2>
+          <p class="mt-3 text-lg text-[var(--ui-text-muted)]">
+            {{ content.wrappedSection.subtitle }}
+          </p>
+        </div>
+        <NuxtLink
+          to="/wrapped"
+          class="mt-4 md:mt-0 inline-flex items-center gap-2 font-semibold text-[var(--color-purple-600)] hover:underline"
+        >
+          Buat rekap tahunan
+          <AppIcon name="i-lucide-arrow-right" class="size-4" />
+        </NuxtLink>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
         <div
           v-for="book in sampleBooks"
           :key="book.id"
-          class="flex-shrink-0 w-64 snap-center"
+          class="group rounded-2xl border border-[var(--ui-border)] bg-[var(--ui-bg)] p-4 transition-all hover:shadow-md"
         >
-          <img
-            :src="book.cover"
-            :alt="`Sampul ${book.title}`"
-            width="256"
-            height="384"
-            loading="lazy"
-            class="aspect-[2/3] w-full rounded-md border border-[var(--color-cocoa-300)] object-cover"
-          />
-          <p class="mt-3 font-medium text-[var(--color-cocoa-900)] truncate">{{ book.title }}</p>
-          <p class="text-sm text-[var(--ui-text-muted)]">{{ book.author }}</p>
+          <div class="aspect-[2/3] overflow-hidden rounded-lg bg-[var(--ui-bg-muted)]">
+            <img
+              :src="book.cover"
+              :alt="`Sampul ${book.title}`"
+              width="300"
+              height="450"
+              loading="lazy"
+              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+          </div>
+          <div class="mt-4">
+            <p class="font-display font-semibold truncate">{{ book.title }}</p>
+            <p class="text-sm text-[var(--ui-text-muted)] truncate">{{ book.author }}</p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Steps -->
-    <section class="max-w-6xl mx-auto px-4">
-      <h2 class="text-4xl md:text-5xl font-bold font-display text-[var(--color-cocoa-900)] text-center mb-8">
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="font-display text-3xl font-bold tracking-tight text-center mb-12 sm:text-4xl">
         {{ content.steps.title }}
       </h2>
       <div class="grid md:grid-cols-3 gap-8">
-        <div v-for="(step, index) in [content.steps.step1, content.steps.step2, content.steps.step3]" :key="step">
-          <div class="text-4xl font-bold font-display text-[var(--color-aqua-800)] mb-2">0{{ index + 1 }}</div>
-          <p class="text-[var(--ui-text-muted)]">{{ step }}</p>
+        <div
+          v-for="(step, index) in [content.steps.step1, content.steps.step2, content.steps.step3]"
+          :key="step"
+          class="rounded-2xl border border-[var(--ui-border)] p-6 bg-[var(--ui-bg)]"
+        >
+          <span class="font-display text-3xl font-bold text-[var(--color-purple-400)]">0{{ index + 1 }}</span>
+          <p class="mt-4 text-base text-[var(--ui-text)] leading-relaxed">{{ step }}</p>
         </div>
       </div>
     </section>
 
     <!-- Privacy -->
-    <section class="bg-[var(--color-cocoa-900)] text-[var(--color-cocoa-50)] py-12">
-      <div class="max-w-6xl mx-auto px-4 text-center">
-        <h2 class="text-3xl md:text-4xl font-bold font-display mb-4">{{ content.privacy.title }}</h2>
-        <p class="max-w-2xl mx-auto text-lg">{{ content.privacy.text }}</p>
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-[var(--color-purple-50)] border border-[var(--color-purple-200)] p-8 md:p-12 text-center max-w-4xl mx-auto">
+        <h2 class="font-display text-3xl font-bold text-[var(--color-purple-900)]">
+          {{ content.privacy.title }}
+        </h2>
+        <p class="mt-4 text-lg text-[var(--color-purple-700)] max-w-2xl mx-auto leading-relaxed">
+          {{ content.privacy.text }}
+        </p>
       </div>
     </section>
   </div>

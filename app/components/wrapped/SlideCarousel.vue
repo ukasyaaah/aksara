@@ -66,33 +66,33 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="bg-[var(--ui-bg)] rounded-xl border border-[var(--ui-border)] p-6 space-y-4">
+  <div class="rounded-2xl border border-[var(--ui-border)] bg-[var(--ui-bg)] p-6 shadow-sm">
     <div class="flex items-center justify-between gap-3">
-      <h2 class="text-base font-semibold text-[var(--ui-text-highlighted)]">Slides</h2>
-      <p class="text-sm tabular-nums text-[var(--ui-text-muted)]">
+      <h2 class="text-base font-black uppercase tracking-wider text-[var(--ui-text-muted)]">Slide</h2>
+      <p class="text-sm font-black tabular-nums text-[var(--ui-text-muted)]">
         {{ slides.length }} {{ slides.length === 1 ? 'slide' : 'slides' }}
       </p>
     </div>
 
     <div
       v-if="slides.length === 0"
-      class="flex min-h-64 flex-col items-center justify-center gap-3 px-6 text-center"
+      class="mt-6 flex min-h-72 flex-col items-center justify-center gap-4 px-6 text-center"
     >
       <span
-        class="flex size-11 items-center justify-center rounded-full border border-[var(--ui-border)] bg-[var(--ui-bg-muted)] text-[var(--ui-primary)]"
+        class="flex size-12 items-center justify-center rounded-full bg-[var(--color-purple-100)] text-[var(--color-purple-600)]"
         aria-hidden="true"
       >
-        <AppIcon name="i-lucide-images" class="size-5" />
+        <AppIcon name="i-lucide-images" class="size-6 text-[var(--color-paper-900)]" />
       </span>
-      <p class="text-sm font-semibold text-[var(--ui-text-highlighted)]">No slides yet</p>
-      <p class="max-w-64 text-sm text-[var(--ui-text-muted)]">
-        Add a book cover to build your first slide. Titles unlock the download buttons.
+      <p class="font-display text-lg font-black text-[var(--ui-text-highlighted)]">Belum ada slide</p>
+      <p class="max-w-xs text-sm font-semibold text-[var(--ui-text-muted)]">
+        Tambahkan sampul buku untuk membuat slide pertama. Judul membuka tombol download.
       </p>
     </div>
 
     <div
       v-else
-      class="space-y-4 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ui-primary)]"
+      class="mt-6 space-y-5 rounded-xl focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[var(--ui-primary)]"
       role="region"
       aria-roledescription="carousel"
       aria-label="Wrapped slide preview"
@@ -102,12 +102,12 @@ onBeforeUnmount(() => {
     >
       <div
         ref="frame"
-        class="relative mx-auto w-full max-w-[360px] overflow-hidden rounded-lg border border-[var(--ui-border)]"
+        class="relative mx-auto w-full max-w-[360px] overflow-hidden rounded-xl border border-[var(--ui-border)]"
         :style="{ height: `${previewHeight}px`, backgroundColor: wrappedTheme.bg }"
       >
         <div
           v-if="currentSlide"
-          class="absolute top-0 left-0 origin-top-left"
+          class="absolute left-0 top-0 origin-top-left"
           :style="{ transform: `scale(${scale})` }"
         >
           <WrappedSlideCanvas
@@ -124,18 +124,20 @@ onBeforeUnmount(() => {
       <div class="flex items-center justify-between gap-3">
         <AppButton
           variant="soft"
+          size="sm"
           aria-label="Previous slide"
           :disabled="index === 0"
           @click="showPrevious"
         >
           <AppIcon name="i-lucide-chevron-left" class="size-5" />
         </AppButton>
-        <p class="min-w-0 text-center text-sm" aria-live="polite">
-          <span class="font-medium text-[var(--ui-text-highlighted)]">{{ currentLabel }}</span>
+        <p class="min-w-0 text-center text-sm font-bold" aria-live="polite">
+          <span class="text-[var(--ui-text-highlighted)]">{{ currentLabel }}</span>
           <span class="ml-1 text-[var(--ui-text-muted)]">{{ index + 1 }} / {{ slides.length }}</span>
         </p>
         <AppButton
           variant="soft"
+          size="sm"
           aria-label="Next slide"
           :disabled="index === slides.length - 1"
           @click="showNext"
@@ -144,19 +146,19 @@ onBeforeUnmount(() => {
         </AppButton>
       </div>
 
-      <div class="flex flex-wrap items-center justify-center gap-0.5">
+      <div class="flex flex-wrap items-center justify-center gap-1">
         <button
           v-for="(slide, slideIndex) in slides"
           :key="`${slide.type}-${slideIndex}`"
           type="button"
-          class="flex size-11 items-center justify-center rounded-md"
+          class="flex size-11 items-center justify-center rounded-xl"
           :aria-label="`Go to slide ${slideIndex + 1}: ${slideLabel(slide)}`"
           :aria-current="slideIndex === index ? 'true' : undefined"
           @click="index = slideIndex"
         >
           <span
-            class="block size-2.5 rounded-full transition-colors"
-            :class="slideIndex === index ? 'bg-[var(--ui-primary)]' : 'bg-[var(--ui-bg-accented)] hover:bg-[var(--ui-text-muted)]'"
+            class="block size-3 rounded-full transition-all"
+            :class="slideIndex === index ? 'bg-[var(--color-purple-400)] scale-125' : 'bg-[var(--ui-bg-accented)] hover:bg-[var(--ui-text-muted)]'"
             aria-hidden="true"
           />
         </button>

@@ -28,14 +28,14 @@ const isZipExporting = computed(() => isExporting.value && progress.value.total 
 const isSingleExporting = computed(() => isExporting.value && progress.value.total === 0)
 const exportHint = computed(() => {
   if (props.slides.length === 0) {
-    return 'Add a book cover to start.'
+    return 'Tambahkan sampul buku untuk memulai.'
   }
 
   if (props.missingTitles > 0) {
-    return 'Downloads unlock when every book has a title.'
+    return 'Download terbuka jika semua buku punya judul.'
   }
 
-  return 'PNG at 1080 x 1920 px.'
+  return 'PNG 1080 × 1920 px.'
 })
 
 async function renderStage(slide: SlideDescriptor, index: number) {
@@ -72,15 +72,15 @@ async function handleDownloadSlide() {
     const fileName = slideFileName(slide, props.slideIndex, props.year)
     await downloadSlide(element, fileName)
     toast.add({
-      title: 'Slide downloaded',
+      title: 'Slide diunduh',
       description: fileName,
       icon: 'i-lucide-circle-check',
       color: 'success',
     })
   } catch {
     toast.add({
-      title: 'Download failed',
-      description: 'This slide could not be rendered. Please try again.',
+      title: 'Download gagal',
+      description: 'Slide ini tidak bisa dirender. Coba lagi.',
       icon: 'i-lucide-circle-x',
       color: 'error',
     })
@@ -97,18 +97,18 @@ async function handleDownloadAll() {
   try {
     await downloadAllZip(props.slides, props.year, renderStage)
     toast.add({
-      title: 'ZIP downloaded',
-      description: `${props.slides.length} slides, one PNG per file.`,
+      title: 'ZIP diunduh',
+      description: `${props.slides.length} slide, satu PNG per file.`,
       icon: 'i-lucide-circle-check',
       color: 'success',
     })
   } catch (error) {
     const failedSlide = error instanceof WrappedExportError ? error.slideNumber : undefined
     toast.add({
-      title: 'ZIP export failed',
+      title: 'Export ZIP gagal',
       description: failedSlide
-        ? `Slide ${failedSlide} could not be rendered. No ZIP was downloaded.`
-        : 'The ZIP could not be created. No file was downloaded.',
+        ? `Slide ${failedSlide} tidak bisa dirender. ZIP tidak diunduh.`
+        : 'ZIP tidak bisa dibuat. File tidak diunduh.',
       icon: 'i-lucide-circle-x',
       color: 'error',
     })
@@ -143,8 +143,8 @@ async function handleDownloadAll() {
 
     <div v-if="isZipExporting" class="space-y-2" role="status" aria-live="polite">
       <div class="flex justify-between gap-3 text-sm">
-        <span class="font-medium text-[var(--ui-text-highlighted)]">Rendering slides</span>
-        <span class="tabular-nums text-[var(--ui-text-muted)]"> {{ progress.current }} / {{ progress.total }} </span>
+        <span class="font-black text-[var(--ui-text-highlighted)]">Rendering slide</span>
+        <span class="font-black tabular-nums text-[var(--ui-text-muted)]"> {{ progress.current }} / {{ progress.total }} </span>
       </div>
       <AppProgress :model-value="progress.current" :max="progress.total" />
     </div>
@@ -152,16 +152,16 @@ async function handleDownloadAll() {
     <button
       v-if="missingTitles > 0"
       type="button"
-      class="w-full rounded-md text-left text-sm leading-relaxed font-medium text-[var(--ui-primary)] underline decoration-[var(--ui-primary)]/40 underline-offset-4 hover:decoration-[var(--ui-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ui-primary)]"
+      class="w-full rounded-lg px-2 py-1 text-left text-sm font-semibold leading-relaxed text-[var(--ui-primary)] underline decoration-2 underline-offset-4 hover:decoration-[var(--color-purple-400)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ui-primary)]"
       @click="emit('focus-empty')"
     >
       {{ missingTitles }} buku belum berjudul
     </button>
-    <p v-else class="text-xs leading-relaxed text-[var(--ui-text-muted)]">{{ exportHint }}</p>
+    <p v-else class="px-2 text-xs font-bold leading-relaxed text-[var(--ui-text-muted)]">{{ exportHint }}</p>
 
     <div
       ref="stage"
-      class="pointer-events-none fixed top-0 left-[-20000px]"
+      class="pointer-events-none fixed left-[-20000px] top-0"
       aria-hidden="true"
       inert
     >

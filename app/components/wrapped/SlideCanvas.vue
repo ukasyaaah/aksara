@@ -107,55 +107,30 @@ const pagesNote = computed(() => {
 
       <div class="flex flex-1 flex-col justify-center">
         <template v-if="slide.type === 'intro'">
-          <div class="relative space-y-8">
-            <div
-              class="absolute -left-[150px] top-0 bottom-0 w-[780px] flex"
-              aria-hidden="true"
+          <div class="space-y-8">
+            <p class="text-[42px] font-medium">Your reading year</p>
+            <p
+              class="text-[300px] leading-[0.82] font-extrabold tracking-[-0.07em] tabular-nums"
+              :style="{ color: wrappedTheme.accentDeep }"
             >
-              <div
-                v-for="i in 6"
-                :key="i"
-                class="flex-1"
-                :style="{
-                  backgroundColor: i % 2 === 1 ? wrappedTheme.accent : 'transparent',
-                }"
-              />
-            </div>
-            <div class="relative">
-              <p class="text-[42px] font-medium">Your reading year</p>
-              <div
-                class="mt-8 inline-block rounded-[12px] px-9 py-6"
-                :style="{ backgroundColor: wrappedTheme.accent }"
-              >
-                <p
-                  class="text-[300px] leading-[0.82] font-extrabold tracking-[-0.07em] tabular-nums"
-                  :style="{ color: wrappedTheme.text }"
-                >
-                  {{ yearLabel }}
-                </p>
-              </div>
-              <div class="mt-8 h-[7px] w-[190px]" :style="{ backgroundColor: wrappedTheme.text }" />
-              <h2 class="mt-8 max-w-[720px] text-[104px] leading-[0.98] font-bold tracking-[-0.04em]">
-                Reading Wrapped
-              </h2>
-            </div>
+              {{ yearLabel }}
+            </p>
+            <div class="h-[7px] w-[190px]" :style="{ backgroundColor: wrappedTheme.accent }" />
+            <h2 class="max-w-[720px] text-[104px] leading-[0.98] font-bold tracking-[-0.04em]">
+              Reading Wrapped
+            </h2>
           </div>
         </template>
 
         <template v-else-if="slide.type === 'totals'">
           <div class="space-y-8">
             <p class="text-[42px] font-medium">Books finished</p>
-            <div
-              class="inline-block rounded-[12px] px-9 py-6"
-              :style="{ backgroundColor: wrappedTheme.accent }"
+            <p
+              class="text-[330px] leading-[0.78] font-extrabold tracking-[-0.07em] tabular-nums"
+              :style="{ color: wrappedTheme.accentDeep }"
             >
-              <p
-                class="text-[330px] leading-[0.78] font-extrabold tracking-[-0.07em] tabular-nums"
-                :style="{ color: wrappedTheme.text }"
-              >
-                {{ stats.totalBooks }}
-              </p>
-            </div>
+              {{ stats.totalBooks }}
+            </p>
             <p class="text-[74px] leading-[1.1] font-bold">
               {{ stats.totalBooks === 1 ? 'book' : 'books' }} in {{ yearLabel }}
             </p>
@@ -225,7 +200,7 @@ const pagesNote = computed(() => {
                   </p>
                   <WrappedRatingStars
                     :rating="book.rating"
-                    :color="wrappedTheme.text"
+                    :color="wrappedTheme.accentDeep"
                     icon-class="size-8"
                   />
                 </div>
@@ -254,7 +229,7 @@ const pagesNote = computed(() => {
                 </p>
                 <p
                   class="text-[76px] leading-none font-extrabold tracking-[-0.04em] tabular-nums"
-                  :style="{ color: wrappedTheme.text }"
+                  :style="{ color: wrappedTheme.accentDeep }"
                 >
                   {{ longestBook.pages?.toLocaleString('en-US') }} pages
                 </p>
@@ -272,7 +247,7 @@ const pagesNote = computed(() => {
               </p>
               <p
                 class="pb-2 text-[64px] leading-none font-bold tabular-nums"
-                :style="{ color: wrappedTheme.text }"
+                :style="{ color: wrappedTheme.accentDeep }"
               >
                 {{ slide.count }} {{ slide.count === 1 ? 'book' : 'books' }}
               </p>
@@ -293,7 +268,7 @@ const pagesNote = computed(() => {
                   :style="{
                     height: `${bar.height}px`,
                     backgroundColor:
-                      barIndex + 1 === slide.month ? wrappedTheme.text : wrappedTheme.accent,
+                      barIndex + 1 === slide.month ? wrappedTheme.accentDeep : wrappedTheme.accent,
                   }"
                 />
                 <span class="text-[24px] leading-none font-medium">{{
@@ -305,38 +280,18 @@ const pagesNote = computed(() => {
         </template>
 
         <template v-else-if="slide.type === 'outro'">
-          <div class="relative space-y-8">
-            <div
-              class="absolute -left-[150px] top-0 bottom-0 w-[780px] flex"
-              aria-hidden="true"
+          <div class="space-y-8">
+            <p class="text-[42px] font-medium">The next chapter</p>
+            <p class="max-w-[680px] text-[104px] leading-[0.98] font-bold tracking-[-0.04em]">
+              Keep reading in
+            </p>
+            <p
+              class="text-[300px] leading-[0.82] font-extrabold tracking-[-0.07em] tabular-nums"
+              :style="{ color: wrappedTheme.accentDeep }"
             >
-              <div
-                v-for="i in 6"
-                :key="i"
-                class="flex-1"
-                :style="{
-                  backgroundColor: i % 2 === 1 ? wrappedTheme.accent : 'transparent',
-                }"
-              />
-            </div>
-            <div class="relative">
-              <p class="text-[42px] font-medium">The next chapter</p>
-              <p class="mt-8 max-w-[680px] text-[104px] leading-[0.98] font-bold tracking-[-0.04em]">
-                Keep reading in
-              </p>
-              <div
-                class="mt-8 inline-block rounded-[12px] px-9 py-6"
-                :style="{ backgroundColor: wrappedTheme.accent }"
-              >
-                <p
-                  class="text-[300px] leading-[0.82] font-extrabold tracking-[-0.07em] tabular-nums"
-                  :style="{ color: wrappedTheme.text }"
-                >
-                  {{ nextYear }}
-                </p>
-              </div>
-              <p class="mt-8 text-[34px] font-semibold">readtrail.ukasyaaah.my.id</p>
-            </div>
+              {{ nextYear }}
+            </p>
+            <p class="text-[34px] font-semibold">readtrail.ukasyaaah.my.id</p>
           </div>
         </template>
       </div>
