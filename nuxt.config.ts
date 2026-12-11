@@ -37,6 +37,7 @@ export default defineNuxtConfig({
         { rel: 'icon', href: '/favicon-32x32.png', type: 'image/png' },
       ],
       meta: [
+        { name: 'theme-color', content: '#FFEBE0' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1.0' },
         { name: 'referrer', content: 'strict-origin-when-cross-origin' },
         {

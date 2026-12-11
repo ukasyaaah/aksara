@@ -1,8 +1,32 @@
 @import 'tailwindcss';
 @import '@nuxt/ui';
 
-@theme {
+@theme static {
   --font-sans: 'Manrope', sans-serif;
+
+  --color-aqua-50: #EAFBFC;
+  --color-aqua-100: #DAF4F6;
+  --color-aqua-200: #C2EAED;
+  --color-aqua-300: #A4DDE1;
+  --color-aqua-400: #87CBD0;
+  --color-aqua-500: #6BB2B8;
+  --color-aqua-600: #4F9398;
+  --color-aqua-700: #37777C;
+  --color-aqua-800: #225F64;
+  --color-aqua-900: #12484C;
+  --color-aqua-950: #042F32;
+
+  --color-cocoa-50: #FFEBE0;
+  --color-cocoa-100: #F4E0D6;
+  --color-cocoa-200: #E5D2C7;
+  --color-cocoa-300: #CCB9AF;
+  --color-cocoa-400: #97857C;
+  --color-cocoa-500: #6D5C54;
+  --color-cocoa-600: #594842;
+  --color-cocoa-700: #4A3B34;
+  --color-cocoa-800: #43332D;
+  --color-cocoa-900: #3B2C26;
+  --color-cocoa-950: #1A120F;
 }
 
 @layer base {
@@ -41,13 +65,6 @@
   --ui-radius: 0.375rem;
 }
 
-:root:not(.dark) {
-  --ui-primary: var(--ui-color-primary-800);
-  --ui-bg: var(--ui-color-neutral-50);
-  --ui-bg-muted: var(--ui-color-neutral-100);
-  --ui-text-inverted: var(--ui-color-neutral-50);
-}
-
 button:focus-visible,
 [role='button']:focus-visible,
 a[href]:focus-visible,
@@ -62,11 +79,26 @@ label:has([role='radio']:focus-visible) {
   outline-offset: 2px;
 }
 
+:root:not(.dark) {
+  --ui-primary: var(--color-aqua-800);
+  --ui-bg: var(--color-cocoa-50);
+  --ui-bg-muted: var(--color-cocoa-100);
+  --ui-text-inverted: var(--color-cocoa-50);
+  --ui-text-muted: var(--color-cocoa-500);
+  --ui-text: var(--color-cocoa-800);
+  --ui-text-highlighted: var(--color-cocoa-900);
+  --ui-border: var(--color-cocoa-200);
+}
+
 .dark {
-  --ui-text-highlighted: var(--ui-color-neutral-50);
-  --ui-bg-inverted: var(--ui-color-neutral-50);
-  --ui-border-inverted: var(--ui-color-neutral-50);
-  --ui-bg: var(--ui-color-neutral-900);
-  --ui-bg-muted: var(--ui-color-neutral-800);
-  --ui-text-inverted: var(--ui-color-neutral-900);
+  --ui-primary: var(--color-aqua-400);
+  --ui-text: var(--color-cocoa-200);
+  --ui-text-highlighted: var(--color-cocoa-50);
+  --ui-bg-inverted: var(--color-cocoa-50);
+  --ui-border: var(--color-cocoa-700);
+  --ui-border-inverted: var(--color-cocoa-50);
+  --ui-bg: var(--color-cocoa-900);
+  --ui-bg-muted: var(--color-cocoa-800);
+  --ui-text-inverted: var(--color-cocoa-900);
+  --ui-text-muted: var(--color-cocoa-300);
 }
