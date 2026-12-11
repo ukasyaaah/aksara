@@ -16,17 +16,17 @@
   --color-aqua-900: #12484C;
   --color-aqua-950: #042F32;
 
-  --color-cocoa-50: #FFEBE0;
-  --color-cocoa-100: #F4E0D6;
-  --color-cocoa-200: #E5D2C7;
-  --color-cocoa-300: #CCB9AF;
-  --color-cocoa-400: #97857C;
-  --color-cocoa-500: #6D5C54;
-  --color-cocoa-600: #594842;
-  --color-cocoa-700: #4A3B34;
-  --color-cocoa-800: #43332D;
-  --color-cocoa-900: #3B2C26;
-  --color-cocoa-950: #1A120F;
+  --color-cocoa-50: #FAF9F6;
+  --color-cocoa-100: #F0EEE9;
+  --color-cocoa-200: #E2DFD8;
+  --color-cocoa-300: #C8C2B8;
+  --color-cocoa-400: #948B80;
+  --color-cocoa-500: #6B6258;
+  --color-cocoa-600: #544C44;
+  --color-cocoa-700: #423B35;
+  --color-cocoa-800: #36302B;
+  --color-cocoa-900: #28231F;
+  --color-cocoa-950: #14110F;
 }
 
 @layer base {

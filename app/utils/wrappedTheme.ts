@@ -5,7 +5,7 @@ export type WrappedTheme = {
 }
 
 export const wrappedTheme: WrappedTheme = {
-  bg: '#FFEBE0',
-  text: '#3B2C26',
+  bg: '#FAF9F6',
+  text: '#28231F',
   accent: '#87CBD0',
 }
