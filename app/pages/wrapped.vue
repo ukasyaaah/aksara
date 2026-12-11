@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { SelectItem } from '@nuxt/ui'
 import type { BookPatch } from '~/utils/wrappedStats'
 import { useWrappedExport } from '~/composables/useWrappedExport'
 
@@ -9,12 +8,16 @@ useSeoMeta({
     'Turn your year of reading into story-ready slides. Upload book covers, add titles, and download 1080 x 1920 PNGs. Everything stays in your browser.',
 })
 
+definePageMeta({
+  layout: 'default',
+})
+
 const store = useWrappedStore()
 const toast = useToast()
 const { isExporting } = useWrappedExport()
 
 const currentYear = new Date().getFullYear()
-const yearItems: SelectItem[] = Array.from({ length: currentYear - 1999 }, (_, index) => {
+const yearItems = Array.from({ length: currentYear - 1999 }, (_, index) => {
   const year = currentYear - index
   return { label: String(year), value: year }
 })
@@ -26,8 +29,8 @@ const firstUntitledId = computed(
   () => store.books.find((book) => book.title.trim().length === 0)?.id,
 )
 
-function onYearChange(value: unknown) {
-  const year = typeof value === 'number' ? value : Number(value)
+function onYearChange(value: string | number) {
+  const year = Number(value)
 
   if (Number.isInteger(year) && year >= 2000 && year <= currentYear) {
     store.setYear(year)
@@ -144,92 +147,87 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <UContainer class="py-6 sm:py-10">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <UButton
-        to="/"
-        color="neutral"
-        variant="ghost"
-        icon="i-lucide-arrow-left"
-        label="Stat card"
-      />
-      <UColorModeSelect />
+  <div class="space-y-8">
+    <div class="flex items-center justify-between">
+      <NuxtLink
+        to="/track"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-[var(--ui-primary)] hover:opacity-80 transition-opacity"
+      >
+        <AppIcon name="i-lucide-arrow-left" class="size-4" />
+        Stat card
+      </NuxtLink>
     </div>
 
-    <header class="mt-8 max-w-3xl sm:mt-12">
-      <p class="flex items-center gap-2 text-sm font-semibold text-primary">
-        <UIcon name="i-lucide-sparkles" class="size-4" aria-hidden="true" />
+    <header class="max-w-3xl">
+      <p class="flex items-center gap-2 text-sm font-semibold text-[var(--ui-primary)]">
+        <AppIcon name="i-lucide-sparkles" class="size-4" aria-hidden="true" />
         Annual reading recap
       </p>
-      <h1
-        class="mt-3 text-4xl leading-[1.02] font-bold tracking-[-0.04em] text-highlighted sm:text-6xl"
-      >
+      <h1 class="mt-3 text-4xl font-bold font-display tracking-tight text-[var(--ui-text-highlighted)] sm:text-6xl">
         Reading Wrapped
       </h1>
-      <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--ui-text-muted)] sm:text-lg">
         Upload the covers you finished this year, type each title, and download story-ready slides.
         No account and no upload queue.
       </p>
     </header>
 
-    <div class="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_370px] lg:items-start">
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_370px] lg:items-start">
       <fieldset
         :disabled="isExporting"
         class="m-0 min-w-0 space-y-6 border-0 p-0 disabled:opacity-70"
       >
-        <UCard>
+        <div class="bg-[var(--ui-bg)] rounded-xl border border-[var(--ui-border)] p-6 space-y-6">
           <div class="grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
             <div>
-              <label for="wrapped-year" class="text-sm font-semibold text-highlighted">
+              <label for="wrapped-year" class="text-sm font-semibold text-[var(--ui-text-highlighted)]">
                 Wrapped year
               </label>
-              <p class="mt-1 text-sm text-muted">Shown on the intro, outro, and file names.</p>
-              <USelect
+              <p class="mt-1 text-sm text-[var(--ui-text-muted)]">Shown on the intro, outro, and file names.</p>
+              <AppSelect
                 id="wrapped-year"
                 :model-value="store.year"
-                :items="yearItems"
+                :options="yearItems"
                 class="mt-3 w-32"
                 @update:model-value="onYearChange"
               />
             </div>
 
-            <UButton
-              color="error"
+            <AppButton
               variant="outline"
-              icon="i-lucide-trash-2"
-              label="Clear all"
-              class="text-red-700 dark:text-red-400"
+              class="text-red-600 border-red-200 hover:bg-red-50"
               :disabled="store.books.length === 0 || store.isProcessing || isExporting"
               @click="clearOpen = true"
-            />
+            >
+              <AppIcon name="i-lucide-trash-2" class="size-4" />
+              Clear all
+            </AppButton>
           </div>
 
-          <div class="mt-6 flex gap-3 rounded-md border border-default bg-elevated/60 p-4">
-            <UIcon
+          <div class="flex gap-3 rounded-md border border-[var(--ui-border)] bg-[var(--ui-bg-muted)] p-4">
+            <AppIcon
               name="i-lucide-shield-check"
-              class="mt-0.5 size-5 shrink-0 text-primary"
+              class="mt-0.5 size-5 shrink-0 text-[var(--ui-primary)]"
               aria-hidden="true"
             />
-            <p class="text-sm leading-relaxed text-default">
+            <p class="text-sm leading-relaxed text-[var(--ui-text)]">
               Photos and data are never uploaded or saved. Refreshing the page clears everything.
             </p>
           </div>
-        </UCard>
+        </div>
 
-        <UCard>
-          <template #header>
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <h2 class="text-base font-semibold text-highlighted">Your books</h2>
-                <p class="mt-1 text-sm text-muted">
-                  One cover becomes one book. Order follows the upload.
-                </p>
-              </div>
-              <p class="shrink-0 text-sm tabular-nums text-muted" aria-live="polite">
-                {{ store.books.length }} / 50
+        <div class="bg-[var(--ui-bg)] rounded-xl border border-[var(--ui-border)] p-6 space-y-6">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h2 class="text-base font-semibold text-[var(--ui-text-highlighted)]">Your books</h2>
+              <p class="mt-1 text-sm text-[var(--ui-text-muted)]">
+                One cover becomes one book. Order follows the upload.
               </p>
             </div>
-          </template>
+            <p class="shrink-0 text-sm tabular-nums text-[var(--ui-text-muted)]" aria-live="polite">
+              {{ store.books.length }} / 50
+            </p>
+          </div>
 
           <WrappedBookUploader
             :book-count="store.books.length"
@@ -241,17 +239,17 @@ onBeforeUnmount(() => {
 
           <div
             v-if="store.books.length === 0"
-            class="mt-6 flex flex-col items-center justify-center rounded-md border border-dashed border-default px-6 py-12 text-center"
+            class="mt-6 flex flex-col items-center justify-center rounded-md border border-dashed border-[var(--ui-border)] px-6 py-12 text-center"
           >
-            <UIcon name="i-lucide-book-open" class="size-7 text-muted" aria-hidden="true" />
-            <p class="mt-3 text-sm font-semibold text-highlighted">No books yet</p>
-            <p class="mt-1 max-w-sm text-sm text-muted">
+            <AppIcon name="i-lucide-book-open" class="size-7 text-[var(--ui-text-muted)]" aria-hidden="true" />
+            <p class="mt-3 text-sm font-semibold text-[var(--ui-text-highlighted)]">No books yet</p>
+            <p class="mt-1 max-w-sm text-sm text-[var(--ui-text-muted)]">
               Start with the covers you remember. You can fill in titles and details after they
               load.
             </p>
           </div>
 
-          <ul v-else class="mt-4 divide-y divide-default">
+          <ul v-else class="mt-4 divide-y divide-[var(--ui-border)]">
             <WrappedBookRow
               v-for="(book, index) in store.books"
               :key="book.id"
@@ -262,7 +260,7 @@ onBeforeUnmount(() => {
               @focus-next="focusNextTitle(index)"
             />
           </ul>
-        </UCard>
+        </div>
       </fieldset>
 
       <aside class="space-y-6 lg:sticky lg:top-6" aria-label="Preview and download">
@@ -274,10 +272,8 @@ onBeforeUnmount(() => {
           :year="store.year"
         />
 
-        <UCard>
-          <template #header>
-            <h2 class="text-base font-semibold text-highlighted">Export</h2>
-          </template>
+        <div class="bg-[var(--ui-bg)] rounded-xl border border-[var(--ui-border)] p-6 space-y-4">
+          <h2 class="text-base font-semibold text-[var(--ui-text-highlighted)]">Export</h2>
 
           <WrappedExportBar
             :slide="store.slides[slideIndex]"
@@ -289,26 +285,24 @@ onBeforeUnmount(() => {
             :missing-titles="store.untitledCount"
             @focus-empty="focusBookTitle(firstUntitledId)"
           />
-        </UCard>
+        </div>
       </aside>
     </div>
-  </UContainer>
+  </div>
 
-  <UModal
-    v-model:open="clearOpen"
-    title="Clear all books?"
-    description="Every cover and book detail in this tab will be removed. This cannot be undone."
-  >
-    <template #footer>
-      <div class="flex w-full justify-end gap-2">
-        <UButton color="neutral" variant="ghost" label="Cancel" @click="clearOpen = false" />
-        <UButton
-          color="error"
-          label="Clear all"
-          class="bg-red-700 text-white hover:bg-red-800 active:bg-red-800"
-          @click="confirmClear"
-        />
-      </div>
-    </template>
-  </UModal>
+  <AppDialog :open="clearOpen" title="Clear all books?" @close="clearOpen = false">
+    <p class="text-sm text-[var(--ui-text-muted)]">
+      Every cover and book detail in this tab will be removed. This cannot be undone.
+    </p>
+    <div class="flex w-full justify-end gap-2 mt-6">
+      <AppButton variant="outline" @click="clearOpen = false">Cancel</AppButton>
+      <AppButton
+        variant="solid"
+        class="bg-red-600 text-white hover:bg-red-700"
+        @click="confirmClear"
+      >
+        Clear all
+      </AppButton>
+    </div>
+  </AppDialog>
 </template>

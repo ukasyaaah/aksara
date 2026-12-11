@@ -1,14 +1,25 @@
-export function useToast() {
-  const toast = inject<{
-    add: (t: { title: string; description?: string; color?: string }) => void
-    remove: (id: string) => void
-  }>('toast')
+export type ToastItem = {
+  id: string
+  title: string
+  description?: string
+  color?: 'success' | 'warning' | 'error' | 'info'
+  icon?: string
+}
 
-  if (!toast) {
-    return {
-      add: (t: { title: string; description?: string }) => console.log('Toast:', t.title, t.description),
-    }
+export function useToast() {
+  const toasts = useState<ToastItem[]>('app-toasts', () => [])
+
+  function add(toast: Omit<ToastItem, 'id'>) {
+    const id = Math.random().toString(36).substring(2, 9)
+    toasts.value.push({ id, ...toast })
+    setTimeout(() => {
+      toasts.value = toasts.value.filter((t) => t.id !== id)
+    }, 5000)
   }
 
-  return toast
+  function remove(id: string) {
+    toasts.value = toasts.value.filter((t) => t.id !== id)
+  }
+
+  return { toasts, add, remove }
 }

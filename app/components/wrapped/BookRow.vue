@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { SelectItem } from '@nuxt/ui'
 import type { Book, BookPatch } from '~/utils/wrappedStats'
 import { MONTH_NAMES } from '~/utils/wrappedStats'
 
@@ -18,7 +17,7 @@ const titleTouched = ref(false)
 const pagesTouched = ref(false)
 const ratingValues = [1, 2, 3, 4, 5] as const
 
-const monthItems: SelectItem[] = [
+const monthItems = [
   { label: 'Not set', value: 0 },
   ...MONTH_NAMES.map((label, index) => ({ label, value: index + 1 })),
 ]
@@ -52,8 +51,8 @@ const coverAlt = computed(() => {
   return title ? `Cover of ${title}` : `Cover ${props.index + 1}`
 })
 
-function updateTitle(value: string) {
-  emit('update', { title: value })
+function updateTitle(value: string | number) {
+  emit('update', { title: String(value) })
 }
 
 function onTitleBlur() {
@@ -65,8 +64,8 @@ function onTitleBlur() {
   }
 }
 
-function onAuthorInput(value: string | number | null) {
-  emit('update', { author: value === null || value === '' ? undefined : String(value) })
+function onAuthorInput(value: string | number) {
+  emit('update', { author: value === '' ? undefined : String(value) })
 }
 
 function onAuthorBlur() {
@@ -78,8 +77,8 @@ function setRating(value: 1 | 2 | 3 | 4 | 5) {
   emit('update', { rating: props.book.rating === value ? undefined : value })
 }
 
-function onMonthChange(value: unknown) {
-  const month = typeof value === 'number' ? value : 0
+function onMonthChange(value: string | number) {
+  const month = Number(value)
   emit('update', { month: month === 0 ? undefined : month })
 }
 
@@ -109,25 +108,26 @@ function onPagesBlur() {
           height="132"
           loading="lazy"
           decoding="async"
-          class="aspect-[2/3] w-full rounded border border-default object-cover"
+          class="aspect-[2/3] w-full rounded border border-[var(--ui-border)] object-cover"
         />
       </div>
 
       <div class="min-w-0 space-y-3">
         <div class="flex min-h-8 items-center justify-between gap-3">
-          <p class="text-xs font-semibold text-muted">Book {{ index + 1 }}</p>
-          <UButton
-            color="error"
-            variant="ghost"
+          <p class="text-xs font-semibold text-[var(--ui-text-muted)]">Book {{ index + 1 }}</p>
+          <AppButton
+            variant="outline"
             size="sm"
-            icon="i-lucide-trash-2"
+            class="text-red-600 border-red-200 hover:bg-red-50"
             :aria-label="`Remove ${book.title.trim() || `book ${index + 1}`}`"
             @click="emit('remove')"
-          />
+          >
+            <AppIcon name="i-lucide-trash-2" class="size-4" />
+          </AppButton>
         </div>
 
-        <UFormField label="Title" :error="titleError" required>
-          <UInput
+        <AppFormField label="Title" :error="titleError" required>
+          <AppInput
             :model-value="book.title"
             maxlength="120"
             placeholder="Book title"
@@ -137,10 +137,10 @@ function onPagesBlur() {
             @blur="onTitleBlur"
             @keydown.enter.prevent="emit('focus-next')"
           />
-        </UFormField>
+        </AppFormField>
 
-        <UFormField label="Author" hint="Optional">
-          <UInput
+        <AppFormField label="Author" hint="Optional">
+          <AppInput
             :model-value="book.author ?? ''"
             maxlength="80"
             placeholder="Author name"
@@ -148,7 +148,7 @@ function onPagesBlur() {
             @update:model-value="onAuthorInput"
             @blur="onAuthorBlur"
           />
-        </UFormField>
+        </AppFormField>
       </div>
     </div>
 
@@ -156,17 +156,17 @@ function onPagesBlur() {
       class="mt-4 grid gap-3 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,0.85fr)] sm:pl-[104px]"
     >
       <div role="group" aria-label="Rating">
-        <p class="mb-1.5 text-sm font-medium text-default">
+        <p class="mb-1.5 text-sm font-medium text-[var(--ui-text-highlighted)]">
           Rating
-          <span class="font-normal text-muted">Optional</span>
+          <span class="font-normal text-[var(--ui-text-muted)]">Optional</span>
         </p>
         <div class="flex">
           <button
             v-for="value in ratingValues"
             :key="value"
             type="button"
-            class="flex size-11 items-center justify-center rounded-md transition-colors hover:bg-elevated hover:text-highlighted active:bg-elevated"
-            :class="book.rating && value <= book.rating ? 'text-primary' : 'text-muted'"
+            class="flex size-11 items-center justify-center rounded-md transition-colors hover:bg-[var(--ui-bg-muted)] hover:text-[var(--ui-text-highlighted)]"
+            :class="book.rating && value <= book.rating ? 'text-[var(--ui-primary)]' : 'text-[var(--ui-text-muted)]'"
             :aria-label="`Rate ${value} ${value === 1 ? 'star' : 'stars'}`"
             :aria-pressed="book.rating === value"
             @click="setRating(value)"
@@ -177,35 +177,32 @@ function onPagesBlur() {
             />
           </button>
         </div>
-        <p class="mt-1 text-xs text-muted">
+        <p class="mt-1 text-xs text-[var(--ui-text-muted)]">
           {{ book.rating ? `${book.rating} of 5` : 'Not rated' }}
         </p>
       </div>
 
-      <UFormField label="Finished" hint="Optional">
-        <USelect
+      <AppFormField label="Finished" hint="Optional">
+        <AppSelect
           :model-value="book.month ?? 0"
-          :items="monthItems"
+          :options="monthItems"
           class="w-full"
           placeholder="Month"
           @update:model-value="onMonthChange"
         />
-      </UFormField>
+      </AppFormField>
 
-      <UFormField label="Pages" hint="Optional" :error="pagesError">
-        <UInputNumber
+      <AppFormField label="Pages" hint="Optional" :error="pagesError">
+        <AppNumberInput
           :model-value="book.pages"
           :min="1"
           :max="9999"
-          :step="1"
-          step-snapping
-          :format-options="{ maximumFractionDigits: 0 }"
           placeholder="Pages"
           class="w-full"
           @update:model-value="onPagesChange"
           @blur="onPagesBlur"
         />
-      </UFormField>
+      </AppFormField>
     </div>
   </li>
 </template>

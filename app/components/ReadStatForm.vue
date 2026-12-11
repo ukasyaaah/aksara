@@ -1,88 +1,74 @@
 <script setup lang="ts">
-import type { RadioGroupItem } from '@nuxt/ui'
-
 const store = useReadStore()
-
-const textColorItems: RadioGroupItem[] = [
-  {
-    label: 'White',
-    icon: 'i-lucide-sun',
-    value: 'text-white',
-    class: 'w-20',
-  },
-  {
-    label: 'Black',
-    icon: 'i-lucide-moon',
-    value: 'text-black',
-    class: 'w-20',
-  },
-]
-
-const orientationItems: RadioGroupItem[] = [
-  {
-    label: 'Horizontal',
-    icon: 'i-lucide-gap-horizontal',
-    value: 'horizontal',
-    class: 'w-20',
-  },
-  {
-    label: 'Vertical',
-    icon: 'i-lucide-gap-vertical',
-    value: 'vertical',
-    class: 'w-20',
-  },
-]
 </script>
+
 <template>
-  <UCard title="Input Your Reading Stats">
-    <UForm :state="store.$state" class="w-full space-y-5">
-      <UFormField class="w-full" label="Pages Read" name="pages">
-        <UInputNumber v-model="store.pages" class="w-full" :min="0" placeholder="Pages" required />
-      </UFormField>
+  <div class="w-full max-w-md bg-[var(--color-cocoa-50)] border border-[var(--color-cocoa-200)] rounded-xl p-6 space-y-5">
+    <h2 class="text-xl font-bold font-display text-[var(--color-cocoa-900)]">Input Your Reading Stats</h2>
+
+    <form class="space-y-5">
+      <div class="space-y-2">
+        <label for="pages" class="block text-sm font-medium text-[var(--color-cocoa-900)]">Pages Read</label>
+        <AppNumberInput
+          id="pages"
+          v-model="store.pages"
+          placeholder="Pages"
+          :min="0"
+          required
+        />
+      </div>
 
       <div class="flex gap-x-5">
-        <UFormField class="w-full" label="Hour" name="time.hour">
-          <UInputNumber v-model="store.time.hour" :min="0" placeholder="Hour" />
-        </UFormField>
-
-        <UFormField class="w-full" label="Minutes" name="time.minute">
-          <UInputNumber v-model="store.time.minute" :min="0" placeholder="Minutes" />
-        </UFormField>
+        <div class="w-full space-y-2">
+          <label for="hour" class="block text-sm font-medium text-[var(--color-cocoa-900)]">Hour</label>
+          <AppNumberInput
+            id="hour"
+            v-model="store.time.hour"
+            placeholder="Hour"
+            :min="0"
+          />
+        </div>
+        <div class="w-full space-y-2">
+          <label for="minute" class="block text-sm font-medium text-[var(--color-cocoa-900)]">Minutes</label>
+          <AppNumberInput
+            id="minute"
+            v-model="store.time.minute"
+            placeholder="Minutes"
+            :min="0"
+          />
+        </div>
       </div>
-      <UFormField class="w-full" hint="optional" label="Book Title" name="title">
-        <UInput v-model="store.title" class="w-full" placeholder="Laut Bercerita" />
-      </UFormField>
-    </UForm>
 
-    <USeparator class="my-5" />
+      <div class="space-y-2">
+        <label for="title" class="block text-sm font-medium text-[var(--color-cocoa-900)]">Book Title (optional)</label>
+        <AppInput
+          id="title"
+          v-model="store.title"
+          placeholder="Laut Bercerita"
+        />
+      </div>
+    </form>
+
+    <hr class="border-[var(--color-cocoa-200)] my-5">
 
     <div class="flex flex-wrap gap-x-8 gap-y-5">
-      <URadioGroup
+      <AppRadioGroup
         :model-value="store.textColor"
+        :options="[
+          { label: 'White', value: 'text-white' },
+          { label: 'Black', value: 'text-black' },
+        ]"
         legend="Text Color"
-        variant="table"
-        size="sm"
-        orientation="horizontal"
-        indicator="hidden"
-        :items="textColorItems"
-        :ui="{
-          legend: 'text-default',
-        }"
-        @update:model-value="(value) => store.setTextColor(value as 'text-black' | 'text-white')"
+        @update:model-value="store.setTextColor"
       />
-
-      <URadioGroup
+      <AppRadioGroup
         v-model="store.orientation"
+        :options="[
+          { label: 'Horizontal', value: 'horizontal' },
+          { label: 'Vertical', value: 'vertical' },
+        ]"
         legend="Orientation"
-        variant="table"
-        size="sm"
-        indicator="hidden"
-        orientation="horizontal"
-        :items="orientationItems"
-        :ui="{
-          legend: 'text-default',
-        }"
       />
     </div>
-  </UCard>
+  </div>
 </template>
