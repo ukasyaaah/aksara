@@ -3,6 +3,7 @@ import { BRAND_NAME } from '~/content/brand'
 
 const route = useRoute()
 const mobileMenuOpen = ref(false)
+const { isDark, toggleTheme } = useTheme()
 
 const navItems = [
   { label: 'Track Read', to: '/track' },
@@ -48,22 +49,40 @@ onMounted(() => {
           >
             {{ item.label }}
           </NuxtLink>
+          <button
+            type="button"
+            class="p-2 rounded-lg bg-[var(--ui-bg-muted)] hover:bg-[var(--ui-bg-accented)] transition-colors"
+            aria-label="Toggle theme"
+            @click="toggleTheme"
+          >
+            <AppIcon :name="isDark ? 'i-lucide-sun' : 'i-lucide-moon'" class="size-5" />
+          </button>
         </nav>
 
-        <!-- Mobile Menu Button -->
-        <button
-          type="button"
-          class="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center text-[var(--color-cocoa-900)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ui-primary)]"
-          aria-label="Toggle menu"
-          @click="mobileMenuOpen = !mobileMenuOpen"
-        >
-          <svg v-if="!mobileMenuOpen" class="size-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg v-else class="size-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+        <!-- Mobile Controls -->
+        <div class="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            class="p-2 rounded-lg bg-[var(--ui-bg-muted)] hover:bg-[var(--ui-bg-accented)] transition-colors"
+            aria-label="Toggle theme"
+            @click="toggleTheme"
+          >
+            <AppIcon :name="isDark ? 'i-lucide-sun' : 'i-lucide-moon'" class="size-5" />
+          </button>
+          <button
+            type="button"
+            class="min-h-[44px] min-w-[44px] flex items-center justify-center text-[var(--color-cocoa-900)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ui-primary)]"
+            aria-label="Toggle menu"
+            @click="mobileMenuOpen = !mobileMenuOpen"
+          >
+            <svg v-if="!mobileMenuOpen" class="size-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg v-else class="size-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
       </div>
 
       <!-- Mobile Menu -->

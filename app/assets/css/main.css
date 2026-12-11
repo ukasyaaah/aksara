@@ -63,6 +63,29 @@
   --ui-border: var(--color-cocoa-200);
 }
 
+.dark {
+  --color-cocoa-50: #14110F;
+  --color-cocoa-100: #28231F;
+  --color-cocoa-200: #36302B;
+  --color-cocoa-300: #423B35;
+  --color-cocoa-400: #544C44;
+  --color-cocoa-500: #948B80;
+  --color-cocoa-600: #C8C2B8;
+  --color-cocoa-700: #E2DFD8;
+  --color-cocoa-800: #F0EEE9;
+  --color-cocoa-900: #FAF9F6;
+  --color-cocoa-950: #FFFFFF;
+
+  --ui-primary: var(--color-aqua-400);
+  --ui-bg: var(--color-cocoa-50);
+  --ui-bg-muted: var(--color-cocoa-100);
+  --ui-bg-accented: var(--color-cocoa-200);
+  --ui-text: var(--color-cocoa-700);
+  --ui-text-highlighted: var(--color-cocoa-900);
+  --ui-text-muted: var(--color-cocoa-500);
+  --ui-border: var(--color-cocoa-200);
+}
+
 button:focus-visible,
 [role='button']:focus-visible,
 a[href]:focus-visible,
