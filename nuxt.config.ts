@@ -15,7 +15,7 @@ export default defineNuxtConfig({
   ],
   nitro: {
     prerender: {
-      routes: ['/', '/track', '/wrapped'],
+      routes: ['/', '/track', '/highlight', '/wrapped'],
     },
   },
   icon: {

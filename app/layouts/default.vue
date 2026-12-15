@@ -17,6 +17,7 @@ const menuButton = ref<HTMLButtonElement | null>(null)
 
 const navItems = [
   { label: 'Track Read', to: '/track' },
+  { label: 'Highlight', to: '/highlight' },
   { label: 'Wrapped', to: '/wrapped' },
 ]
 
@@ -70,7 +71,10 @@ onMounted(() => {
           {{ BRAND_NAME }}<span class="text-[var(--accent)]">.</span>
         </NuxtLink>
 
-        <nav class="glass hidden items-center gap-1 rounded-full p-1.5 md:flex" aria-label="Navigasi utama">
+        <nav
+          class="glass hidden items-center gap-1 rounded-full p-1.5 md:flex"
+          aria-label="Navigasi utama"
+        >
           <NuxtLink
             v-for="item in navItems"
             :key="item.to"
@@ -88,7 +92,9 @@ onMounted(() => {
         </nav>
 
         <div class="flex items-center gap-2">
-          <p class="hidden items-center gap-2 text-xs font-medium text-[var(--color-mist-500)] lg:flex">
+          <p
+            class="hidden items-center gap-2 text-xs font-medium text-[var(--color-mist-500)] lg:flex"
+          >
             <AppIcon name="i-lucide-shield-check" class="size-4 text-[var(--color-mist-300)]" />
             Data tetap di peramban
           </p>
@@ -140,7 +146,9 @@ onMounted(() => {
             <AppIcon name="i-lucide-chevron-right" class="size-4" />
           </NuxtLink>
         </nav>
-        <p class="mt-3 flex items-center gap-2 border-t border-[var(--edge)] px-4 pt-3 text-xs text-[var(--color-mist-500)]">
+        <p
+          class="mt-3 flex items-center gap-2 border-t border-[var(--edge)] px-4 pt-3 text-xs text-[var(--color-mist-500)]"
+        >
           <AppIcon name="i-lucide-shield-check" class="size-4 shrink-0" />
           Tanpa akun, tanpa server. Data bersih saat tab ditutup.
         </p>
@@ -158,17 +166,30 @@ onMounted(() => {
             <p class="text-lg font-extrabold tracking-[-0.03em]">
               {{ BRAND_NAME }}<span class="text-[var(--accent)]">.</span>
             </p>
-            <p class="mt-1 text-[10px] font-medium leading-snug tracking-[0.06em] text-[var(--color-mist-600)]">
+            <p
+              class="mt-1 text-[10px] font-medium leading-snug tracking-[0.06em] text-[var(--color-mist-600)]"
+            >
               {{ BRAND_EXPANSION }}
             </p>
             <p class="mt-2 text-sm leading-relaxed text-[var(--color-mist-500)]">
-              Kartu sesi baca dan Reading Wrapped dibuat di peramban Anda. Tidak ada data yang dikirim atau disimpan di server.
+              Kartu sesi baca dan Reading Wrapped dibuat di peramban Anda. Tidak ada data yang
+              dikirim atau disimpan di server.
             </p>
           </div>
 
-          <nav class="flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-semibold text-[var(--color-mist-300)]" aria-label="Navigasi footer">
-            <NuxtLink to="/track" class="transition-colors hover:text-[var(--color-mist-100)]">Track Read</NuxtLink>
-            <NuxtLink to="/wrapped" class="transition-colors hover:text-[var(--color-mist-100)]">Wrapped</NuxtLink>
+          <nav
+            class="flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-semibold text-[var(--color-mist-300)]"
+            aria-label="Navigasi footer"
+          >
+            <NuxtLink to="/track" class="transition-colors hover:text-[var(--color-mist-100)]"
+              >Track Read</NuxtLink
+            >
+            <NuxtLink to="/highlight" class="transition-colors hover:text-[var(--color-mist-100)]"
+              >Highlight</NuxtLink
+            >
+            <NuxtLink to="/wrapped" class="transition-colors hover:text-[var(--color-mist-100)]"
+              >Wrapped</NuxtLink
+            >
             <a
               href="https://github.com/ukasyaaah/aksara"
               target="_blank"
@@ -181,7 +202,8 @@ onMounted(() => {
         </div>
 
         <p class="mt-8 text-xs text-[var(--color-mist-600)]">
-          AKSARA {{ new Date().getFullYear() }}. Dibuat untuk pembaca yang suka menutup tahun dengan rapi.
+          AKSARA {{ new Date().getFullYear() }}. Dibuat untuk pembaca yang suka menutup tahun dengan
+          rapi.
         </p>
       </div>
     </footer>
