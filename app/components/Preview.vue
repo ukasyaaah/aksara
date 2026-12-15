@@ -44,7 +44,7 @@ function downloadPNGSafe() {
           <h2 class="text-lg font-bold tracking-[-0.02em]">Pratinjau kartu</h2>
           <p class="mt-1 text-sm text-[var(--color-mist-500)]">Latar transparan saat diunduh.</p>
         </div>
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-mist-500)]">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-[var(--color-mist-500)]">
           <AppIcon name="i-lucide-check" class="size-3" />
           PNG
         </span>
@@ -59,19 +59,19 @@ function downloadPNGSafe() {
           >
             <div class="grid grid-cols-3 gap-2">
               <div>
-                <p class="text-[10px] font-semibold uppercase tracking-[0.12em] opacity-50">Halaman</p>
+                <p class="text-[11px] font-medium opacity-60">Halaman</p>
                 <p class="mt-2 text-2xl font-extrabold tabular-nums tracking-[-0.04em] sm:text-3xl">
                   {{ store.pages ?? 0 }}
                 </p>
               </div>
               <div class="border-x border-current/15">
-                <p class="text-[10px] font-semibold uppercase tracking-[0.12em] opacity-50">Waktu</p>
+                <p class="text-[11px] font-medium opacity-60">Waktu</p>
                 <p class="mt-2 text-2xl font-extrabold tabular-nums tracking-[-0.04em] sm:text-3xl">
                   {{ timeDisplay }}
                 </p>
               </div>
               <div>
-                <p class="text-[10px] font-semibold uppercase tracking-[0.12em] opacity-50">Pace</p>
+                <p class="text-[11px] font-medium opacity-60">Pace</p>
                 <p class="mt-2 text-2xl font-extrabold tabular-nums tracking-[-0.04em] sm:text-3xl" :class="paceAccent">
                   {{ store.pace }}
                 </p>
@@ -89,20 +89,20 @@ function downloadPNGSafe() {
           >
             <div class="mx-auto max-w-[220px] space-y-7">
               <div v-if="store.title">
-                <p class="text-[10px] font-semibold uppercase tracking-[0.12em] opacity-50">Buku</p>
+                <p class="text-[11px] font-medium opacity-60">Buku</p>
                 <p class="mt-2 text-base font-bold leading-snug">{{ store.title }}</p>
               </div>
               <div class="space-y-5">
                 <div>
-                  <p class="text-[10px] font-semibold uppercase tracking-[0.12em] opacity-50">Halaman</p>
+                  <p class="text-[11px] font-medium opacity-60">Halaman</p>
                   <p class="mt-1 text-3xl font-extrabold tabular-nums tracking-[-0.04em]">{{ store.pages ?? 0 }}</p>
                 </div>
                 <div>
-                  <p class="text-[10px] font-semibold uppercase tracking-[0.12em] opacity-50">Waktu</p>
+                  <p class="text-[11px] font-medium opacity-60">Waktu</p>
                   <p class="mt-1 text-3xl font-extrabold tabular-nums tracking-[-0.04em]">{{ timeDisplay }}</p>
                 </div>
                 <div>
-                  <p class="text-[10px] font-semibold uppercase tracking-[0.12em] opacity-50">Pace</p>
+                  <p class="text-[11px] font-medium opacity-60">Pace</p>
                   <p class="mt-1 text-3xl font-extrabold tabular-nums tracking-[-0.04em]" :class="paceAccent">{{ store.pace }}</p>
                 </div>
               </div>

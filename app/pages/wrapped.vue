@@ -207,12 +207,11 @@ onBeforeUnmount(() => {
             v-if="store.books.length === 0"
             class="mt-8 flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 bg-white/[0.02] px-6 py-14 text-center"
           >
-            <span
-              class="flex size-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-[var(--color-mist-500)]"
+            <AppIcon
+              name="i-lucide-book-open"
+              class="size-8 text-[var(--color-mist-500)]"
               aria-hidden="true"
-            >
-              <AppIcon name="i-lucide-book-open" class="size-5" />
-            </span>
+            />
             <p class="mt-5 text-base font-bold">Belum ada buku</p>
             <p class="mt-2 max-w-xs text-sm leading-relaxed text-[var(--color-mist-500)]">
               Unggah sampul untuk memulai. Setiap sampul menjadi satu baris buku dan satu bagian slide.

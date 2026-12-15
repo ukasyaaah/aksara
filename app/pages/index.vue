@@ -50,8 +50,7 @@ const chartBars = [18, 26, 14, 34, 22, 40, 30, 48, 24, 36, 44, 20]
         </div>
 
         <p class="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-[var(--color-mist-600)]">
-          <span v-for="fact in content.hero.facts" :key="fact" class="inline-flex items-center gap-1.5">
-            <span class="size-1 rounded-full bg-[var(--color-mist-600)]" aria-hidden="true" />
+          <span v-for="fact in content.hero.facts" :key="fact">
             {{ fact }}
           </span>
         </p>
@@ -66,8 +65,8 @@ const chartBars = [18, 26, 14, 34, 22, 40, 30, 48, 24, 36, 44, 20]
                 'radial-gradient(120% 90% at 20% 0%, rgba(255,179,64,0.22), transparent 60%), linear-gradient(160deg, #181820, #0a0a10)',
             }"
           >
-            <div class="flex items-center justify-between text-[8px] font-semibold uppercase tracking-[0.16em] text-white/45">
-              <span>AKSARA</span>
+            <div class="flex items-center justify-between text-xs font-semibold text-white/70">
+              <span>Aksara</span>
               <span>2026</span>
             </div>
             <p class="mt-8 text-[54px] font-extrabold leading-none tracking-[-0.06em] text-white/90">
@@ -107,7 +106,7 @@ const chartBars = [18, 26, 14, 34, 22, 40, 30, 48, 24, 36, 44, 20]
                 />
               </div>
             </div>
-            <p class="mt-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--color-lens-cyan)]">
+            <p class="mt-5 text-xs font-semibold text-[var(--color-lens-cyan)]">
               Reading Wrapped
             </p>
             <p class="mt-1 text-xl font-bold leading-tight text-white">The shelf</p>
@@ -117,21 +116,21 @@ const chartBars = [18, 26, 14, 34, 22, 40, 30, 48, 24, 36, 44, 20]
           <div
             class="absolute inset-x-3 bottom-0 rounded-[28px] border border-white/70 bg-[#f4f4f7] p-5 text-[#08080c] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.95)] sm:inset-x-8 sm:p-6"
           >
-            <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-black/40">
+            <div class="flex items-center justify-between text-xs font-bold text-black/60">
               <span>Sesi baca</span>
               <span>Contoh</span>
             </div>
             <div class="mt-5 grid grid-cols-3 gap-2 text-center">
               <div>
-                <p class="text-[10px] font-medium uppercase tracking-[0.12em] text-black/40">Halaman</p>
+                <p class="text-xs font-medium text-black/60">Halaman</p>
                 <p class="mt-1 text-3xl font-extrabold tabular-nums tracking-[-0.04em]">42</p>
               </div>
               <div class="border-x border-black/10">
-                <p class="text-[10px] font-medium uppercase tracking-[0.12em] text-black/40">Waktu</p>
+                <p class="text-xs font-medium text-black/60">Waktu</p>
                 <p class="mt-1 text-3xl font-extrabold tabular-nums tracking-[-0.04em]">1j 10m</p>
               </div>
               <div>
-                <p class="text-[10px] font-medium uppercase tracking-[0.12em] text-black/40">Pace</p>
+                <p class="text-xs font-medium text-black/60">Pace</p>
                 <p class="mt-1 text-3xl font-extrabold tabular-nums tracking-[-0.04em]">1:40</p>
               </div>
             </div>
@@ -179,7 +178,7 @@ const chartBars = [18, 26, 14, 34, 22, 40, 30, 48, 24, 36, 44, 20]
           <div class="relative">
             <div class="flex items-center justify-between">
               <p class="text-sm font-bold">Statistik sesi</p>
-              <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--color-mist-600)]">Contoh tampilan</p>
+              <p class="text-xs font-medium text-[var(--color-mist-600)]">Contoh tampilan</p>
             </div>
 
             <div class="mt-5 grid gap-4 sm:grid-cols-2">
@@ -204,15 +203,15 @@ const chartBars = [18, 26, 14, 34, 22, 40, 30, 48, 24, 36, 44, 20]
             <div class="mt-7 rounded-[24px] border border-white/60 bg-[#f4f4f7] p-5 text-[#08080c]">
               <div class="grid grid-cols-3 gap-2 text-center">
                 <div>
-                  <p class="text-[9px] font-bold uppercase tracking-[0.14em] text-black/40">Halaman</p>
+                  <p class="text-[11px] font-medium text-black/55">Halaman</p>
                   <p class="mt-1 text-2xl font-extrabold tabular-nums tracking-[-0.04em]">42</p>
                 </div>
                 <div class="border-x border-black/10">
-                  <p class="text-[9px] font-bold uppercase tracking-[0.14em] text-black/40">Waktu</p>
+                  <p class="text-[11px] font-medium text-black/55">Waktu</p>
                   <p class="mt-1 text-2xl font-extrabold tabular-nums tracking-[-0.04em]">1j 10m</p>
                 </div>
                 <div>
-                  <p class="text-[9px] font-bold uppercase tracking-[0.14em] text-black/40">Pace</p>
+                  <p class="text-[11px] font-medium text-black/55">Pace</p>
                   <p class="mt-1 text-2xl font-extrabold tabular-nums tracking-[-0.04em]">1:40</p>
                 </div>
               </div>
@@ -230,10 +229,10 @@ const chartBars = [18, 26, 14, 34, 22, 40, 30, 48, 24, 36, 44, 20]
             class="absolute left-1/2 top-1 h-[320px] w-[180px] -translate-x-[86%] -rotate-12 rounded-[24px] border border-white/10 p-4 sm:h-[370px] sm:w-[208px]"
             :style="{
               backgroundImage:
-                'radial-gradient(100% 70% at 20% 0%, rgba(191,90,242,0.22), transparent 65%), linear-gradient(160deg, #15151d, #08080d)',
+                'radial-gradient(100% 70% at 20% 0%, rgba(100,210,255,0.2), transparent 65%), linear-gradient(160deg, #15151d, #08080d)',
             }"
           >
-            <p class="text-[9px] font-semibold uppercase tracking-[0.16em] text-white/40">Top rated</p>
+            <p class="text-[11px] font-medium text-white/60">Top rated</p>
             <div class="mt-4 space-y-3">
               <div v-for="book in sampleBooks.slice(0, 2)" :key="book.id" class="flex items-center gap-2">
                 <img :src="book.cover" alt="" width="28" height="42" class="h-[42px] w-7 rounded-sm object-cover" />
@@ -252,8 +251,8 @@ const chartBars = [18, 26, 14, 34, 22, 40, 30, 48, 24, 36, 44, 20]
                 'radial-gradient(120% 80% at 80% 0%, rgba(10,132,255,0.32), transparent 62%), linear-gradient(160deg, #14141c, #07070b)',
             }"
           >
-            <div class="flex items-center justify-between text-[8px] font-semibold uppercase tracking-[0.16em] text-white/45">
-              <span>AKSARA</span>
+            <div class="flex items-center justify-between text-xs font-semibold text-white/70">
+              <span>Aksara</span>
               <span>2026</span>
             </div>
             <p class="mt-14 text-[46px] font-extrabold leading-none tracking-[-0.06em] text-white">2026</p>
@@ -272,7 +271,7 @@ const chartBars = [18, 26, 14, 34, 22, 40, 30, 48, 24, 36, 44, 20]
                 'radial-gradient(100% 70% at 80% 0%, rgba(255,179,64,0.2), transparent 65%), linear-gradient(160deg, #17171f, #09090d)',
             }"
           >
-            <p class="text-[9px] font-semibold uppercase tracking-[0.16em] text-white/40">The shelf</p>
+            <p class="text-[11px] font-medium text-white/60">The shelf</p>
             <div class="mt-4 grid grid-cols-2 gap-2">
               <div
                 v-for="book in sampleBooks.slice(0, 4)"
@@ -309,13 +308,12 @@ const chartBars = [18, 26, 14, 34, 22, 40, 30, 48, 24, 36, 44, 20]
 
     <section class="py-10 sm:py-14">
       <div class="panel overflow-hidden rounded-[32px] p-8 sm:p-10">
-        <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
-          <span
-            class="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-white/12 bg-white/5 text-[var(--color-lens-cyan)]"
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+          <AppIcon
+            name="i-lucide-lock"
+            class="mt-1 size-6 shrink-0 text-[var(--color-lens-cyan)]"
             aria-hidden="true"
-          >
-            <AppIcon name="i-lucide-lock" class="size-5" />
-          </span>
+          />
           <div class="max-w-2xl">
             <h2 class="text-xl font-bold tracking-[-0.02em] sm:text-2xl">{{ content.privacy.title }}</h2>
             <p class="mt-3 text-sm leading-relaxed text-[var(--color-mist-500)] sm:text-base">

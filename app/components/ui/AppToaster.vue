@@ -46,7 +46,7 @@ provide('toast', { add, remove })
         </div>
         <button
           type="button"
-          class="flex size-8 items-center justify-center rounded-lg text-[var(--color-mist-500)] transition-colors hover:bg-white/10 hover:text-[var(--color-mist-100)]"
+          class="-mr-1.5 -mt-1.5 flex shrink-0 items-center justify-center text-[var(--color-mist-500)] transition-colors hover:text-[var(--color-mist-100)]"
           aria-label="Tutup notifikasi"
           @click="remove(t.id)"
         >

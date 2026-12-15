@@ -9,7 +9,7 @@ const store = useReadStore()
         <h2 class="text-lg font-bold tracking-[-0.02em]">Statistik sesi</h2>
         <p class="mt-1 text-sm text-[var(--color-mist-500)]">Isi detail sesi baca terakhir Anda.</p>
       </div>
-      <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-mist-500)]">
+      <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-[var(--color-mist-500)]">
         Langkah 1
       </span>
     </div>

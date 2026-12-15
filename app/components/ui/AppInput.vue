@@ -19,6 +19,7 @@ defineProps<{
     :placeholder="placeholder"
     :disabled="disabled"
     :required="required"
+    :aria-label="placeholder"
     class="control min-h-11 w-full rounded-xl px-3.5 py-2 text-sm font-medium text-[var(--color-mist-100)] placeholder:text-[var(--color-mist-600)] disabled:opacity-50"
   />
 </template>

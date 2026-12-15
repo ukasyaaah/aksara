@@ -139,7 +139,7 @@ function onPagesBlur() {
           <p class="text-xs font-semibold text-[var(--color-mist-500)]">Buku {{ index + 1 }}</p>
           <button
             type="button"
-            class="inline-flex size-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#ff9f9f] transition-colors hover:border-[#ff6b6b]/40 hover:bg-[#c92a2a]/20"
+            class="inline-flex size-11 items-center justify-center rounded-xl text-[#ff9f9f] transition-colors hover:bg-[#c92a2a]/20"
             :aria-label="`Hapus ${book.title.trim() || `buku ${index + 1}`}`"
             @click="emit('remove')"
           >

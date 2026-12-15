@@ -79,12 +79,7 @@ onBeforeUnmount(() => {
       v-if="slides.length === 0"
       class="mt-6 flex min-h-72 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-white/10 bg-white/[0.02] px-6 text-center"
     >
-      <span
-        class="flex size-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-[var(--color-mist-500)]"
-        aria-hidden="true"
-      >
-        <AppIcon name="i-lucide-images" class="size-5" />
-      </span>
+      <AppIcon name="i-lucide-images" class="size-8 text-[var(--color-mist-500)]" aria-hidden="true" />
       <p class="text-base font-bold">Belum ada slide</p>
       <p class="max-w-xs text-sm leading-relaxed text-[var(--color-mist-500)]">
         Unggah sampul buku untuk melihat slide pertama. Judul membuka tombol unduh.
@@ -159,7 +154,7 @@ onBeforeUnmount(() => {
           @click="index = slideIndex"
         >
           <span
-            class="block size-2 rounded-full transition-all"
+            class="block size-2 rounded-full transition-[transform,background-color]"
             :class="
               slideIndex === index
                 ? 'scale-125 bg-[var(--color-lens-cyan)]'

@@ -51,7 +51,7 @@ export const WRAPPED_THEMES: Record<WrappedThemeId, WrappedTheme> = {
     swatches: ['#06060b', '#0a84ff', '#bf5af2'],
     backgroundImage: [
       'radial-gradient(120% 80% at 86% 6%, rgba(10, 132, 255, 0.28) 0%, transparent 56%)',
-      'radial-gradient(90% 65% at 8% 94%, rgba(191, 90, 242, 0.2) 0%, transparent 58%)',
+      'radial-gradient(90% 65% at 8% 94%, rgba(100, 210, 255, 0.16) 0%, transparent 58%)',
       'radial-gradient(70% 50% at 50% 50%, rgba(255, 255, 255, 0.03) 0%, transparent 70%)',
     ].join(', '),
   },

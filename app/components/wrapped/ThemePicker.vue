@@ -11,7 +11,7 @@ const emit = defineEmits<{
 }>()
 
 const themeIcons: Record<WrappedThemeId, string> = {
-  midnight: 'i-lucide-sparkles',
+  midnight: 'i-lucide-moon',
   horror: 'i-lucide-ghost',
   nature: 'i-lucide-trees',
   batik: 'i-lucide-crown',
@@ -45,19 +45,15 @@ function selectTheme(id: WrappedThemeId) {
         role="radio"
         :aria-checked="modelValue === theme.id"
         :class="[
-          'relative flex flex-col justify-between rounded-2xl border p-4 text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-lens-cyan)]',
+          'relative flex flex-col justify-between rounded-2xl border p-4 text-left transition-[border-color,background-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-lens-cyan)]',
           modelValue === theme.id
-            ? 'border-[var(--color-lens-cyan)] bg-white/[0.08] shadow-[0_8px_24px_-8px_rgba(100,210,255,0.25)]'
+            ? 'border-[var(--color-lens-cyan)] bg-white/[0.08] shadow-[0_8px_24px_-8px_rgba(0,0,0,0.35)]'
             : 'border-white/10 bg-white/[0.025] hover:border-white/20 hover:bg-white/[0.05]',
         ]"
         @click="selectTheme(theme.id)"
       >
         <div class="flex items-center justify-between gap-2">
-          <span
-            class="flex size-8 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-[var(--color-mist-100)]"
-          >
-            <AppIcon :name="themeIcons[theme.id]" class="size-4" />
-          </span>
+          <AppIcon :name="themeIcons[theme.id]" class="size-5 text-[var(--color-mist-100)]" />
 
           <div class="flex items-center gap-1.5 rounded-full border border-white/10 bg-black/40 px-2 py-1">
             <span
