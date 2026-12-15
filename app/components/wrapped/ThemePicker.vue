@@ -45,10 +45,10 @@ function selectTheme(id: WrappedThemeId) {
         role="radio"
         :aria-checked="modelValue === theme.id"
         :class="[
-          'relative flex flex-col justify-between rounded-2xl border p-4 text-left transition-[border-color,background-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-lens-cyan)]',
+          'relative flex flex-col justify-between rounded-2xl border p-4 text-left transition-[border-color,background-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]',
           modelValue === theme.id
-            ? 'border-[var(--color-lens-cyan)] bg-white/[0.08] shadow-[0_8px_24px_-8px_rgba(0,0,0,0.35)]'
-            : 'border-white/10 bg-white/[0.025] hover:border-white/20 hover:bg-white/[0.05]',
+            ? 'border-[var(--accent)] bg-[var(--accent-soft)] shadow-[0_8px_24px_-8px_rgba(18,30,58,0.3)]'
+            : 'border-[var(--edge)] bg-[var(--fill-subtle)] hover:border-[var(--edge-strong)] hover:bg-[var(--fill-hover)]',
         ]"
         @click="selectTheme(theme.id)"
       >
@@ -73,7 +73,7 @@ function selectTheme(id: WrappedThemeId) {
             <AppIcon
               v-if="modelValue === theme.id"
               name="i-lucide-check-circle-2"
-              class="size-4 text-[var(--color-lens-cyan)]"
+              class="size-4 text-[var(--accent)]"
             />
           </div>
           <p class="text-xs leading-snug text-[var(--color-mist-500)]">

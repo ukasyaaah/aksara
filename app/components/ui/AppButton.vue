@@ -19,7 +19,7 @@ defineProps<{
         ? 'btn-primary'
         : variant === 'soft'
           ? 'btn-glass'
-          : 'border border-white/12 bg-transparent text-[var(--color-mist-100)] hover:border-white/25 hover:bg-white/[0.06]',
+          : 'border border-[var(--edge)] bg-transparent text-[var(--color-mist-100)] hover:border-[var(--edge-hover)] hover:bg-[var(--fill-hover)]',
     ]"
   >
     <slot />

@@ -2,7 +2,17 @@
 import { BRAND_EXPANSION, BRAND_NAME } from '~/content/brand'
 
 const route = useRoute()
+const { isDark, toggleTheme } = useTheme()
 const mobileMenuOpen = ref(false)
+
+useHead({
+  meta: [
+    {
+      name: 'theme-color',
+      content: () => (isDark.value ? '#050507' : '#e8eef7'),
+    },
+  ],
+})
 const menuButton = ref<HTMLButtonElement | null>(null)
 
 const navItems = [
@@ -45,7 +55,7 @@ onMounted(() => {
 
     <a
       href="#konten"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-white focus:px-4 focus:py-1.5 focus:text-sm focus:font-semibold focus:text-black"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-[var(--color-mist-100)] focus:px-4 focus:py-1.5 focus:text-sm focus:font-semibold focus:text-[var(--color-ink-950)]"
     >
       Lewati ke konten
     </a>
@@ -57,7 +67,7 @@ onMounted(() => {
           class="rounded-lg px-1 py-1 text-[1.35rem] font-extrabold leading-none tracking-[-0.04em] text-[var(--color-mist-100)] transition-opacity hover:opacity-80"
           aria-label="AKSARA, kembali ke beranda"
         >
-          {{ BRAND_NAME }}<span class="text-[var(--color-lens-cyan)]">.</span>
+          {{ BRAND_NAME }}<span class="text-[var(--accent)]">.</span>
         </NuxtLink>
 
         <nav class="glass hidden items-center gap-1 rounded-full p-1.5 md:flex" aria-label="Navigasi utama">
@@ -68,8 +78,8 @@ onMounted(() => {
             class="inline-flex min-h-10 items-center rounded-full px-4 text-sm font-semibold transition-colors"
             :class="
               isActive(item.to)
-                ? 'bg-white/12 text-[var(--color-mist-100)] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]'
-                : 'text-[var(--color-mist-500)] hover:bg-white/[0.06] hover:text-[var(--color-mist-100)]'
+                ? 'bg-[var(--fill-active)] text-[var(--color-mist-100)] shadow-[inset_0_1px_0_var(--specular-inset)]'
+                : 'text-[var(--color-mist-500)] hover:bg-[var(--fill-hover)] hover:text-[var(--color-mist-100)]'
             "
             :aria-current="isActive(item.to) ? 'page' : undefined"
           >
@@ -77,22 +87,34 @@ onMounted(() => {
           </NuxtLink>
         </nav>
 
-        <p class="hidden items-center gap-2 text-xs font-medium text-[var(--color-mist-500)] lg:flex">
-          <AppIcon name="i-lucide-shield-check" class="size-4 text-[var(--color-mist-300)]" />
-          Data tetap di peramban
-        </p>
+        <div class="flex items-center gap-2">
+          <p class="hidden items-center gap-2 text-xs font-medium text-[var(--color-mist-500)] lg:flex">
+            <AppIcon name="i-lucide-shield-check" class="size-4 text-[var(--color-mist-300)]" />
+            Data tetap di peramban
+          </p>
 
-        <button
-          ref="menuButton"
-          type="button"
-          class="glass flex size-11 items-center justify-center rounded-full text-[var(--color-mist-100)] md:hidden"
-          aria-label="Buka menu navigasi"
-          :aria-expanded="mobileMenuOpen"
-          aria-controls="menu-mobile"
-          @click="mobileMenuOpen = !mobileMenuOpen"
-        >
-          <AppIcon :name="mobileMenuOpen ? 'i-lucide-x' : 'i-lucide-menu'" class="size-5" />
-        </button>
+          <button
+            type="button"
+            class="glass flex size-11 items-center justify-center rounded-full text-[var(--color-mist-100)] transition-colors hover:text-[var(--accent)]"
+            :aria-label="isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'"
+            :title="isDark ? 'Mode terang' : 'Mode gelap'"
+            @click="toggleTheme"
+          >
+            <AppIcon :name="isDark ? 'i-lucide-sun' : 'i-lucide-moon'" class="size-5" />
+          </button>
+
+          <button
+            ref="menuButton"
+            type="button"
+            class="glass flex size-11 items-center justify-center rounded-full text-[var(--color-mist-100)] md:hidden"
+            aria-label="Buka menu navigasi"
+            :aria-expanded="mobileMenuOpen"
+            aria-controls="menu-mobile"
+            @click="mobileMenuOpen = !mobileMenuOpen"
+          >
+            <AppIcon :name="mobileMenuOpen ? 'i-lucide-x' : 'i-lucide-menu'" class="size-5" />
+          </button>
+        </div>
       </div>
 
       <div
@@ -108,8 +130,8 @@ onMounted(() => {
             class="flex min-h-12 items-center justify-between rounded-2xl px-4 text-base font-semibold"
             :class="
               isActive(item.to)
-                ? 'bg-white/10 text-[var(--color-mist-100)]'
-                : 'text-[var(--color-mist-500)] hover:bg-white/[0.05] hover:text-[var(--color-mist-100)]'
+                ? 'bg-[var(--fill-active)] text-[var(--color-mist-100)]'
+                : 'text-[var(--color-mist-500)] hover:bg-[var(--fill-hover)] hover:text-[var(--color-mist-100)]'
             "
             :aria-current="isActive(item.to) ? 'page' : undefined"
             @click="closeMobileMenu()"
@@ -118,7 +140,7 @@ onMounted(() => {
             <AppIcon name="i-lucide-chevron-right" class="size-4" />
           </NuxtLink>
         </nav>
-        <p class="mt-3 flex items-center gap-2 border-t border-white/10 px-4 pt-3 text-xs text-[var(--color-mist-500)]">
+        <p class="mt-3 flex items-center gap-2 border-t border-[var(--edge)] px-4 pt-3 text-xs text-[var(--color-mist-500)]">
           <AppIcon name="i-lucide-shield-check" class="size-4 shrink-0" />
           Tanpa akun, tanpa server. Data bersih saat tab ditutup.
         </p>
@@ -130,11 +152,11 @@ onMounted(() => {
     </main>
 
     <footer class="mt-24 px-4 pb-8 sm:px-6">
-      <div class="mx-auto w-full max-w-6xl border-t border-white/10 pt-8">
+      <div class="mx-auto w-full max-w-6xl border-t border-[var(--edge)] pt-8">
         <div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div class="max-w-sm">
             <p class="text-lg font-extrabold tracking-[-0.03em]">
-              {{ BRAND_NAME }}<span class="text-[var(--color-lens-cyan)]">.</span>
+              {{ BRAND_NAME }}<span class="text-[var(--accent)]">.</span>
             </p>
             <p class="mt-1 text-[10px] font-medium leading-snug tracking-[0.06em] text-[var(--color-mist-600)]">
               {{ BRAND_EXPANSION }}
@@ -145,13 +167,13 @@ onMounted(() => {
           </div>
 
           <nav class="flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-semibold text-[var(--color-mist-300)]" aria-label="Navigasi footer">
-            <NuxtLink to="/track" class="transition-colors hover:text-white">Track Read</NuxtLink>
-            <NuxtLink to="/wrapped" class="transition-colors hover:text-white">Wrapped</NuxtLink>
+            <NuxtLink to="/track" class="transition-colors hover:text-[var(--color-mist-100)]">Track Read</NuxtLink>
+            <NuxtLink to="/wrapped" class="transition-colors hover:text-[var(--color-mist-100)]">Wrapped</NuxtLink>
             <a
               href="https://github.com/ukasyaaah/aksara"
               target="_blank"
               rel="noopener noreferrer"
-              class="transition-colors hover:text-white"
+              class="transition-colors hover:text-[var(--color-mist-100)]"
             >
               GitHub
             </a>

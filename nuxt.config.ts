@@ -27,7 +27,7 @@ export default defineNuxtConfig({
   fonts: {
     families: [
       {
-        name: 'Manrope',
+        name: 'Geist',
         provider: 'google',
         weights: [400, 500, 600, 700, 800],
         subsets: ['latin'],
@@ -42,8 +42,13 @@ export default defineNuxtConfig({
         { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
         { rel: 'icon', href: '/favicon-32x32.png', type: 'image/png' },
       ],
+      script: [
+        {
+          innerHTML:
+            "(function(){try{var s=localStorage.getItem('aksara-theme');var d=s==='dark'||(s!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light';var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.setAttribute('content',d?'#050507':'#e8eef7')}catch(e){}})();",
+        },
+      ],
       meta: [
-        { name: 'theme-color', content: '#050507' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1.0' },
         { name: 'referrer', content: 'strict-origin-when-cross-origin' },
         {

@@ -27,12 +27,12 @@ provide('toast', { add, remove })
           class="mt-0.5 size-5 shrink-0"
           :class="
             t.color === 'error'
-              ? 'text-[#ff9f9f]'
+              ? 'text-[var(--danger)]'
               : t.color === 'warning'
-                ? 'text-[var(--color-lens-amber)]'
+                ? 'text-[var(--warning)]'
                 : t.color === 'success'
-                  ? 'text-[var(--color-lens-green)]'
-                  : 'text-[var(--color-lens-cyan)]'
+                  ? 'text-[var(--success)]'
+                  : 'text-[var(--accent)]'
           "
         />
         <div class="flex-1 space-y-1">

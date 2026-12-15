@@ -9,7 +9,7 @@ Turn your reading into shareable images, built with Nuxt 4 and Nuxt UI.
 
 - Node.js 22.22.3+, 24.15+, or 26+
 - npm
-- Network access at build time for the Google-hosted Manrope font. Fonts are served from the site origin at runtime.
+- Network access at build time for the Google-hosted Geist font. Fonts are served from the site origin at runtime.
 
 ## Setup
 

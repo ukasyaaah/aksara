@@ -20,14 +20,14 @@ const groupName = useId()
       <label
         v-for="opt in options"
         :key="String(opt.value)"
-        class="control inline-flex min-h-11 min-w-11 cursor-pointer items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium text-[var(--color-mist-300)] hover:text-[var(--color-mist-100)] has-[:checked]:border-[rgba(100,210,255,0.45)] has-[:checked]:bg-[rgba(10,132,255,0.16)] has-[:checked]:text-[var(--color-mist-100)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--color-lens-cyan)]"
+        class="control inline-flex min-h-11 min-w-11 cursor-pointer items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium text-[var(--color-mist-300)] hover:text-[var(--color-mist-100)] has-[:checked]:border-[var(--accent-edge)] has-[:checked]:bg-[var(--accent-soft)] has-[:checked]:text-[var(--color-mist-100)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--focus)]"
       >
         <input
           type="radio"
           :name="props.name ?? groupName"
           :value="opt.value"
           :checked="modelValue === opt.value"
-          class="size-4 accent-[var(--color-lens-blue)]"
+          class="size-4 accent-[var(--accent)]"
           @change="$emit('update:modelValue', opt.value)"
         />
         <span>{{ opt.label }}</span>

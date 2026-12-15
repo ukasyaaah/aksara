@@ -14,7 +14,7 @@ definePageMeta({
   <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
     <header class="max-w-2xl pb-10 pt-12 sm:pt-16">
       <h1 class="text-[clamp(2.6rem,5vw,4rem)] font-extrabold leading-[0.98] tracking-[-0.05em]">
-        Track Read<span class="text-[var(--color-lens-cyan)]">.</span>
+        Track Read<span class="text-[var(--accent)]">.</span>
       </h1>
       <p class="mt-5 text-base leading-relaxed text-[var(--color-mist-500)] sm:text-lg">
         Satu sesi baca, satu kartu. Isi halaman dan durasi, lalu unduh PNG transparan yang siap ditempel ke story.

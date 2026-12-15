@@ -44,14 +44,17 @@ function downloadPNGSafe() {
           <h2 class="text-lg font-bold tracking-[-0.02em]">Pratinjau kartu</h2>
           <p class="mt-1 text-sm text-[var(--color-mist-500)]">Latar transparan saat diunduh.</p>
         </div>
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-[var(--color-mist-500)]">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-[var(--edge)] bg-[var(--fill-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-mist-500)]">
           <AppIcon name="i-lucide-check" class="size-3" />
           PNG
         </span>
       </div>
 
-      <div class="overflow-hidden rounded-2xl border border-white/10 p-3" :class="previewSurface">
-        <div class="checkerboard rounded-xl" :class="previewSurface">
+      <div class="overflow-hidden rounded-2xl border border-[var(--edge)] p-3" :class="previewSurface">
+        <div
+          class="checkerboard rounded-xl"
+          :class="[previewSurface, store.textColor === 'text-black' ? 'checkerboard-light' : '']"
+        >
           <div
             v-if="store.orientation === 'horizontal'"
             ref="previewRef"

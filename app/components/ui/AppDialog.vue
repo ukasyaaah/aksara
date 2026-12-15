@@ -32,7 +32,7 @@ function onClose() {
   <dialog
     ref="dialogRef"
     :aria-labelledby="title ? titleId : undefined"
-    class="glass-strong m-auto w-[calc(100%-2rem)] max-w-lg rounded-[28px] p-6 text-[var(--color-mist-100)] backdrop:bg-black/70 sm:p-8"
+    class="glass-strong m-auto w-[calc(100%-2rem)] max-w-lg rounded-[28px] p-6 text-[var(--color-mist-100)] backdrop:bg-[var(--backdrop)] sm:p-8"
     @close="onClose"
     @keydown.esc="onClose"
     @click.self="onClose"

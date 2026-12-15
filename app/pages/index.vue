@@ -27,7 +27,7 @@ const chartBars = [18, 26, 14, 34, 22, 40, 30, 48, 24, 36, 44, 20]
           class="mt-6 text-balance text-[clamp(2.65rem,6.4vw,5rem)] font-extrabold leading-[0.95] tracking-[-0.055em] text-[var(--color-mist-100)]"
         >
           {{ content.hero.title }}
-          <span class="text-[var(--color-lens-cyan)]">{{ content.hero.titleAccent }}</span>
+          <span class="text-[var(--accent)]">{{ content.hero.titleAccent }}</span>
         </h1>
 
         <p class="mt-6 max-w-xl text-base leading-relaxed text-[var(--color-mist-500)] sm:text-lg">
@@ -148,7 +148,7 @@ const chartBars = [18, 26, 14, 34, 22, 40, 30, 48, 24, 36, 44, 20]
 
     <section class="grid items-center gap-12 py-20 lg:grid-cols-12 lg:py-28">
       <div class="lg:col-span-5">
-        <p class="text-sm font-semibold text-[var(--color-lens-cyan)]">Track Read</p>
+        <p class="text-sm font-semibold text-[var(--accent)]">Track Read</p>
         <h2
           class="mt-4 text-balance text-[clamp(1.9rem,3.4vw,2.9rem)] font-extrabold leading-[1.04] tracking-[-0.04em]"
         >
@@ -159,7 +159,7 @@ const chartBars = [18, 26, 14, 34, 22, 40, 30, 48, 24, 36, 44, 20]
         </p>
         <NuxtLink
           to="/track"
-          class="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[var(--color-mist-100)] transition-colors hover:text-[var(--color-lens-cyan)]"
+          class="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[var(--color-mist-100)] transition-colors hover:text-[var(--accent)]"
         >
           {{ content.trackSection.link }}
           <AppIcon name="i-lucide-arrow-right" class="size-4" />
@@ -287,7 +287,7 @@ const chartBars = [18, 26, 14, 34, 22, 40, 30, 48, 24, 36, 44, 20]
       </div>
 
       <div class="order-1 lg:order-2 lg:col-span-5">
-        <p class="text-sm font-semibold text-[var(--color-lens-cyan)]">Reading Wrapped</p>
+        <p class="text-sm font-semibold text-[var(--accent)]">Reading Wrapped</p>
         <h2
           class="mt-4 text-balance text-[clamp(1.9rem,3.4vw,2.9rem)] font-extrabold leading-[1.04] tracking-[-0.04em]"
         >
@@ -298,7 +298,7 @@ const chartBars = [18, 26, 14, 34, 22, 40, 30, 48, 24, 36, 44, 20]
         </p>
         <NuxtLink
           to="/wrapped"
-          class="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[var(--color-mist-100)] transition-colors hover:text-[var(--color-lens-cyan)]"
+          class="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[var(--color-mist-100)] transition-colors hover:text-[var(--accent)]"
         >
           {{ content.wrappedSection.link }}
           <AppIcon name="i-lucide-arrow-right" class="size-4" />
@@ -311,7 +311,7 @@ const chartBars = [18, 26, 14, 34, 22, 40, 30, 48, 24, 36, 44, 20]
         <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
           <AppIcon
             name="i-lucide-lock"
-            class="mt-1 size-6 shrink-0 text-[var(--color-lens-cyan)]"
+            class="mt-1 size-6 shrink-0 text-[var(--accent)]"
             aria-hidden="true"
           />
           <div class="max-w-2xl">

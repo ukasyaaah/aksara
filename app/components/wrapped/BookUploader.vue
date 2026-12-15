@@ -78,7 +78,7 @@ function onDrop(event: DragEvent) {
           JPEG, PNG, atau WebP. Maksimal {{ maxMegabytes }} MB per file.
         </p>
       </div>
-      <span class="shrink-0 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-bold tabular-nums text-[var(--color-mist-300)]">
+      <span class="shrink-0 rounded-full border border-[var(--edge)] bg-[var(--fill-soft)] px-3 py-1 text-xs font-bold tabular-nums text-[var(--color-mist-300)]">
         {{ bookCount }} / {{ MAX_WRAPPED_BOOKS }}
       </span>
     </div>
@@ -87,11 +87,13 @@ function onDrop(event: DragEvent) {
       :for="inputId"
       :class="[
         'relative flex min-h-44 cursor-pointer flex-col items-center justify-center gap-4 rounded-2xl border border-dashed px-6 py-10 text-center transition-colors',
-        'focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--color-lens-cyan)]',
+        'focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--focus)]',
         isDragging
-          ? 'border-[var(--color-lens-cyan)] bg-[rgba(10,132,255,0.12)]'
-          : 'border-white/15 bg-white/[0.025] hover:border-white/30 hover:bg-white/[0.045]',
-        isDisabled ? 'cursor-not-allowed opacity-50 hover:border-white/15 hover:bg-white/[0.025]' : '',
+          ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+          : 'border-[var(--edge-strong)] bg-[var(--fill-subtle)] hover:border-[var(--edge-hover)] hover:bg-[var(--fill-soft)]',
+        isDisabled
+          ? 'cursor-not-allowed opacity-50 hover:border-[var(--edge-strong)] hover:bg-[var(--fill-subtle)]'
+          : '',
       ]"
       :aria-describedby="descriptionId"
       :aria-disabled="isDisabled"
@@ -111,7 +113,7 @@ function onDrop(event: DragEvent) {
       />
 
       <span
-        class="flex size-12 items-center justify-center rounded-2xl border border-white/12 bg-white/[0.06] text-[var(--color-lens-cyan)]"
+        class="flex size-12 items-center justify-center rounded-2xl border border-[var(--edge)] bg-[var(--fill-soft)] text-[var(--accent)]"
         aria-hidden="true"
       >
         <AppIcon name="i-lucide-image-plus" class="size-5" />
@@ -135,7 +137,7 @@ function onDrop(event: DragEvent) {
         class="btn-glass inline-flex min-h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold"
         aria-hidden="true"
       >
-        <AppIcon name="i-lucide-upload" class="size-4 text-[var(--color-lens-cyan)]" />
+        <AppIcon name="i-lucide-upload" class="size-4 text-[var(--accent)]" />
         Pilih sampul
       </span>
     </label>

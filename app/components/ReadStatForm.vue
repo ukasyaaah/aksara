@@ -9,7 +9,7 @@ const store = useReadStore()
         <h2 class="text-lg font-bold tracking-[-0.02em]">Statistik sesi</h2>
         <p class="mt-1 text-sm text-[var(--color-mist-500)]">Isi detail sesi baca terakhir Anda.</p>
       </div>
-      <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-[var(--color-mist-500)]">
+      <span class="rounded-full border border-[var(--edge)] bg-[var(--fill-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-mist-500)]">
         Langkah 1
       </span>
     </div>
@@ -41,7 +41,7 @@ const store = useReadStore()
       </div>
     </div>
 
-    <div class="mt-8 space-y-5 border-t border-white/10 pt-6">
+    <div class="mt-8 space-y-5 border-t border-[var(--edge)] pt-6">
       <AppRadioGroup
         :model-value="store.textColor"
         :options="[

@@ -150,7 +150,7 @@ onBeforeUnmount(() => {
   <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
     <header class="max-w-2xl pb-10 pt-12 sm:pt-16">
       <h1 class="text-[clamp(2.6rem,5vw,4rem)] font-extrabold leading-[0.98] tracking-[-0.05em]">
-        Reading Wrapped<span class="text-[var(--color-lens-cyan)]">.</span>
+        Reading Wrapped<span class="text-[var(--accent)]">.</span>
       </h1>
       <p class="mt-5 text-base leading-relaxed text-[var(--color-mist-500)] sm:text-lg">
         Unggah sampul buku, lengkapi detailnya, dan unduh slide 1080 × 1920. Semuanya diproses secara privat di peramban Anda.
@@ -175,7 +175,7 @@ onBeforeUnmount(() => {
             </div>
             <button
               type="button"
-              class="btn-glass inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold text-[#ff9f9f]"
+              class="inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold border border-[var(--danger)]/30 bg-[var(--danger-fill-hover)] text-[var(--danger)] transition-colors hover:bg-[var(--danger-fill-hover)]/80 hover:border-[var(--danger)]/60"
               :disabled="store.books.length === 0 || store.isProcessing || isExporting"
               @click="clearOpen = true"
             >
@@ -184,12 +184,12 @@ onBeforeUnmount(() => {
             </button>
           </div>
 
-          <div class="border-t border-white/10 pt-6">
+          <div class="border-t border-[var(--edge)] pt-6">
             <WrappedThemePicker :model-value="store.themeId" @update:model-value="store.setTheme" />
           </div>
 
-          <p class="flex items-start gap-2.5 rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-xs leading-relaxed text-[var(--color-mist-500)] sm:text-sm">
-            <AppIcon name="i-lucide-shield-check" class="mt-0.5 size-4 shrink-0 text-[var(--color-lens-cyan)]" />
+          <p class="flex items-start gap-2.5 rounded-2xl border border-[var(--edge)] bg-[var(--fill-subtle)] p-4 text-xs leading-relaxed text-[var(--color-mist-500)] sm:text-sm">
+            <AppIcon name="i-lucide-shield-check" class="mt-0.5 size-4 shrink-0 text-[var(--accent)]" />
             Sampul dan detail buku disimpan di memori tab ini. Tidak ada yang diunggah, dan semuanya bersih saat tab ditutup.
           </p>
         </div>
@@ -205,7 +205,7 @@ onBeforeUnmount(() => {
 
           <div
             v-if="store.books.length === 0"
-            class="mt-8 flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 bg-white/[0.02] px-6 py-14 text-center"
+            class="mt-8 flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--edge)] bg-[var(--fill-subtle)] px-6 py-14 text-center"
           >
             <AppIcon
               name="i-lucide-book-open"
@@ -268,7 +268,7 @@ onBeforeUnmount(() => {
       </button>
       <button
         type="button"
-        class="inline-flex min-h-11 items-center rounded-xl border border-[#ff6b6b]/40 bg-[#c92a2a]/80 px-4 text-sm font-semibold text-white transition-colors hover:bg-[#e03131]"
+        class="inline-flex min-h-11 items-center rounded-xl border border-[var(--danger)] bg-[var(--danger)] px-4 text-sm font-semibold text-[var(--danger-text)] transition-colors hover:bg-[var(--danger-hover)]"
         @click="confirmClear"
       >
         Hapus semua

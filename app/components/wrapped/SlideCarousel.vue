@@ -77,7 +77,7 @@ onBeforeUnmount(() => {
 
     <div
       v-if="slides.length === 0"
-      class="mt-6 flex min-h-72 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-white/10 bg-white/[0.02] px-6 text-center"
+      class="mt-6 flex min-h-72 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-[var(--edge)] bg-[var(--fill-subtle)] px-6 text-center"
     >
       <AppIcon name="i-lucide-images" class="size-8 text-[var(--color-mist-500)]" aria-hidden="true" />
       <p class="text-base font-bold">Belum ada slide</p>
@@ -88,7 +88,7 @@ onBeforeUnmount(() => {
 
     <div
       v-else
-      class="mt-5 space-y-5 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-lens-cyan)]"
+      class="mt-5 space-y-5 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus)]"
       role="region"
       aria-roledescription="carousel"
       aria-label="Pratinjau slide wrapped"
@@ -98,7 +98,7 @@ onBeforeUnmount(() => {
     >
       <div
         ref="frame"
-        class="relative mx-auto w-full max-w-[360px] overflow-hidden rounded-2xl border border-white/15 shadow-[0_24px_70px_-24px_rgba(0,0,0,0.95)]"
+        class="relative mx-auto w-full max-w-[360px] overflow-hidden rounded-2xl border border-[var(--edge-strong)] shadow-[0_24px_70px_-24px_rgba(18,30,54,0.45)]"
         :style="{ height: `${previewHeight}px`, backgroundColor: theme.bg }"
       >
         <div
@@ -157,8 +157,8 @@ onBeforeUnmount(() => {
             class="block size-2 rounded-full transition-[transform,background-color]"
             :class="
               slideIndex === index
-                ? 'scale-125 bg-[var(--color-lens-cyan)]'
-                : 'bg-white/25 hover:bg-white/50'
+                ? 'scale-125 bg-[var(--accent)]'
+                : 'bg-[var(--edge-strong)] hover:bg-[var(--edge-hover)]'
             "
             aria-hidden="true"
           />

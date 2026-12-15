@@ -119,7 +119,7 @@ function onPagesBlur() {
 <template>
   <li
     :id="`wrapped-book-${book.id}`"
-    class="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5"
+    class="rounded-2xl border border-[var(--edge)] bg-[var(--fill-subtle)] p-4 sm:p-5"
   >
     <div class="grid grid-cols-[68px_minmax(0,1fr)] gap-4 sm:grid-cols-[88px_minmax(0,1fr)]">
       <div>
@@ -130,7 +130,7 @@ function onPagesBlur() {
           height="132"
           loading="lazy"
           decoding="async"
-          class="aspect-[2/3] w-full rounded-lg border border-white/12 object-cover"
+          class="aspect-[2/3] w-full rounded-lg border border-[var(--edge)] object-cover"
         />
       </div>
 
@@ -139,7 +139,7 @@ function onPagesBlur() {
           <p class="text-xs font-semibold text-[var(--color-mist-500)]">Buku {{ index + 1 }}</p>
           <button
             type="button"
-            class="inline-flex size-11 items-center justify-center rounded-xl text-[#ff9f9f] transition-colors hover:bg-[#c92a2a]/20"
+            class="inline-flex size-11 items-center justify-center rounded-xl text-[var(--danger)] transition-colors hover:bg-[var(--danger-fill-hover)]"
             :aria-label="`Hapus ${book.title.trim() || `buku ${index + 1}`}`"
             @click="emit('remove')"
           >
@@ -186,10 +186,10 @@ function onPagesBlur() {
             v-for="value in ratingValues"
             :key="value"
             type="button"
-            class="flex size-11 items-center justify-center rounded-xl transition-colors hover:bg-white/[0.06] hover:text-[var(--color-mist-100)]"
+            class="flex size-11 items-center justify-center rounded-xl transition-colors hover:bg-[var(--fill-hover)] hover:text-[var(--color-mist-100)]"
             :class="
               book.rating && value <= book.rating
-                ? 'text-[var(--color-lens-cyan)]'
+                ? 'text-[var(--accent)]'
                 : 'text-[var(--color-mist-600)]'
             "
             :aria-label="`Beri ${value} bintang`"

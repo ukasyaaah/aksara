@@ -1,14 +1,33 @@
+export type ThemeMode = 'light' | 'dark'
+
+const STORAGE_KEY = 'aksara-theme'
+
 export function useTheme() {
   const isDark = useState<boolean>('theme-dark', () => false)
 
-  function setTheme(dark: boolean) {
+  function applyTheme(dark: boolean) {
+    if (!import.meta.client) {
+      return
+    }
+
+    document.documentElement.classList.toggle('dark', dark)
+    document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+    if (meta) {
+      meta.setAttribute('content', dark ? '#050507' : '#e8eef7')
+    }
+  }
+
+  function setTheme(dark: boolean, persist = true) {
     isDark.value = dark
-    if (import.meta.client) {
-      localStorage.setItem('aksara-theme', dark ? 'dark' : 'light')
-      if (dark) {
-        document.documentElement.classList.add('dark')
-      } else {
-        document.documentElement.classList.remove('dark')
+    applyTheme(dark)
+
+    if (persist && import.meta.client) {
+      try {
+        localStorage.setItem(STORAGE_KEY, dark ? 'dark' : 'light')
+      } catch {
+        // Storage can be unavailable in private contexts; the toggle still works.
       }
     }
   }
@@ -18,14 +37,22 @@ export function useTheme() {
   }
 
   onMounted(() => {
-    const saved = localStorage.getItem('aksara-theme')
+    let saved: string | null = null
+
+    try {
+      saved = localStorage.getItem(STORAGE_KEY)
+    } catch {
+      saved = null
+    }
+
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    const dark = saved === 'dark' || (!saved && prefersDark)
-    setTheme(dark)
+    const dark = saved === 'dark' || (saved !== 'light' && prefersDark)
+    setTheme(dark, false)
   })
 
   return {
     isDark,
+    setTheme,
     toggleTheme,
   }
 }

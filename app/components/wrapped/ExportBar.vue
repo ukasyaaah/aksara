@@ -165,7 +165,7 @@ async function handleDownloadAll() {
     <button
       v-if="missingTitles > 0"
       type="button"
-      class="w-full rounded-xl px-1 py-1.5 text-left text-sm font-semibold text-[var(--color-lens-cyan)] underline decoration-2 underline-offset-4 hover:opacity-85"
+      class="w-full rounded-xl px-1 py-1.5 text-left text-sm font-semibold text-[var(--accent)] underline decoration-2 underline-offset-4 hover:opacity-85"
       @click="emit('focus-empty')"
     >
       {{ missingTitles }} buku belum diberi judul

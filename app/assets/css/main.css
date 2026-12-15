@@ -1,8 +1,62 @@
 @import 'tailwindcss';
 
 @theme static {
-  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
-  --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+  --font-display: 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+
+  /* Light reading room tokens are the base. .dark overrides them below. */
+  --color-ink-950: #e8eef7;
+  --color-ink-900: #f4f6fa;
+  --color-ink-800: #ffffff;
+  --color-ink-700: #e3e8f0;
+  --color-ink-600: #d5dce8;
+
+  --color-mist-100: #14161d;
+  --color-mist-300: #343c4c;
+  --color-mist-500: #4d5769;
+  --color-mist-600: #5f6a7d;
+
+  --color-lens-blue: #0a84ff;
+  --color-lens-cyan: #64d2ff;
+  --color-lens-violet: #bf5af2;
+  --color-lens-green: #30d158;
+  --color-lens-amber: #ffb340;
+}
+
+:root {
+  color-scheme: light;
+
+  --accent: #0b6c98;
+  --accent-hover: #085a80;
+  --focus: #0a6b96;
+  --danger: #b42318;
+  --danger-fill-hover: rgba(180, 35, 24, 0.1);
+  --danger-hover: #9a1d14;
+  --danger-text: #ffffff;
+  --success: #157a3b;
+  --warning: #946200;
+
+  --edge: rgba(18, 30, 54, 0.12);
+  --edge-strong: rgba(18, 30, 54, 0.2);
+  --edge-hover: rgba(18, 30, 54, 0.32);
+  --fill-subtle: rgba(255, 255, 255, 0.38);
+  --fill-soft: rgba(255, 255, 255, 0.56);
+  --fill-hover: rgba(18, 30, 54, 0.055);
+  --fill-active: rgba(18, 30, 54, 0.1);
+  --accent-soft: rgba(10, 132, 255, 0.12);
+  --accent-edge: rgba(10, 132, 255, 0.42);
+  --specular-inset: rgba(255, 255, 255, 0.65);
+
+  --progress-from: #0a84ff;
+  --progress-to: #0b6c98;
+  --backdrop: rgba(18, 28, 46, 0.42);
+  --scrollbar: rgba(18, 30, 54, 0.24);
+  --selection-bg: rgba(10, 132, 255, 0.18);
+  --selection-fg: #14161d;
+}
+
+.dark {
+  color-scheme: dark;
 
   --color-ink-950: #050507;
   --color-ink-900: #09090d;
@@ -15,18 +69,39 @@
   --color-mist-500: #a1a1aa;
   --color-mist-600: #8b8b94;
 
-  --color-lens-blue: #0a84ff;
-  --color-lens-cyan: #64d2ff;
-  --color-lens-violet: #bf5af2;
-  --color-lens-green: #30d158;
-  --color-lens-amber: #ffb340;
+  --accent: #64d2ff;
+  --accent-hover: #9be2ff;
+  --focus: #64d2ff;
+  --danger: #ff9f9f;
+  --danger-fill-hover: rgba(201, 42, 42, 0.2);
+  --danger-hover: #ffb8b8;
+  --danger-text: #050507;
+  --success: #30d158;
+  --warning: #ffb340;
+
+  --edge: rgba(255, 255, 255, 0.1);
+  --edge-strong: rgba(255, 255, 255, 0.2);
+  --edge-hover: rgba(255, 255, 255, 0.32);
+  --fill-subtle: rgba(255, 255, 255, 0.025);
+  --fill-soft: rgba(255, 255, 255, 0.045);
+  --fill-hover: rgba(255, 255, 255, 0.06);
+  --fill-active: rgba(255, 255, 255, 0.12);
+  --accent-soft: rgba(10, 132, 255, 0.16);
+  --accent-edge: rgba(100, 210, 255, 0.45);
+  --specular-inset: rgba(255, 255, 255, 0.2);
+
+  --progress-from: #0a84ff;
+  --progress-to: #64d2ff;
+  --backdrop: rgba(0, 0, 0, 0.7);
+  --scrollbar: rgba(255, 255, 255, 0.18);
+  --selection-bg: rgba(100, 210, 255, 0.32);
+  --selection-fg: #f5f5f7;
 }
 
 @layer base {
   html {
-    color-scheme: dark;
     background-color: var(--color-ink-950);
-    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+    scrollbar-color: var(--scrollbar) transparent;
   }
 
   body {
@@ -41,8 +116,8 @@
   }
 
   ::selection {
-    background-color: rgba(100, 210, 255, 0.32);
-    color: var(--color-mist-100);
+    background-color: var(--selection-bg);
+    color: var(--selection-fg);
   }
 
   button:not(:disabled),
@@ -65,8 +140,8 @@
   }
 }
 
-/* The environment gives the glass something to refract: a dark reading room
-   with a cool window glow, a warm lamp pool, and a faint violet edge. */
+/* The environment gives the glass something to refract. In light mode it is a
+   daytime reading room: cool window light, a warm lamp pool, and paper grain. */
 .ambient {
   position: fixed;
   inset: 0;
@@ -81,6 +156,14 @@
   position: absolute;
   inset: 0;
   background-image:
+    radial-gradient(58% 46% at 78% 4%, rgba(10, 132, 255, 0.24) 0%, transparent 66%),
+    radial-gradient(48% 38% at 12% 24%, rgba(100, 210, 255, 0.24) 0%, transparent 68%),
+    radial-gradient(52% 44% at 68% 92%, rgba(255, 179, 64, 0.22) 0%, transparent 70%),
+    radial-gradient(42% 34% at 22% 84%, rgba(10, 132, 255, 0.14) 0%, transparent 68%);
+}
+
+.dark .ambient::before {
+  background-image:
     radial-gradient(58% 46% at 78% 4%, rgba(10, 132, 255, 0.26) 0%, transparent 68%),
     radial-gradient(48% 38% at 12% 24%, rgba(100, 210, 255, 0.1) 0%, transparent 70%),
     radial-gradient(52% 44% at 68% 92%, rgba(255, 179, 64, 0.1) 0%, transparent 72%),
@@ -91,14 +174,30 @@
   content: '';
   position: absolute;
   inset: 0;
-  opacity: 0.045;
+  opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
   mix-blend-mode: overlay;
+}
+
+.dark .ambient::after {
+  opacity: 0.045;
 }
 
 /* Floating chrome. Backdrop blur is reserved for surfaces that actually float
    above the page: the nav dock, dialogs, and toasts. */
 .glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.42));
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 20px 60px -20px rgba(18, 38, 72, 0.24),
+    0 0 0 1px rgba(18, 30, 54, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(18, 38, 72, 0.08);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+}
+
+.dark .glass {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
@@ -110,6 +209,18 @@
 }
 
 .glass-strong {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(244, 248, 255, 0.68));
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 36px 100px -28px rgba(18, 38, 72, 0.28),
+    0 0 0 1px rgba(18, 30, 54, 0.09),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(18, 38, 72, 0.09);
+  backdrop-filter: blur(40px) saturate(190%);
+  -webkit-backdrop-filter: blur(40px) saturate(190%);
+}
+
+.dark .glass-strong {
   background: linear-gradient(180deg, rgba(24, 24, 32, 0.82), rgba(10, 10, 15, 0.72));
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow:
@@ -124,6 +235,17 @@
    fills, without stacking blur on every card in the page. */
 .panel {
   position: relative;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.34));
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  box-shadow:
+    0 24px 64px -32px rgba(18, 38, 72, 0.22),
+    0 0 0 1px rgba(18, 30, 54, 0.07),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(18, 38, 72, 0.06);
+}
+
+.dark .panel {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
   border: 1px solid rgba(255, 255, 255, 0.09);
@@ -140,13 +262,13 @@
 }
 
 .panel-hover:hover {
-  border-color: rgba(255, 255, 255, 0.18);
+  border-color: var(--edge-strong);
 }
 
 .control {
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid var(--edge);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
   transition:
     background-color 180ms ease,
     border-color 180ms ease,
@@ -154,27 +276,45 @@
 }
 
 .control:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: var(--edge-strong);
+}
+
+.control:focus-visible {
+  border-color: var(--focus);
+  box-shadow:
+    0 0 0 3px rgba(10, 132, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dark .control {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.dark .control:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.07);
   border-color: rgba(255, 255, 255, 0.18);
 }
 
-.control:focus-visible {
+.dark .control:focus-visible {
   border-color: rgba(100, 210, 255, 0.55);
   box-shadow:
     0 0 0 3px rgba(10, 132, 255, 0.22),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-/* Prominent action. Silver, not blue: white-on-blue fails AA at small sizes,
-   and the bright metal is closer to the macOS liquid glass language. */
+/* Prominent action. In light mode it becomes deep ink so the primary action
+   still reads clearly against pale glass; in dark mode it stays bright metal. */
 .btn-primary {
-  background: linear-gradient(180deg, #ffffff 0%, #dedee5 52%, #c9c9d2 100%);
-  color: #08080c;
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(180deg, #2b3144 0%, #181d2b 55%, #10131c 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 -1px 0 rgba(0, 0, 0, 0.18) inset,
-    0 14px 34px -14px rgba(255, 255, 255, 0.35);
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.3) inset,
+    0 14px 34px -14px rgba(18, 30, 54, 0.38);
   transition:
     filter 180ms ease,
     transform 180ms ease,
@@ -182,6 +322,24 @@
 }
 
 .btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.22) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.3) inset,
+    0 18px 44px -14px rgba(18, 30, 54, 0.46);
+}
+
+.dark .btn-primary {
+  background: linear-gradient(180deg, #ffffff 0%, #dedee5 52%, #c9c9d2 100%);
+  color: #08080c;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.18) inset,
+    0 14px 34px -14px rgba(255, 255, 255, 0.35);
+}
+
+.dark .btn-primary:hover:not(:disabled) {
   filter: brightness(1.04);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.95) inset,
@@ -194,10 +352,14 @@
 }
 
 .btn-glass {
-  background: rgba(255, 255, 255, 0.06);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.46));
   color: var(--color-mist-100);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 6px 18px -8px rgba(18, 38, 72, 0.18),
+    0 0 0 1px rgba(18, 30, 54, 0.09),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(18, 38, 72, 0.06);
   transition:
     background-color 180ms ease,
     border-color 180ms ease,
@@ -205,6 +367,18 @@
 }
 
 .btn-glass:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.64));
+  border-color: rgba(255, 255, 255, 0.92);
+}
+
+.dark .btn-glass {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-mist-100);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.dark .btn-glass:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.11);
   border-color: rgba(255, 255, 255, 0.22);
 }
@@ -214,19 +388,24 @@
 }
 
 .hairline {
-  border-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--edge);
 }
 
 /* The export is a transparent PNG, so the preview sits on a checkerboard to
    make the transparency readable before the file is downloaded. */
 .checkerboard {
+  --checker: rgba(255, 255, 255, 0.045);
   background-image:
-    linear-gradient(45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.045) 75%),
-    linear-gradient(45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.045) 75%);
+    linear-gradient(45deg, var(--checker) 25%, transparent 25%, transparent 75%, var(--checker) 75%),
+    linear-gradient(45deg, var(--checker) 25%, transparent 25%, transparent 75%, var(--checker) 75%);
   background-position:
     0 0,
     8px 8px;
   background-size: 16px 16px;
+}
+
+.checkerboard-light {
+  --checker: rgba(18, 30, 54, 0.08);
 }
 
 .text-balance {
@@ -240,7 +419,7 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 summary:focus-visible {
-  outline: 2px solid var(--color-lens-cyan);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
