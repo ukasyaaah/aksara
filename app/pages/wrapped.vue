@@ -159,7 +159,7 @@ onBeforeUnmount(() => {
 
     <div class="grid items-start gap-6 pb-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-8">
       <fieldset :disabled="isExporting" class="m-0 min-w-0 space-y-6 border-0 p-0 disabled:opacity-70">
-        <div class="panel rounded-[28px] p-6 sm:p-8">
+        <div class="panel space-y-6 rounded-[28px] p-6 sm:p-8">
           <div class="grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
             <div>
               <label for="wrapped-year" class="block text-sm font-medium text-[var(--color-mist-300)]">
@@ -184,7 +184,11 @@ onBeforeUnmount(() => {
             </button>
           </div>
 
-          <p class="mt-6 flex items-start gap-2.5 rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-xs leading-relaxed text-[var(--color-mist-500)] sm:text-sm">
+          <div class="border-t border-white/10 pt-6">
+            <WrappedThemePicker :model-value="store.themeId" @update:model-value="store.setTheme" />
+          </div>
+
+          <p class="flex items-start gap-2.5 rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-xs leading-relaxed text-[var(--color-mist-500)] sm:text-sm">
             <AppIcon name="i-lucide-shield-check" class="mt-0.5 size-4 shrink-0 text-[var(--color-lens-cyan)]" />
             Sampul dan detail buku disimpan di memori tab ini. Tidak ada yang diunggah, dan semuanya bersih saat tab ditutup.
           </p>
@@ -230,7 +234,14 @@ onBeforeUnmount(() => {
       </fieldset>
 
       <aside class="space-y-4 lg:sticky lg:top-28" aria-label="Pratinjau dan unduhan">
-        <WrappedSlideCarousel v-model:index="slideIndex" :slides="store.slides" :books="store.books" :stats="store.stats" :year="store.year" />
+        <WrappedSlideCarousel
+          v-model:index="slideIndex"
+          :slides="store.slides"
+          :books="store.books"
+          :stats="store.stats"
+          :year="store.year"
+          :theme="store.theme"
+        />
         <div class="panel rounded-[28px] p-6">
           <WrappedExportBar
             :slide="store.slides[slideIndex]"
@@ -240,6 +251,7 @@ onBeforeUnmount(() => {
             :stats="store.stats"
             :year="store.year"
             :missing-titles="store.untitledCount"
+            :theme="store.theme"
             @focus-empty="focusBookTitle(firstUntitledId)"
           />
         </div>

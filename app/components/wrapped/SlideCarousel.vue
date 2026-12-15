@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import type { Book, SlideDescriptor, WrappedStats } from '~/utils/wrappedStats'
 import { slideLabel } from '~/utils/wrappedStats'
-import { wrappedTheme } from '~/utils/wrappedTheme'
+import type { WrappedTheme } from '~/utils/wrappedTheme'
 
 const props = defineProps<{
   slides: SlideDescriptor[]
   books: Book[]
   stats: WrappedStats
   year: number
+  theme: WrappedTheme
 }>()
 
 const index = defineModel<number>('index', { default: 0 })
@@ -103,7 +104,7 @@ onBeforeUnmount(() => {
       <div
         ref="frame"
         class="relative mx-auto w-full max-w-[360px] overflow-hidden rounded-2xl border border-white/15 shadow-[0_24px_70px_-24px_rgba(0,0,0,0.95)]"
-        :style="{ height: `${previewHeight}px`, backgroundColor: wrappedTheme.bg }"
+        :style="{ height: `${previewHeight}px`, backgroundColor: theme.bg }"
       >
         <div
           v-if="currentSlide"
@@ -117,6 +118,7 @@ onBeforeUnmount(() => {
             :year="year"
             :index="index"
             :total="slides.length"
+            :theme="theme"
           />
         </div>
       </div>

@@ -43,11 +43,12 @@ export function useWrappedExport() {
     await document.fonts.ready
 
     const { toBlob, getFontEmbedCSS } = await loadHtmlToImage()
+    const bgColor = element.style.backgroundColor || wrappedTheme.bg
     const options = {
       width: 1080,
       height: 1920,
       pixelRatio: 1,
-      backgroundColor: wrappedTheme.bg,
+      backgroundColor: bgColor,
       cacheBust: false,
       skipAutoScale: true,
       style: {

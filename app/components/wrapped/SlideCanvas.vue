@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Book, SlideDescriptor, WrappedStats } from '~/utils/wrappedStats'
 import { MONTH_NAMES, slideLabel } from '~/utils/wrappedStats'
-import { wrappedTheme } from '~/utils/wrappedTheme'
+import type { WrappedTheme } from '~/utils/wrappedTheme'
 
 const props = defineProps<{
   slide: SlideDescriptor
@@ -10,6 +10,7 @@ const props = defineProps<{
   year: number
   index: number
   total: number
+  theme: WrappedTheme
 }>()
 
 const bookById = computed(() => new Map(props.books.map((book) => [book.id, book])))
@@ -93,19 +94,32 @@ const pagesNote = computed(() => {
 })
 
 const canvasBackground = computed(() => ({
-  backgroundColor: wrappedTheme.bg,
-  color: wrappedTheme.text,
-  backgroundImage: [
-    'radial-gradient(120% 80% at 86% 6%, rgba(10, 132, 255, 0.28) 0%, transparent 56%)',
-    'radial-gradient(90% 65% at 8% 94%, rgba(191, 90, 242, 0.2) 0%, transparent 58%)',
-    'radial-gradient(70% 50% at 50% 50%, rgba(255, 255, 255, 0.03) 0%, transparent 70%)',
-  ].join(', '),
+  backgroundColor: props.theme.bg,
+  color: props.theme.text,
+  backgroundImage: props.theme.backgroundImage,
 }))
 
+const patternStyle = computed(() => {
+  if (!props.theme.patternOverlay) {
+    return null
+  }
+  return {
+    backgroundImage: `url("${props.theme.patternOverlay}")`,
+    backgroundSize: props.theme.patternSize || '140px 140px',
+    backgroundRepeat: 'repeat',
+  }
+})
+
 const cardStyle = computed(() => ({
-  backgroundColor: wrappedTheme.surface,
-  borderColor: wrappedTheme.border,
-  boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.14)',
+  backgroundColor: props.theme.surface,
+  borderColor: props.theme.border,
+  boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.12)',
+}))
+
+const badgeStyle = computed(() => ({
+  backgroundColor: props.theme.badgeBg,
+  borderColor: props.theme.badgeBorder,
+  color: props.theme.badgeText,
 }))
 </script>
 
@@ -113,14 +127,19 @@ const cardStyle = computed(() => ({
   <div
     data-wrapped-slide
     class="relative h-[1920px] w-[1080px] overflow-hidden font-sans"
-    :style="canvasBackground"
+    :style="[canvasBackground, { backgroundColor: theme.bg }]"
   >
-    <div class="flex h-full flex-col px-[140px] pb-[250px] pt-[250px]">
+    <div
+      v-if="patternStyle"
+      class="pointer-events-none absolute inset-0 z-0"
+      :style="patternStyle"
+    />
+    <div class="relative z-10 flex h-full flex-col px-[140px] pb-[250px] pt-[250px]">
       <header class="flex items-center justify-between text-[26px] font-semibold">
         <span>AKSARA</span>
         <span
           class="rounded-full border px-5 py-1.5 text-[22px] tabular-nums"
-          :style="cardStyle"
+          :style="badgeStyle"
         >
           {{ yearLabel }}
         </span>
@@ -129,7 +148,7 @@ const cardStyle = computed(() => ({
       <div class="flex flex-1 flex-col justify-center">
         <template v-if="slide.type === 'intro'">
           <div class="space-y-9">
-            <p class="text-[40px] font-medium" :style="{ color: wrappedTheme.muted }">
+            <p class="text-[40px] font-medium" :style="{ color: theme.muted }">
               Your reading year
             </p>
             <p class="text-[310px] font-extrabold leading-[0.8] tracking-[-0.07em] tabular-nums">
@@ -138,7 +157,7 @@ const cardStyle = computed(() => ({
             <div
               class="h-[7px] w-[200px] rounded-full"
               :style="{
-                backgroundImage: `linear-gradient(90deg, ${wrappedTheme.accent}, ${wrappedTheme.accentSoft})`,
+                backgroundImage: theme.progressGradient,
               }"
             />
             <h2 class="max-w-[740px] text-[104px] font-bold leading-[0.96] tracking-[-0.045em]">
@@ -149,7 +168,7 @@ const cardStyle = computed(() => ({
 
         <template v-else-if="slide.type === 'totals'">
           <div class="space-y-8">
-            <p class="text-[40px] font-medium" :style="{ color: wrappedTheme.muted }">
+            <p class="text-[40px] font-medium" :style="{ color: theme.muted }">
               Books finished
             </p>
             <p class="text-[330px] font-extrabold leading-[0.78] tracking-[-0.07em] tabular-nums">
@@ -163,10 +182,10 @@ const cardStyle = computed(() => ({
               class="mt-4 space-y-2 rounded-[28px] border p-8"
               :style="cardStyle"
             >
-              <p class="text-[62px] font-extrabold leading-none tracking-[-0.03em] tabular-nums" :style="{ color: wrappedTheme.accentSoft }">
+              <p class="text-[62px] font-extrabold leading-none tracking-[-0.03em] tabular-nums" :style="{ color: theme.accentSoft }">
                 {{ stats.totalPages.toLocaleString('en-US') }} pages
               </p>
-              <p class="text-[30px] leading-snug" :style="{ color: wrappedTheme.muted }">{{ pagesNote }}</p>
+              <p class="text-[30px] leading-snug" :style="{ color: theme.muted }">{{ pagesNote }}</p>
             </div>
           </div>
         </template>
@@ -178,7 +197,7 @@ const cardStyle = computed(() => ({
               <p
                 v-if="slide.pageCount > 1"
                 class="pb-1 text-[28px] font-medium tabular-nums"
-                :style="{ color: wrappedTheme.muted }"
+                :style="{ color: theme.muted }"
               >
                 {{ slide.page }}/{{ slide.pageCount }}
               </p>
@@ -189,7 +208,7 @@ const cardStyle = computed(() => ({
                   v-for="(book, bookIndex) in coverBooks"
                   :key="book.id"
                   class="aspect-[2/3] overflow-hidden rounded-[8px] border"
-                  :style="{ borderColor: wrappedTheme.border }"
+                  :style="{ borderColor: theme.border }"
                 >
                   <img
                     :src="book.cover"
@@ -228,13 +247,13 @@ const cardStyle = computed(() => ({
                   <p
                     v-if="book.author?.trim()"
                     class="line-clamp-1 text-[26px] leading-snug"
-                    :style="{ color: wrappedTheme.muted }"
+                    :style="{ color: theme.muted }"
                   >
                     {{ book.author }}
                   </p>
                   <WrappedRatingStars
                     :rating="book.rating"
-                    :color="wrappedTheme.accentSoft"
+                    :color="theme.starColor"
                     icon-class="size-7"
                   />
                 </div>
@@ -261,13 +280,13 @@ const cardStyle = computed(() => ({
                 <p
                   v-if="longestBook.author?.trim()"
                   class="line-clamp-1 text-[28px]"
-                  :style="{ color: wrappedTheme.muted }"
+                  :style="{ color: theme.muted }"
                 >
                   {{ longestBook.author }}
                 </p>
                 <p
                   class="pt-2 text-[68px] font-extrabold leading-none tracking-[-0.04em] tabular-nums"
-                  :style="{ color: wrappedTheme.accentSoft }"
+                  :style="{ color: theme.accentSoft }"
                 >
                   {{ longestBook.pages?.toLocaleString('en-US') }} pages
                 </p>
@@ -278,7 +297,7 @@ const cardStyle = computed(() => ({
 
         <template v-else-if="slide.type === 'busiestMonth'">
           <div class="space-y-8">
-            <p class="text-[40px] font-medium" :style="{ color: wrappedTheme.muted }">
+            <p class="text-[40px] font-medium" :style="{ color: theme.muted }">
               Busiest month
             </p>
             <div class="flex items-end justify-between gap-6">
@@ -287,7 +306,7 @@ const cardStyle = computed(() => ({
               </p>
               <p
                 class="pb-2 text-[58px] font-bold leading-none tabular-nums"
-                :style="{ color: wrappedTheme.accentSoft }"
+                :style="{ color: theme.accentSoft }"
               >
                 {{ slide.count }} {{ slide.count === 1 ? 'book' : 'books' }}
               </p>
@@ -309,14 +328,14 @@ const cardStyle = computed(() => ({
                     height: `${bar.height}px`,
                     backgroundImage:
                       barIndex + 1 === slide.month
-                        ? `linear-gradient(180deg, ${wrappedTheme.accentSoft}, ${wrappedTheme.accent})`
+                        ? `linear-gradient(180deg, ${theme.accentSoft}, ${theme.accent})`
                         : undefined,
                     backgroundColor: barIndex + 1 === slide.month ? undefined : 'rgba(255, 255, 255, 0.18)',
                   }"
                 />
                 <span
                   class="text-[22px] font-medium leading-none"
-                  :style="{ color: barIndex + 1 === slide.month ? wrappedTheme.text : wrappedTheme.muted }"
+                  :style="{ color: barIndex + 1 === slide.month ? theme.text : theme.muted }"
                 >
                   {{ bar.month.slice(0, 1) }}
                 </span>
@@ -327,7 +346,7 @@ const cardStyle = computed(() => ({
 
         <template v-else-if="slide.type === 'outro'">
           <div class="space-y-9">
-            <p class="text-[40px] font-medium" :style="{ color: wrappedTheme.muted }">
+            <p class="text-[40px] font-medium" :style="{ color: theme.muted }">
               The next chapter
             </p>
             <p class="max-w-[680px] text-[100px] font-bold leading-[0.98] tracking-[-0.045em]">
@@ -346,8 +365,8 @@ const cardStyle = computed(() => ({
         </template>
       </div>
 
-      <footer class="space-y-4 text-[24px] font-medium" :style="{ color: wrappedTheme.muted }">
-        <div class="h-px w-full bg-white/15" />
+      <footer class="space-y-4 text-[24px] font-medium" :style="{ color: theme.muted }">
+        <div class="h-px w-full" :style="{ backgroundColor: theme.dividerColor }" />
         <div class="flex items-center justify-between">
           <span>{{ footerLabel }}</span>
           <span class="tabular-nums">{{ position }}</span>

@@ -8,6 +8,8 @@ import {
   MAX_WRAPPED_BOOKS,
   SUPPORTED_COVER_TYPES,
 } from '~/utils/wrappedLimits'
+import type { WrappedTheme, WrappedThemeId } from '~/utils/wrappedTheme'
+import { DEFAULT_THEME_ID, getWrappedTheme } from '~/utils/wrappedTheme'
 
 export type RejectedCover = {
   name: string
@@ -23,12 +25,16 @@ export type AddFilesResult = {
 export const useWrappedStore = defineStore('wrapped', {
   state: () => ({
     year: new Date().getFullYear(),
+    themeId: DEFAULT_THEME_ID as WrappedThemeId,
     books: [] as Book[],
     isProcessing: false,
     processedCount: 0,
     processingTotal: 0,
   }),
   getters: {
+    theme(state): WrappedTheme {
+      return getWrappedTheme(state.themeId)
+    },
     stats(state): WrappedStats {
       return computeStats(state.books)
     },
@@ -42,6 +48,9 @@ export const useWrappedStore = defineStore('wrapped', {
   actions: {
     setYear(year: number) {
       this.year = year
+    },
+    setTheme(themeId: WrappedThemeId) {
+      this.themeId = themeId
     },
     updateBook(id: string, patch: BookPatch) {
       const book = this.books.find((item) => item.id === id)

@@ -2,6 +2,7 @@
 import type { Book, SlideDescriptor, WrappedStats } from '~/utils/wrappedStats'
 import { slideFileName } from '~/utils/wrappedStats'
 import { WrappedExportError } from '~/composables/useWrappedExport'
+import type { WrappedTheme } from '~/utils/wrappedTheme'
 
 const props = defineProps<{
   slide: SlideDescriptor | undefined
@@ -11,6 +12,7 @@ const props = defineProps<{
   stats: WrappedStats
   year: number
   missingTitles: number
+  theme: WrappedTheme
 }>()
 
 const emit = defineEmits<{
@@ -184,6 +186,7 @@ async function handleDownloadAll() {
         :year="year"
         :index="exportIndex"
         :total="slides.length"
+        :theme="theme"
       />
     </div>
   </div>
