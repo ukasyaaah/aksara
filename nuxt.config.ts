@@ -27,7 +27,7 @@ export default defineNuxtConfig({
   fonts: {
     families: [
       {
-        name: 'Geist',
+        name: 'Inter',
         provider: 'google',
         weights: [400, 500, 600, 700, 800],
         subsets: ['latin'],
